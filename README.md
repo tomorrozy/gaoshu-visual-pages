@@ -6,6 +6,8 @@
 
 **在线访问**：<https://tomorrozy.github.io/gaoshu-visual-pages/>（GitHub Pages）
 
+**课程课件**：<https://tomorrozy.github.io/gaoshu-visual-pages/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E8%AF%BE%E4%BB%B6/index.html> —— 讲义 PDF 23 份可直接在线阅读，课堂音频 11 条、视频 2 个可在线播放或下载。
+
 ## 快速开始
 
 1. 下载或克隆本仓库：
