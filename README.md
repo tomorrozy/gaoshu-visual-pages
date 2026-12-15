@@ -4,6 +4,8 @@
 
 所有图形均为原生 Canvas / SVG 实时绘制，不依赖联网、不依赖 CDN，也没有后端。
 
+**在线访问**：<https://tomorrozy.github.io/gaoshu-visual-pages/>（GitHub Pages）
+
 ## 快速开始
 
 1. 下载或克隆本仓库：
