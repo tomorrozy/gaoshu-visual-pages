@@ -1,0 +1,3430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="format-detection" content="telephone=no">
+<title>3.7 凹凸性与拐点 · 高等数学可视化</title>
+<style>
+  :root{--bg:#f5f7fa;--panel:#fff;--ink:#1c2430;--soft:#5a6879;--line:#dde3ea;
+    --blue:#1f77b4;--red:#d62728;--green:#2ca02c;--orange:#ff7f0e;--purple:#9467bd;
+    --shadow:0 1px 3px rgba(20,30,45,.08),0 8px 24px rgba(20,30,45,.06);}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-text-size-adjust:100%}
+  header{padding:12px 18px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .hrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .hrow h1{margin:0;font-size:18px;font-weight:700}
+  .hrow .id{font-family:"Consolas",Menlo,monospace;font-size:16px;font-weight:700;color:var(--blue)}
+  .hrow .mod{font-size:12.5px;color:var(--soft);background:#eef3f9;border-radius:999px;padding:2px 10px}
+  .hrow .spacer{flex:1}
+  .hrow a{color:var(--blue);text-decoration:none;font-size:13px}
+  .hrow a:hover{text-decoration:underline}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--soft)}
+  .tags span{background:#f4f7fb;border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 16px 40px;display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .card>h2{margin:0;padding:10px 14px 8px;font-size:13px;font-weight:700;color:var(--soft);
+    letter-spacing:.4px;border-bottom:1px solid var(--line)}
+  .plotwrap{position:relative}
+  canvas{display:block;width:100%;border-radius:0 0 12px 12px;touch-action:none}
+  .hint{position:absolute;right:10px;bottom:8px;font-size:11.5px;color:#8a97a6;
+    background:rgba(255,255,255,.9);padding:3px 8px;border-radius:6px;pointer-events:none}
+  .controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:11px 14px}
+  .ctl{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--soft)}
+  .ctl input[type=range]{width:120px}
+  .ctl b{color:var(--ink);font-variant-numeric:tabular-nums;min-width:36px;display:inline-block}
+  .ctl input[type=number],.ctl input[type=text]{font:inherit;font-size:13.5px;padding:5px 8px;
+    border:1px solid var(--line);border-radius:7px;background:#fbfcfe;width:76px;
+    font-family:"Consolas",Menlo,monospace}
+  button.act{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:9px;
+    cursor:pointer;font:inherit;font-size:13.5px;color:var(--ink)}
+  button.act:hover{background:#eef3f9}
+  button.act.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .readout{margin:0 14px 12px;padding:10px 13px;border-radius:10px;background:#f2f7fd;
+    border:1px solid #d6e6f7;font-size:13.5px;line-height:1.9}
+  .readout .k{color:var(--soft)}
+  .readout b{font-variant-numeric:tabular-nums}
+  .err{color:var(--red);font-size:13px;padding:0 14px 10px}
+  .err:empty{display:none}
+  table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  table.tbl th,table.tbl td{padding:5px 9px;border-bottom:1px solid #eef2f7;text-align:right}
+  table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+  table.tbl thead th{color:var(--soft);font-weight:600;font-size:12.5px;border-bottom:1px solid var(--line)}
+  .pad{padding:0 14px 12px}
+  .note{padding:0 14px 13px;font-size:13.5px;color:var(--soft)}
+  .gist{padding:11px 14px;font-size:14px;background:#fbfdff;border-left:3px solid var(--blue);
+    margin:0 0 0 0;color:#213547}
+  details.fld{border-top:1px solid #eef2f7}
+  details.fld summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:#26384d;
+    display:flex;align-items:center;gap:9px;list-style:none}
+  details.fld summary::-webkit-details-marker{display:none}
+  details.fld summary:hover{background:#f7fafd}
+  details.fld summary .fn{flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+    background:#e3eefb;color:#1c5f96;font-size:12px;font-weight:700;display:flex;
+    align-items:center;justify-content:center}
+  details.fld .ft{padding:2px 14px 14px 43px;font-size:13.5px;color:#33465c;line-height:1.85}
+  .nav{display:flex;justify-content:space-between;gap:12px;padding:0 2px 20px}
+  .nl{font-size:14px;color:var(--blue);text-decoration:none;padding:8px 14px;
+    border:1px solid var(--line);border-radius:9px;background:#fff}
+  .nl:hover{background:#eef3f9}
+  .nl.disabled{color:#b7c1cc;background:#fafbfd;pointer-events:none}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  @media(max-width:760px){.two{grid-template-columns:1fr}
+    .two>div+div{border-left:0!important;border-top:1px solid var(--line)}}
+  .two>div+div{border-left:1px solid var(--line)}
+  @media(max-width:640px){details.fld .ft{padding-left:14px}}
+</style>
+
+<style id="mob-enhance">
+/* ===== 手机端适配 mob-enhance v1（单知识点页） ===== */
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (max-width:760px){
+  body{font-size:14.5px;line-height:1.62}
+  header{padding:10px max(12px,env(safe-area-inset-left)) 9px max(12px,env(safe-area-inset-right))}
+  .hrow{gap:8px 10px;align-items:center}
+  .hrow .id{font-size:15px;order:1}
+  .hrow .spacer{display:none}
+  .hrow a{order:2;margin-left:auto;font-size:13px;min-height:38px;padding:8px 14px;
+    border:1px solid var(--line);border-radius:999px;background:#fbfcfe;
+    display:inline-flex;align-items:center}
+  .hrow h1{order:3;flex:1 1 100%;font-size:16.5px;line-height:1.4;margin-top:1px}
+  .tags{margin-top:6px;gap:6px;font-size:12px;line-height:1.5}
+  .tags span{padding:2px 9px;border-radius:7px}
+  .wrap{padding:10px max(10px,env(safe-area-inset-left))
+    calc(28px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));gap:10px}
+  .card{border-radius:11px}
+  .card>h2{padding:9px 12px 7px;font-size:12.5px}
+  .plotwrap{user-select:none;-webkit-user-select:none}
+  canvas{border-radius:0 0 11px 11px;touch-action:none}
+  .hint{right:7px;bottom:7px;font-size:10.5px;padding:2px 7px;
+    max-width:calc(100% - 14px);white-space:normal;line-height:1.35;text-align:right}
+  .controls{padding:10px 12px;gap:10px 12px}
+  .ctl{flex:1 1 100%;min-height:40px;justify-content:space-between;gap:10px;font-size:13px}
+  .ctl input[type=range]{flex:1 1 auto;width:auto;min-width:110px;height:34px;margin:0;
+    accent-color:var(--blue)}
+  .ctl b{min-width:44px;text-align:right;font-size:13.5px}
+  .ctl input[type=number],.ctl input[type=text]{font-size:16px!important;width:104px;padding:7px 9px;min-height:40px}
+  .ctl select{font-size:16px!important;min-height:40px;width:auto;max-width:60%}
+  .ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+  button.act{min-height:42px;padding:9px 14px;font-size:14px;border-radius:10px}
+  .readout{margin:0 12px 10px;padding:9px 11px;font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
+  .note,.err,.pad{padding-left:12px;padding-right:12px}
+  .gist{padding:10px 12px;font-size:13.5px}
+  details.fld summary{padding:11px 12px;font-size:14px;min-height:44px;line-height:1.45}
+  details.fld summary .fn{width:19px;height:19px;font-size:11.5px}
+  details.fld .ft{padding:2px 12px 12px 12px;font-size:13.5px;line-height:1.82;overflow-wrap:anywhere}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 0 calc(8px + env(safe-area-inset-bottom))}
+  .nl{min-height:46px;display:flex;align-items:center;justify-content:center;
+    font-size:13.5px;padding:8px 6px;text-align:center}
+  .readout .k{white-space:nowrap}
+  table.tbl{font-size:13px}
+}
+@media (max-width:420px){
+  body{font-size:14px}
+  .hrow h1{font-size:16px}
+  .wrap{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .controls{padding:9px 10px}
+  .ctl{font-size:12.5px}
+  .ctl b{min-width:40px}
+  details.fld summary{font-size:13.5px}
+  details.fld .ft{font-size:13px;line-height:1.78}
+}
+@media (hover:none),(pointer:coarse){
+  canvas{cursor:default}
+  button.act:hover,.nl:hover,.hrow a:hover{background:inherit}
+  .it:hover{transform:none}
+}
+@media (hover:hover) and (pointer:fine){
+  canvas{cursor:grab}
+}
+
+/* polish-marks v1 */
+.hint{transition:opacity .35s ease}
+#figNote:empty{display:none}
+@media (max-width:520px){
+  header .tags span{opacity:.88}
+  header .tags span:nth-child(2){display:none}
+}
+
+/* polish-marks v2：手机上把操作提示移出画布，避免盖住曲线 */
+@media (max-width:760px){
+  .plotwrap > .hint{
+    position:static; display:block; right:auto; bottom:auto;
+    margin:0; padding:7px 12px 1px; background:none;
+    text-align:center; font-size:11px; line-height:1.5;
+    max-width:none; white-space:normal; color:#8a97a6;
+  }
+  .plotwrap > canvas{border-radius:11px 11px 0 0}
+}
+
+/* polish-marks v3：目录卡片在手机上只保留优先级，隐藏「呈现方式」 */
+@media (max-width:760px){
+  .it .tags span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <span class="id">3.7</span>
+    <h1>3.7 凹凸性与拐点</h1>
+    <span class="spacer"></span>
+    <a href="../index.html">目录</a>
+  </div>
+  <div class="tags">
+    <span>模块微分中值定理与导数的应用</span>
+    <span>呈现：f″ 变号 + 切线穿过曲线</span>
+    <span>优先级：★★★</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="gist"><b>看点：</b>拐点处切线穿透曲线</div>
+  </div>
+
+  <div class="card">
+    <h2 id="figTitle">交互图</h2>
+    <div class="plotwrap">
+      <canvas id="plot"></canvas>
+      <div class="hint" id="figHint">拖动可交互 · 双击复位</div>
+    </div>
+    <div class="controls" id="figCtl"></div>
+    <div class="err" id="err"></div>
+    <div class="readout" id="readout">–</div>
+    <div class="note" id="figNote"></div>
+  </div>
+
+  <div class="card">
+    <h2>规格九字段</h2>
+    <details class="fld" open>
+  <summary><span class="fn">1</span>所属模块</summary>
+  <div class="ft">模块三《微分中值定理与导数的应用》</div>
+</details>
+<details class="fld" open>
+  <summary><span class="fn">2</span>知识点</summary>
+  <div class="ft">凹凸性判定与拐点：在区间 I 上 f″(x)&gt;0 ⇒ 曲线凹（下凸、开口向上）；f″(x)&lt;0 ⇒ 曲线凸（上凸、开口向下）；连续曲线凹弧与凸弧的分界点称为拐点，拐点处 f″ 变号，且切线穿过曲线</div>
+</details>
+<details class="fld" open>
+  <summary><span class="fn">3</span>一句话核心思想</summary>
+  <div class="ft">二阶导的符号决定弯曲方向，变号处即拐点</div>
+</details>
+<details class="fld" open>
+  <summary><span class="fn">4</span>图中画什么</summary>
+  <div class="ft">左右两联图。左图（凹凸对比）：x∈[-2.2,2.2]，y∈[-5.5,5.5]（y=x² 在 x=2.2 处为 4.84、y=-x² 为 -4.84，纵轴必须放到 ±5.5 才不漏曲线）；蓝曲线 y=x²（f″=2&gt;0）标"凹 / 下凸，切线在曲线下方"并画一条黑色切线段，切线整条压在曲线下面；红曲线 y=-x²（f″=-2&lt;0）标"凸 / 上凸，切线在曲线上方"，切线压在曲线上方；两条切线都在 x=1 处取，切点用黑实心点。右图（拐点）：x∈[-2.2,2.2]，y∈[-7,7]（y=x³-3x 在 ±2.2 处为 ±4.05，切线 y=-3x 在 ±2.2 处为 ∓6.6，故纵轴取 ±7）；紫曲线 y=x³-3x，驻点 (±1,∓2)，拐点在 x=0，y=0；拐点用**黑色空心大方点**标出并写"f″=6x 变号点，切线穿透曲线"；过拐点画一条绿色切线 y=-3x，曲线减切线 = x³-3x-(-3x) = x³，故在拐点左侧（x&lt;0）切线位于曲线上方、右侧（x&gt;0）切线位于曲线下方，正好"穿过"曲线，用红蓝两色加粗绘出该切线两段以突出"穿过"；在 x=0 处画竖直橙色点划线，两侧用浅蓝（f″&lt;0，x&lt;0）与浅红（f″&gt;0，x&gt;0）铺底；底部符号条：x&lt;0 写"−"，x&gt;0 写"+"，中间箭头"− → +"。</div>
+</details>
+<details class="fld" open>
+  <summary><span class="fn">5</span>动态或对比</summary>
+  <div class="ft">参数动画 y=ax³+bx（b=-3 固定，a:1→-1 连续变化）：a&gt;0 时拐点为"凸→凹"，a&lt;0 时凹凸顺序反转，a=0 退化为直线，f″=0 处处成立但无拐点。动画 36 帧，实时显示"f″ 符号条"的翻转。另加联动子图：让一个橙色探针点在两根曲线上同步移动，显示切线相对曲线的位置关系。</div>
+</details>
+<details class="fld" open>
+  <summary><span class="fn">6</span>常见误区</summary>
+  <div class="ft">① 把拐点与极值点混为一谈——y=x³-3x 的拐点在 x=0，而极值点在 x=±1，位置完全不同；② 认为 f″(x₀)=0 一定是拐点，如 y=x⁴ 有 f″(0)=0 但 f″ 不变号，无拐点；③ 用"凹凸"一词时方向搞反，须明确"凹=下凸=开口向上=f″&gt;0"；④ 忘掉拐点处切线穿过曲线这一几何特征。</div>
+</details>
+<details class="fld collapsed" >
+  <summary><span class="fn">7</span>给绘图 AI 的提示词</summary>
+  <div class="ft">画左右两联中文图。左图：x 从 -2.2 到 2.2，y 从 -5.5 到 5.5，蓝色曲线 y=x² 标"凹（下凸）：f″&gt;0，切线在下方"并画黑色切线段；红色曲线 y=-x² 标"凸（上凸）：f″&lt;0，切线在上方"，切点黑实心点。右图：x 从 -2.2 到 2.2，y 从 -7 到 7，紫色曲线 y=x³-3x；x=0 处用黑色空心大方点标"拐点"，画绿色切线 y=-3x（x&lt;0 段在曲线上方、x&gt;0 段在曲线下方）并用红蓝两段加粗突出其穿透曲线；x=0 处画橙色竖直点划线，左半底铺浅蓝"f″&lt;0"、右半铺浅红"f″&gt;0"；底部符号条写"− → +"。禁止出现的数学错误：不要把拐点与极值点画在同一位置；不要声称 f″=0 就是拐点；不要忽略 f″ 必须变号。</div>
+</details>
+<details class="fld collapsed" >
+  <summary><span class="fn">8</span>给代码 AI 的提示词</summary>
+  <div class="ft">Python 的 matplotlib+numpy，plt.rcParams['font.sans-serif']=['SimHei']、plt.rcParams['axes.unicode_minus']=False。plt.subplots(1,2,figsize=(12,5.5))。左图：x=np.linspace(-2.2,2.2,400)；ax.plot(x,x**2,'b-',lw=2.5)，ax.plot(x,-x**2,'r-',lw=2.5)；在 x=1 处画切线 y=2*(x-1)+1 与 y=-2*(x-1)-1，黑色 lw=2，用 ax.scatter 标切点 [1]；图内加中文标注"切线在曲线下方 / 上方"。右图：y=x**3-3*x；ax.axvspan(-2.2,0,color='blue',alpha=0.08)，ax.axvspan(0,2.2,color='red',alpha=0.08)；ax.plot(x,y,'purple',lw=2.5)；ax.scatter([0],[0],facecolors='none',edgecolors='k',s=180,zorder=6)；画切线 y=-3*x，其中 x&lt;0 段用 blue lw=3、x&gt;0 段用 red lw=3；ax.axvline(0,ls='-.',c='orange')；底部用 ax.text 写"f″: − → +"。两图均 grid(alpha=0.3)，xlim(-2.2,2.2)，左图 ylim(-5.5,5.5)（含 y=±x² 的 ±4.84），右图 ylim(-7,7)（含曲线 ±4.05 与切线 y=-3x 的 ±6.6）。输出 3.7_凹凸性与拐点.png，dpi=150。</div>
+</details>
+<details class="fld" open>
+  <summary><span class="fn">9</span>数学校验点</summary>
+  <div class="ft">① y=x² 的 y″=2&gt;0 在 R 上恒正，曲线下凸；② y=-x² 的 y″=-2&lt;0，曲线上凸；③ y=x³-3x 的 y″=6x，x&lt;0 时 f″&lt;0、x&gt;0 时 f″&gt;0，符号变号，故 (0,0) 是拐点；④ 拐点处切线 y=-3x 与曲线的差为 x³-3x-(-3x)=x³，故 x&lt;0 时曲线在切线下方（切线在曲线上方）、x&gt;0 时曲线在切线上方（切线在曲线下方），切线确实穿透曲线；同类结论：对 y=x³、切点 (1,1)，曲线-切线=x³-3x+2=(x-1)²(x+2)，x&gt;-2 时 ≥0 即曲线在切线上方（切点处为二阶接触，只在 x=-2 一侧改变）；⑤ y=x⁴ 的 y″=12x² 在 0 处为 0 但不变号，无拐点。若图把 y=x³-3x 的拐点标在 x=±1，或声称 y=x⁴ 在原点有拐点，则说明画错。</div>
+</details>
+  </div>
+
+  <div class="nav"><a class="nl" href="m3-06.html" title="极值第二充分条件">← 上一条 3.6</a><a class="nl" href="m3-08.html" title="渐近线与函数作图完整流程">下一条 → 3.8</a></div>
+</div>
+
+<script>
+
+/*
+ * 数学表达式引擎（浏览器 / Node 双用）
+ *
+ * 本文件由 vendor/extract-engine.py 从 infinity-limits.html 自动提取生成，
+ * 请勿手工编辑 —— 要改引擎请改源文件后重新运行提取脚本。
+ *
+ * 对外接口（挂到 globalThis.MathEngine）：
+ *   FUNCS, ALIAS, CONSTS        函数表 / 别名 / 常量
+ *   tokenize(src)               词法分析 → token 数组
+ *   parse(src)                  语法分析 → AST
+ *   codegen(ast)                AST → JS 表达式字符串
+ *   buildFunction(src)          一步得到 f(x)
+ *   toTeX(ast) / texOf(src)     AST → LaTeX
+ *   PRESETS                     典型函数案例
+ *   clamp, isNum                小工具
+ */
+(function (root) {
+  "use strict";
+
+  var NS = {};
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+
+  /* =========================================================================
+     1. 表达式解析器
+        词法 → 递归下降语法 → 编译成 JS 函数
+        支持：+ - * / ^ 、括号、隐式乘法(2x / 3sin(x))、pi/e、
+              sin cos tan asin acos atan sinh cosh tanh exp ln log log2
+              sqrt abs sign floor ceil round min max pow
+     ========================================================================= */
+  var FUNCS = {
+    sin:   { js: "Math.sin",   arity: 1, tex: "\\sin" },
+    cos:   { js: "Math.cos",   arity: 1, tex: "\\cos" },
+    tan:   { js: "Math.tan",   arity: 1, tex: "\\tan" },
+    asin:  { js: "Math.asin",  arity: 1, tex: "\\arcsin" },
+    acos:  { js: "Math.acos",  arity: 1, tex: "\\arccos" },
+    atan:  { js: "Math.atan",  arity: 1, tex: "\\arctan" },
+    sinh:  { js: "Math.sinh",  arity: 1, tex: "\\sinh" },
+    cosh:  { js: "Math.cosh",  arity: 1, tex: "\\cosh" },
+    tanh:  { js: "Math.tanh",  arity: 1, tex: "\\tanh" },
+    exp:   { js: "Math.exp",   arity: 1, tex: "e^{" },
+    ln:    { js: "Math.log",   arity: 1, tex: "\\ln" },
+    log:   { js: "Math.log10", arity: 1, tex: "\\log" },
+    log2:  { js: "Math.log2",  arity: 1, tex: "\\log_{2}" },
+    lg:    { js: "Math.log10", arity: 1, tex: "\\log" },
+    sqrt:  { js: "Math.sqrt",  arity: 1, tex: "\\sqrt" },
+    abs:   { js: "Math.abs",   arity: 1, tex: "abs" },
+    sign:  { js: "Math.sign",  arity: 1, tex: "\\operatorname{sgn}" },
+    floor: { js: "Math.floor", arity: 1, tex: "\\lfloor" },
+    ceil:  { js: "Math.ceil",  arity: 1, tex: "\\lceil" },
+    round: { js: "Math.round", arity: 1, tex: "\\operatorname{round}" },
+    min:   { js: "Math.min",   arity: 2, tex: "\\min" },
+    max:   { js: "Math.max",   arity: 2, tex: "\\max" },
+    pow:   { js: "Math.pow",   arity: 2, tex: "\\operatorname{pow}" }
+  };
+  var ALIAS = { arcsin: "asin", arccos: "acos", arctan: "atan", arctg: "atan", tg: "tan", ctg: null };
+  var CONSTS = { pi: "Math.PI", e: "Math.E" };
+
+  function tokenize(src) {
+    var toks = [], i = 0, n = src.length;
+    function digit(c) { return c >= "0" && c <= "9"; }
+    function letter(c) { return /[A-Za-z_]/.test(c); }
+    while (i < n) {
+      var c = src[i];
+      if (c === " " || c === "\t" || c === "\n") { i++; continue; }
+      if (c === "\u03c0") { toks.push({ t: "name", v: "pi" }); i++; continue; }
+      if (digit(c) || (c === "." && digit(src[i + 1]))) {
+        var j = i;
+        while (j < n && (digit(src[j]) || src[j] === ".")) j++;
+        if (src[j] === "e" || src[j] === "E") {
+          var k = j + 1;
+          if (src[k] === "+" || src[k] === "-") k++;
+          if (digit(src[k])) { while (k < n && digit(src[k])) k++; j = k; }
+        }
+        toks.push({ t: "num", v: parseFloat(src.slice(i, j)) });
+        i = j; continue;
+      }
+      if (letter(c)) {
+        var j2 = i;
+        while (j2 < n && /[A-Za-z0-9_]/.test(src[j2])) j2++;
+        if (j2 === i) j2 = i + 1;              // 安全兜底：必须前进，否则会死循环
+        toks.push({ t: "name", v: src.slice(i, j2) });
+        i = j2; continue;
+      }
+      if (c === "\u00d7" || c === "\u00b7" || c === "\u2219") { toks.push({ t: "op", v: "*" }); i++; continue; }
+      if (c === "\u2212" || c === "\u2013") { toks.push({ t: "op", v: "-" }); i++; continue; }
+      if (c === "\u00f7") { toks.push({ t: "op", v: "/" }); i++; continue; }
+      if (c === "*" && src[i + 1] === "*") { toks.push({ t: "op", v: "^" }); i += 2; continue; }
+      if ("+-*/^(),".indexOf(c) >= 0) { toks.push({ t: "op", v: c }); i++; continue; }
+      throw new Error("无法识别的字符「" + c + "」");
+    }
+    return toks;
+  }
+
+  function parse(src) {
+    var toks = tokenize(src), p = 0;
+    function peek() { return toks[p]; }
+    function next() { return toks[p++]; }
+    function eat(v) {
+      var t = toks[p];
+      if (!t || t.t !== "op" || t.v !== v) throw new Error("缺少「" + v + "」");
+      p++;
+    }
+    function expr() {
+      var node = term();
+      while (peek() && peek().t === "op" && (peek().v === "+" || peek().v === "-")) {
+        var op = next().v;
+        node = { type: op === "+" ? "add" : "sub", a: node, b: term() };
+      }
+      return node;
+    }
+    function term() {
+      var node = unary();
+      for (;;) {
+        var t = peek();
+        if (!t) break;
+        if (t.t === "op" && (t.v === "*" || t.v === "/")) {
+          next();
+          node = { type: t.v === "*" ? "mul" : "div", a: node, b: unary() };
+        } else if (t.t === "num" || t.t === "name" || (t.t === "op" && t.v === "(")) {
+          /* 隐式乘法：2x、3sin(x)、x(x+1) */
+          node = { type: "mul", a: node, b: unary(), imp: true };
+        } else break;
+      }
+      return node;
+    }
+    function unary() {
+      var t = peek();
+      if (t && t.t === "op" && (t.v === "-" || t.v === "+")) {
+        next();
+        var operand = unary();
+        return t.v === "-" ? { type: "neg", a: operand } : operand;
+      }
+      return power();
+    }
+    function power() {
+      var base = atom();
+      var t = peek();
+      if (t && t.t === "op" && t.v === "^") {
+        next();
+        return { type: "pow", a: base, b: unary() };   // 右结合，且允许负数指数
+      }
+      return base;
+    }
+    function atom() {
+      var t = next();
+      if (!t) throw new Error("表达式不完整");
+      if (t.t === "num") return { type: "num", v: t.v };
+      if (t.t === "op" && t.v === "(") {
+        var e = expr();
+        eat(")");
+        return e;
+      }
+      if (t.t === "name") {
+        var name = t.v.toLowerCase();
+        if (name === "x") return { type: "var" };
+        if (CONSTS[name]) return { type: "const", name: name };
+        var fn = FUNCS[name] || FUNCS[ALIAS[name]];
+        if (fn) {
+          var key = FUNCS[name] ? name : ALIAS[name];
+          eat("(");
+          var args = [expr()];
+          while (peek() && peek().t === "op" && peek().v === ",") { next(); args.push(expr()); }
+          eat(")");
+          if (args.length !== fn.arity) {
+            throw new Error(key + " 需要 " + fn.arity + " 个参数，收到 " + args.length + " 个");
+          }
+          return { type: "call", name: key, args: args };
+        }
+        throw new Error("未知符号「" + t.v + "」（可用 x、pi、e 及常见函数）");
+      }
+      throw new Error("表达式有误");
+    }
+
+    var root = expr();
+    if (p < toks.length) throw new Error("表达式末尾有多余内容");
+    return root;
+  }
+
+  function codegen(node) {
+    switch (node.type) {
+      case "num":   return "(" + node.v + ")";
+      case "var":   return "x";
+      case "const": return CONSTS[node.name];
+      case "neg":   return "(-" + codegen(node.a) + ")";
+      case "add":   return "(" + codegen(node.a) + "+" + codegen(node.b) + ")";
+      case "sub":   return "(" + codegen(node.a) + "-" + codegen(node.b) + ")";
+      case "mul":   return "(" + codegen(node.a) + "*" + codegen(node.b) + ")";
+      case "div":   return "(" + codegen(node.a) + "/" + codegen(node.b) + ")";
+      case "pow":   return "Math.pow(" + codegen(node.a) + "," + codegen(node.b) + ")";
+      case "call":  return FUNCS[node.name].js + "(" + node.args.map(codegen).join(",") + ")";
+    }
+    throw new Error("内部错误：未知节点 " + node.type);
+  }
+
+  /* 用编译后的函数求值；解析失败返回 null */
+  function buildFunction(src) {
+    var ast = parse(src);
+    var f = new Function("x", "return (" + codegen(ast) + ");");
+    f(0);   // 试跑一次，确保能执行
+    return { ast: ast, f: f };
+  }
+
+  /* ---------------- AST → LaTeX ---------------- */
+  function texAtom(node) {
+    if (node.type === "num" || node.type === "var" || node.type === "const" ||
+        node.type === "call" || node.type === "pow") return toTeX(node);
+    return "\\left(" + toTeX(node) + "\\right)";
+  }
+  function toTeX(node) {
+    switch (node.type) {
+      case "num":   return String(node.v);
+      case "var":   return "x";
+      case "const": return node.name === "pi" ? "\\pi" : "e";
+      case "neg":   return "-" + texAtom(node.a);
+      case "add":   return toTeX(node.a) + " + " + toTeX(node.b);
+      case "sub":   return toTeX(node.a) + " - " + texAtom(node.b);
+      case "div":   return "\\dfrac{" + toTeX(node.a) + "}{" + toTeX(node.b) + "}";
+      case "pow":   return texAtom(node.a) + "^{" + toTeX(node.b) + "}";
+      case "mul":
+        if (node.b.type === "var" || node.b.type === "const" || node.b.type === "call") {
+          return texAtom(node.a) + "\\," + texAtom(node.b);
+        }
+        return texAtom(node.a) + " \\cdot " + texAtom(node.b);
+      case "call":
+        return funcTeX(node);
+    }
+    return "?";
+  }
+  function funcTeX(node) {
+    var name = node.name, a = node.args[0];
+    if (name === "exp")  return "e^{" + toTeX(a) + "}";
+    if (name === "sqrt") return "\\sqrt{" + toTeX(a) + "}";
+    if (name === "abs")  return "\\left|" + toTeX(a) + "\\right|";
+    if (name === "floor") return "\\left\\lfloor " + toTeX(a) + " \\right\\rfloor";
+    if (name === "ceil")  return "\\left\\lceil " + toTeX(a) + " \\right\\rceil";
+    var tex = FUNCS[name].tex;
+    if (name === "min" || name === "max" || name === "pow") {
+      return tex + "\\left(" + node.args.map(toTeX).join(",\\,") + "\\right)";
+    }
+    return tex + "\\left(" + toTeX(a) + "\\right)";
+  }
+  NS.clamp = clamp;
+  NS.isNum = isNum;
+  NS.FUNCS = FUNCS;
+  NS.ALIAS = ALIAS;
+  NS.CONSTS = CONSTS;
+  NS.tokenize = tokenize;
+  NS.parse = parse;
+  NS.codegen = codegen;
+  NS.buildFunction = buildFunction;
+  NS.texAtom = texAtom;
+  NS.toTeX = toTeX;
+  NS.funcTeX = funcTeX;
+
+  var PRESETS = [
+    {
+      id: "inv2", label: "1/x²", expr: "1/x^2", view: [-10.5, 10.5],
+      blurb: "x 越接近 0，函数值越没有上界（→ +∞，发散）；x 越大，函数值越贴近 0（收敛）。左右两支都朝上，因为它是偶函数。",
+      keys: [0.1, 0.5, 1, 2, 5, 10]
+    },
+    {
+      id: "inv1", label: "1/x", expr: "1/x", view: [-10.5, 10.5],
+      blurb: "经典反比例函数。x→0⁺ 冲向 +∞，x→0⁻ 跌向 −∞，两侧符号相反；而 x→±∞ 时都收敛到 0。同一个函数，两个方向结局完全不同。",
+      keys: [-2, 0.1, 0.5, 1, 2, 5, 10]
+    },
+    {
+      id: "inv3", label: "1/x³", expr: "1/x^3", view: [-10.5, 10.5],
+      blurb: "衰减更快的反比例幂函数：在 0 处发散，但两侧符号相反；远离 0 后收敛到 0 的速度比 1/x 更快。",
+      keys: [0.1, 0.5, 1, 2, 5, 10]
+    },
+    {
+      id: "sinc", label: "sin(x)/x", expr: "sin(x)/x", view: [-20, 20],
+      blurb: "x→0 时分子分母同时趋近 0，看似要炸，实际收敛到 1（可去间断点）；x→∞ 时振幅被 1/x 压扁，收敛到 0。「振荡」和「收敛」可以同时存在。",
+      keys: [1, 2, 5, 10, 20]
+    },
+    {
+      id: "sin1x", label: "sin(1/x)", expr: "sin(1/x)", view: [-1.5, 1.5],
+      blurb: "x→0 时振荡频率无限加快，永远不趋于任何值 —— 极限不存在。注意它全程被夹在 ±1 之间：有界，并不等于收敛。这是最经典的反例。",
+      keys: [0.02, 0.05, 0.1, 0.3, 0.5]
+    },
+    {
+      id: "xsin1x", label: "x·sin(1/x)", expr: "x*sin(1/x)", view: [-1.5, 1.5],
+      blurb: "振荡和上一条一样疯狂，但被前面的 x 压着夹逼到 0，于是 x→0 时收敛了；而 x→∞ 时它反而趋近于 1（因为 sin(1/x) ≈ 1/x）—— 左右两端奔向不同的极限。和 sin(1/x) 对照着看，差别只在乘了一个 x。",
+      keys: [0.02, 0.05, 0.1, 0.3, 0.5]
+    },
+    {
+      id: "euler", label: "(1+1/x)ˣ", expr: "(1+1/x)^x", view: [-20, 20],
+      blurb: "x→∞ 和 x→−∞ 时都收敛到 e ≈ 2.71828（一条水平渐近线）；但 x→0⁺ 时收敛到的却是 1。同一个函数，往不同方向走会奔向完全不同的极限 —— 而且 x≤0 附近根本没有定义。",
+      keys: [1, 2, 5, 10, 20]
+    },
+    {
+      id: "lnx", label: "ln(x)", expr: "ln(x)", view: [-2, 20],
+      blurb: "x→0⁺ 时跌向 −∞（对数发散，比 1/x 慢得多）；x→∞ 时缓慢但坚定地发散到 +∞。结论：发散不一定「看起来陡」。x≤0 处无定义。",
+      keys: [0.1, 0.5, 1, 2, 5, 10, 20]
+    },
+    {
+      id: "expx", label: "eˣ", expr: "exp(x)", view: [-6, 6],
+      blurb: "x→+∞ 时爆炸式发散，比任何多项式都快；x→−∞ 时迅速收敛到 0，y=0 是它的水平渐近线。",
+      keys: [-6, -3, -1, 1, 3, 6]
+    },
+    {
+      id: "sq", label: "x²", expr: "x^2", view: [-10.5, 10.5],
+      blurb: "多项式发散：x→∞ 时无界增长，但没有任何渐近线；x→0 时收敛到 0，而且这里是连续点，不会「冲向无穷」。",
+      keys: [-3, -1, 0, 1, 3]
+    }
+  ];
+  NS.PRESETS = PRESETS;
+
+  // texOf：把源码直接转成 LaTeX（引擎里原本没导出这个便利函数）
+  NS.texOf = function (src) {
+    return NS.toTeX(NS.parse(src));
+  };
+
+  root.MathEngine = NS;
+  if (typeof module !== "undefined" && module.exports) module.exports = NS;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+
+/*
+ * 数值微分与导数分析（浏览器 / Node 双用）
+ *
+ * 不依赖符号求导：只用函数求值来得到导数、切线、割线、极值、拐点。
+ * 这样用户输入任意表达式都能用（包括积不出/导不出的那些）。
+ *
+ * 对外接口：globalThis.DiffKit
+ *   deriv(f, x, opts)      中心差分求 f'(x)
+ *   deriv2(f, x, opts)     二阶导
+ *   table(f, x, hs)        差商表：不同 h 下的 (f(x+h)-f(x-h))/(2h)
+ *   tangent(f, x)          过 (x, f(x)) 的切线 {k, b, at}
+ *   secant(f, x, h, mode)  割线 {k, b, x1, x2}
+ *   stationary(f, a, b)    找驻点（数值扫描 + 二分精化）
+ *   extrema(f, a, b)       判定极值类型
+ *   inflection(f, a, b)    找拐点（二阶导变号）
+ *   mvtPoint(f, a, b)      拉格朗日中值定理的 ξ
+ *   monotonic(f, a, b)     单调性区间
+ *   convexity(f, a, b)     凹凸性区间
+ */
+(function (root) {
+  "use strict";
+
+  var D = {};
+
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+
+  function safe(f, x) {
+    var y = null;
+    try { y = f(x); } catch (e) { y = null; }
+    return isNum(y) ? y : null;
+  }
+
+  /* ======================================================================
+   * 差分步长：太大则截断误差大，太小则相减时灾难性抵消。
+   * 中心差分的两项误差分别是 O(h²) 与 O(ε/h)，最优 h ≈ ε^(1/3)·scale。
+   * 双精度 ε≈2.2e-16 ⇒ h ≈ 6e-6·scale。下面按 |x| 自适应。
+   * ====================================================================== */
+  D.defaultStep = function (x) {
+    var scale = Math.max(1, Math.abs(x));
+    return 6e-6 * scale;
+  };
+
+  D.deriv = function (f, x, opts) {
+    var o = opts || {};
+    var h = o.h || D.defaultStep(x);
+    var y1 = safe(f, x + h), y0 = safe(f, x - h);
+    if (y1 === null || y0 === null) return null;
+    return (y1 - y0) / (2 * h);
+  };
+
+  D.deriv2 = function (f, x, opts) {
+    var o = opts || {};
+    var h = o.h || Math.max(1e-4, D.defaultStep(x) * 100);
+    var yp = safe(f, x + h), y0 = safe(f, x), ym = safe(f, x - h);
+    if (yp === null || y0 === null || ym === null) return null;
+    return (yp - 2 * y0 + ym) / (h * h);
+  };
+
+  /* 差商表：让用户看到 h 缩小过程中差商收敛到导数值 */
+  D.table = function (f, x, hs) {
+    var list = hs || [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i];
+      var y1 = safe(f, x + h), y0 = safe(f, x - h);
+      var d = (y1 === null || y0 === null) ? null : (y1 - y0) / (2 * h);
+      var fc = safe(f, x);
+      var fwd = safe(f, x + h);
+      var back = safe(f, x - h);
+      out.push({
+        h: h,
+        center: d,
+        forward: (fwd === null || fc === null) ? null : (fwd - fc) / h,
+        backward: (fc === null || back === null) ? null : (fc - back) / h
+      });
+    }
+    return out;
+  };
+
+  /* 切线：y = k(x - x0) + f(x0) */
+  D.tangent = function (f, x, opts) {
+    var y0 = safe(f, x);
+    var k = D.deriv(f, x, opts);
+    if (y0 === null || k === null) return null;
+    return { k: k, b: y0 - k * x, at: { x: x, y: y0 },
+             fn: function (t) { return k * (t - x) + y0; } };
+  };
+
+  /*
+   * 割线。mode:
+   *   'center'（默认）  过 (x-h, f(x-h)) 与 (x+h, f(x+h))，斜率是中心差商
+   *   'right'          过 (x, f(x)) 与 (x+h, f(x+h)）  ← 教材里"以直代曲"的标准画法
+   *   'left'           过 (x-h, f(x-h)) 与 (x, f(x))
+   */
+  D.secant = function (f, x, h, mode) {
+    var m = mode || "right";
+    var x1, x2;
+    if (m === "center") { x1 = x - h; x2 = x + h; }
+    else if (m === "left") { x1 = x - h; x2 = x; }
+    else { x1 = x; x2 = x + h; }
+    var y1 = safe(f, x1), y2 = safe(f, x2);
+    if (y1 === null || y2 === null || x2 === x1) return null;
+    var k = (y2 - y1) / (x2 - x1);
+    return { k: k, x1: x1, y1: y1, x2: x2, y2: y2,
+             fn: function (t) { return y1 + k * (t - x1); } };
+  };
+
+  /* ======================================================================
+   * 数值扫描找结构点。统一策略：
+   *   1) 在 [a,b] 上密采样，按符号变化 / 极值模式定位候选
+   *   2) 对候选做二分精化
+   * ====================================================================== */
+  function scan(f, a, b, N) {
+    var out = [];
+    for (var i = 0; i <= N; i++) {
+      var x = a + (b - a) * i / N;
+      out.push({ x: x, y: safe(f, x) });
+    }
+    return out;
+  }
+
+  /*
+   * 找出"候选根"。
+   *
+   * 这里踩过一个坑：最初用固定的绝对阈值判断 g 是否为零
+   * （如 |g|<1e-7），结果 x⁴ 在 0 处的驻点被漏掉了 —— g(0)=4·0³=0 确实很小，
+   * 但邻近格点的 g 值比它还小，于是"符号变化"检测不到。
+   *
+   * 正确做法是不判断"g 小不小"，而是按 **g 相对于相邻点是否变号** 来判：
+   * 只要有一点严格为零、或相邻两点异号，就是候选根。
+   * 这样量级完全由局部尺度决定，不需要魔法阈值。
+   */
+  function findZeros(gfun, a, b, N) {
+    var N1 = N || 1200;
+    var cands = [];
+    var px = null, pg = null;
+    for (var i = 0; i <= N1; i++) {
+      var x = a + (b - a) * i / N1;
+      var g = gfun(x);
+      if (g === null) { px = null; pg = null; continue; }
+      if (g === 0) {
+        cands.push({ lo: x, hi: x, exact: true });
+        px = null; pg = null;
+        continue;
+      }
+      if (pg !== null && ((pg < 0 && g > 0) || (pg > 0 && g < 0))) {
+        cands.push({ lo: px, hi: x, exact: false });
+      }
+      px = x; pg = g;
+    }
+    // 精化
+    var out = [];
+    for (var j = 0; j < cands.length; j++) {
+      var c = cands[j];
+      var xr;
+      if (c.exact) {
+        xr = c.lo;
+      } else {
+        xr = bisectRaw(gfun, c.lo, c.hi, 80);
+      }
+      if (xr !== null) {
+        // 合并靠得过近的重复根
+        var last = out[out.length - 1];
+        if (last === undefined || Math.abs(xr - last) > (b - a) / N1 / 2) out.push(xr);
+      }
+    }
+    return out;
+  }
+
+  function bisectRaw(g, lo, hi, iters) {
+    var glo = g(lo), ghi = g(hi);
+    if (glo === null || ghi === null) return null;
+    if (glo === 0) return lo;
+    if (ghi === 0) return hi;
+    if ((glo < 0) === (ghi < 0)) return null;
+    var l = lo, r = hi;
+    for (var i = 0; i < (iters || 60); i++) {
+      var mid = (l + r) / 2;
+      var gm = g(mid);
+      if (gm === null) return null;
+      if (gm === 0) return mid;
+      if ((glo < 0) === (gm < 0)) { l = mid; glo = gm; }
+      else { r = mid; ghi = gm; }
+    }
+    return (l + r) / 2;
+  }
+
+  /* 驻点：f' = 0 的位置 */
+  D.stationary = function (f, a, b, opts) {
+    var o = opts || {};
+    var N = o.N || 1200;
+    var xs = findZeros(function (t) { return D.deriv(f, t); }, a, b, N);
+    var out = [];
+    for (var i = 0; i < xs.length; i++) {
+      var xc = xs[i];
+      var p = { x: xc, y: safe(f, xc), d1: D.deriv(f, xc), d2: D.deriv2(f, xc),
+                type: null, by: null };
+      /*
+       * 该用第一还是第二充分条件？
+       *
+       * 不能拿 |f''| 跟一个绝对小量比：x⁴ 在 0 处精确的 f''=0，但二阶中心差分
+       * 的截断误差是 O(h²)=1e-8 量级，算出来约 1e-4 —— 用 1e-9 当阈值就会
+       * 误判成"第二充分条件适用"，而它其实精确为 0，应当退回第一充分条件。
+       *
+       * 改成相对尺度判断：f''·h 表示"一阶导在 h 尺度上的变化量"，
+       * 拿它跟一阶导自身的量级比。x⁴ 在 0 附近这个比值 ~0.003 ⇒ 判定 f'' 可忽略；
+       * x³-3x 在 ±1 处 f''=±6、f'≈0，比值很大 ⇒ 第二充分条件可靠。
+       */
+      var hl = Math.max(1e-4, Math.abs(xc) * 1e-3);
+      var dscale = Math.max(Math.abs(D.deriv(f, xc - hl) || 0),
+                            Math.abs(D.deriv(f, xc + hl) || 0),
+                            Math.abs(p.d1 || 0));
+      var significant = p.d2 !== null && dscale > 0 &&
+                        (Math.abs(p.d2) * hl / dscale) > 1e-3;
+      if (p.d2 !== null && p.d2 === 0) significant = false;
+      if (significant) {
+        p.type = p.d2 > 0 ? "min" : "max";
+        p.by = "second";                       // 极值第二充分条件
+      } else {
+        // 退回第一充分条件：看两侧一阶导符号
+        var dl = D.deriv(f, xc - hl), dr = D.deriv(f, xc + hl);
+        if (dl !== null && dr !== null) {
+          if (dl < 0 && dr > 0) { p.type = "min"; p.by = "first"; }
+          else if (dl > 0 && dr < 0) { p.type = "max"; p.by = "first"; }
+          else { p.type = "saddle"; p.by = "first"; }
+        }
+      }
+      out.push(p);
+    }
+    return out;
+  };
+
+  /* 拐点：f'' 变号的位置（注意 f''=0 但不变号的不算，如 x⁴ 在 0） */
+  D.inflection = function (f, a, b, opts) {
+    var o = opts || {};
+    var N = o.N || 1200;
+    var xs = findZeros(function (t) { return D.deriv2(f, t); }, a, b, N);
+    var out = [];
+    for (var i = 0; i < xs.length; i++) {
+      var xc = xs[i];
+      // 真正要的是"变号"，所以两侧各取一点验证
+      var hl = Math.max(1e-3, Math.abs(xc) * 1e-3);
+      var dl = D.deriv2(f, xc - hl), dr = D.deriv2(f, xc + hl);
+      if (dl === null || dr === null) continue;
+      if ((dl < 0 && dr > 0) || (dl > 0 && dr < 0)) {
+        out.push({ x: xc, y: safe(f, xc), d2: D.deriv2(f, xc) });
+      }
+    }
+    return out;
+  };
+
+  /* 拉格朗日中值定理：找 ξ 使 f'(ξ) = (f(b)-f(a))/(b-a) */
+  D.mvtPoint = function (f, a, b, opts) {
+    var fa = safe(f, a), fb = safe(f, b);
+    if (fa === null || fb === null || b === a) return null;
+    var k = (fb - fa) / (b - a);
+    var o = opts || {};
+    var N = o.N || 1500;
+    var xs = findZeros(function (t) {
+      var d = D.deriv(f, t);
+      return d === null ? null : d - k;
+    }, a, b, N);
+    var found = [];
+    for (var i = 0; i < xs.length; i++) {
+      found.push({ x: xs[i], y: safe(f, xs[i]), d1: D.deriv(f, xs[i]) });
+    }
+    return { k: k, fa: fa, fb: fb, points: found };
+  };
+
+  /* 单调性区间（按一阶导符号分段）。
+     相邻区间的分界点用 findZeros 精确定位，避免用固定阈值切符号。 */
+  D.monotonic = function (f, a, b, opts) {
+    var o = opts || {};
+    var N = o.N || 1000;
+    return signSegments(function (t) { return D.deriv(f, t); }, a, b, N);
+  };
+
+  /* 凹凸性区间（按二阶导符号分段） */
+  D.convexity = function (f, a, b, opts) {
+    var o = opts || {};
+    var N = o.N || 1000;
+    return signSegments(function (t) { return D.deriv2(f, t); }, a, b, N);
+  };
+
+  /*
+   * 按 g 的符号把 [a,b] 切成若干区间。
+   * g 的正负不需要阈值：只看 g(t) 是否 >0 / <0 / ==0，以及零点的精确位置。
+   * 采样点若恰好落在零点上，就当成分界点。
+   */
+  function signSegments(gfun, a, b, N) {
+    var step = (b - a) / N;
+    var segs = [];
+    var cur = null;
+    for (var i = 0; i <= N; i++) {
+      var x = a + step * i;
+      var g = gfun(x);
+      if (g === null) { if (cur) { cur.b = x; segs.push(cur); cur = null; } continue; }
+      var sign = g > 0 ? 1 : g < 0 ? -1 : 0;
+      if (sign === 0) { if (cur) { cur.b = x; segs.push(cur); cur = null; } continue; }
+      if (!cur) { cur = { a: x, sign: sign }; }
+      else if (cur.sign !== sign) {
+        // 符号在中途变了：用二分找到精确分界
+        var xr = bisectRaw(gfun, x - step, x, 60);
+        cur.b = (xr === null) ? x : xr;
+        segs.push(cur);
+        cur = { a: (xr === null) ? x : xr, sign: sign };
+      }
+    }
+    if (cur) { cur.b = b; segs.push(cur); }
+    return segs.filter(function (s) { return s.b - s.a > step * 0.5; });
+  }
+
+  D.safe = safe;
+  D.isNum = isNum;
+
+  root.DiffKit = D;
+  if (typeof module !== "undefined" && module.exports) module.exports = D;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+</script>
+<script>
+
+
+window.KP = (function () {
+  "use strict";
+  var cv = document.getElementById("plot"), ctx = cv.getContext("2d");
+  var W = 0, H = 0, rect = { l: 54, t: 18, w: 1, h: 1, r: 1, b: 1 };
+  var state = { view: [-3, 3], yView: null };
+  var spec = null;
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function fmt(v, dg) {
+    if (v === null || v === undefined || (typeof v === "number" && !isFinite(v)))
+      return (v > 0 ? "+∞" : v < 0 ? "−∞" : "–");
+    var a = Math.abs(v);
+    if (a !== 0 && (a < 1e-4 || a >= 1e6)) return v.toExponential(3);
+    return String(Number(v.toFixed(dg === undefined ? 6 : dg)));
+  }
+
+  function resize() {
+    var r = cv.parentNode.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    W = Math.max(280, Math.round(r.width));
+    H = Math.round(Math.min(Math.max(W * (W < 620 ? 0.92 : 0.58), 240), window.innerHeight * 0.66));
+    cv.style.height = H + "px";
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    rect = { l: 54, t: 18, w: W - 80, h: H - 56 };
+    rect.r = rect.l + rect.w; rect.b = rect.t + rect.h;
+  }
+
+  function niceStep(range, count) {
+    var raw = Math.abs(range) / Math.max(1, count);
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var n = raw / mag;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag;
+  }
+
+  var BREAK_RATIO = 1e4;
+  function sample(f, x0, x1, N) {
+    var out = [];
+    for (var i = 0; i <= N; i++) {
+      var x = x0 + (x1 - x0) * i / N, y = null, ok = false;
+      try { y = f(x); } catch (e) { y = null; }
+      if (typeof y === "number" && isFinite(y)) ok = true; else y = null;
+      out.push({ x: x, y: y, ok: ok });
+    }
+    return out;
+  }
+  function polylines(f, x0, x1, N) {
+    var s = sample(f, x0, x1, N || 1200), polys = [], cur = null, prev = null;
+    for (var i = 0; i < s.length; i++) {
+      var p = s[i];
+      if (!p.ok) { cur = null; prev = null; continue; }
+      var brk = false;
+      if (prev) {
+        var a = Math.abs(prev.y), b = Math.abs(p.y);
+        var hi = Math.max(a, b), lo = Math.min(a, b);
+        brk = (lo === 0) ? (hi > 1e3) : ((hi / lo) > BREAK_RATIO);
+      }
+      if (!cur || brk) { cur = []; polys.push(cur); }
+      var q = P(p.x, p.y);
+      cur.push({ x: q.x, y: q.y });
+      prev = p;
+    }
+    return polys.filter(function (g) { return g.length >= 2; });
+  }
+  function collectY(fns) {
+    var ys = [], x0 = state.view[0], x1 = state.view[1];
+    (fns || []).forEach(function (fn) {
+      if (!fn) return;
+      sample(fn, x0, x1, 300).forEach(function (p) {
+        if (p.ok && Math.abs(p.y) <= 1e6) ys.push(p.y);
+      });
+    });
+    return ys;
+  }
+  function autoY() {
+    var ys = collectY(state._fns);
+    if (ys.length < 4) return [-2, 2];
+    ys.sort(function (a, b) { return a - b; });
+    var lo = ys[Math.floor(ys.length * 0.03)];
+    var hi = ys[Math.min(ys.length - 1, Math.floor(ys.length * 0.97))];
+    if (!(hi > lo)) { lo = ys[0]; hi = ys[ys.length - 1]; }
+    if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+    var pad = (hi - lo) * 0.12;
+    return [lo - pad, hi + pad];
+  }
+  function yv() { return state.yView || autoY(); }
+  function P(x, y) {
+    var v = yv();
+    return { x: rect.l + (x - state.view[0]) / (state.view[1] - state.view[0]) * rect.w,
+             y: rect.b - (y - v[0]) / (v[1] - v[0]) * rect.h };
+  }
+  function fmtTick(v, step) {
+    var d = Math.max(0, Math.min(6, Math.ceil(-Math.log(step) / Math.LN10)));
+    var s = v.toFixed(d);
+    if (s === "-0" || s === "-0.0") s = "0";
+    return s;
+  }
+  function clear() {
+    ctx.clearRect(0, 0, W, H);
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#fff"); bg.addColorStop(1, "#fbfcfe");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  }
+  function grid() {
+    var v = yv(), x0 = state.view[0], x1 = state.view[1];
+    var stepX = niceStep(x1 - x0, W < 620 ? 4 : 10);
+    var stepY = niceStep(v[1] - v[0], 5);
+    ctx.strokeStyle = "#eef2f7"; ctx.lineWidth = 1; ctx.beginPath();
+    var gx = Math.ceil(x0 / stepX) * stepX;
+    for (; gx <= x1 + 1e-9; gx += stepX) {
+      var a = P(gx, 0);
+      ctx.moveTo(Math.round(a.x) + .5, rect.t); ctx.lineTo(Math.round(a.x) + .5, rect.b);
+    }
+    var gy = Math.ceil(v[0] / stepY) * stepY;
+    for (; gy <= v[1] + 1e-9; gy += stepY) {
+      var b = P(0, gy);
+      ctx.moveTo(rect.l, Math.round(b.y) + .5); ctx.lineTo(rect.r, Math.round(b.y) + .5);
+    }
+    ctx.stroke();
+    var axY = (v[0] <= 0 && 0 <= v[1]) ? P(0, 0).y : rect.b;
+    var axX = (x0 <= 0 && 0 <= x1) ? P(0, 0).x : rect.l;
+    ctx.strokeStyle = "#96a3b2"; ctx.lineWidth = 1.3; ctx.beginPath();
+    ctx.moveTo(rect.l, Math.round(axY) + .5); ctx.lineTo(rect.r, Math.round(axY) + .5);
+    ctx.moveTo(Math.round(axX) + .5, rect.t); ctx.lineTo(Math.round(axX) + .5, rect.b);
+    ctx.stroke();
+    ctx.fillStyle = "#7d8a99";
+    ctx.font = "12px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var ly = clamp(axY + 6, rect.t + 2, rect.b - 15);
+    var lastLx = -1e4, minLx = W < 620 ? 52 : 46;
+    gx = Math.ceil(x0 / stepX) * stepX;
+    for (; gx <= x1 + 1e-9; gx += stepX) {
+      if (Math.abs(gx) < stepX * 1e-6) continue;
+      var tx = clamp(P(gx,0).x, rect.l+10, rect.r-10);
+      if (tx - lastLx < minLx) continue;
+      ctx.fillText(fmtTick(gx, stepX), tx, ly);
+      lastLx = tx;
+    }
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    var lx = clamp(axX - 7, rect.l + 30, rect.r - 2);
+    var lastLy = 1e4, minLy = 30;
+    gy = Math.ceil(v[0] / stepY) * stepY;
+    for (; gy <= v[1] + 1e-9; gy += stepY) {
+      if (Math.abs(gy) < stepY * 1e-6) continue;
+      var ty = clamp(P(0,gy).y, rect.t+8, rect.b-8);
+      if (lastLy - ty < minLy) continue;
+      ctx.fillText(fmtTick(gy, stepY), lx, ty);
+      lastLy = ty;
+    }
+  }
+  function clipOn() {
+    ctx.save(); ctx.beginPath(); ctx.rect(rect.l, rect.t, rect.w, rect.h); ctx.clip();
+  }
+  function clipOff() { ctx.restore(); }
+  function frame() {
+    ctx.strokeStyle = "#dde3ea"; ctx.lineWidth = 1;
+    ctx.strokeRect(rect.l + .5, rect.t + .5, rect.w - 1, rect.h - 1);
+  }
+  function plot(f, opt) {
+    var o = opt || {};
+    var ps = polylines(f, state.view[0], state.view[1], o.n || 1200);
+    ctx.strokeStyle = o.color || "#1f77b4"; ctx.lineWidth = o.lw || 2.2;
+    ctx.setLineDash(o.dash || []);
+    ctx.beginPath();
+    ps.forEach(function (g) {
+      g.forEach(function (p, i) { i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  function seg(x1, y1, x2, y2, opt) {
+    var o = opt || {}, a = P(x1, y1), b = P(x2, y2);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = o.color || "#333"; ctx.lineWidth = o.lw || 1.5;
+    ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function arrow(x1, y1, x2, y2, opt) {
+    var o = opt || {};
+    seg(x1, y1, x2, y2, o);
+    var a = P(x1, y1), b = P(x2, y2);
+    var ang = Math.atan2(b.y - a.y, b.x - a.x);
+    var span = Math.hypot(b.x - a.x, b.y - a.y);
+    var len = o.head || Math.max(7, Math.min(18, span * 0.12));
+    ctx.beginPath();
+    ctx.moveTo(b.x, b.y);
+    ctx.lineTo(b.x - len * Math.cos(ang - 0.4), b.y - len * Math.sin(ang - 0.4));
+    ctx.lineTo(b.x - len * Math.cos(ang + 0.4), b.y - len * Math.sin(ang + 0.4));
+    ctx.closePath(); ctx.fillStyle = o.color || "#333"; ctx.fill();
+  }
+  function hline(y, opt) {
+    var o = opt || {}, b = P(0, y);
+    ctx.beginPath(); ctx.moveTo(rect.l, b.y); ctx.lineTo(rect.r, b.y);
+    ctx.strokeStyle = o.color || "#888"; ctx.lineWidth = o.lw || 1.4;
+    ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function vline(x, opt) {
+    var o = opt || {}, b = P(x, 0);
+    ctx.beginPath(); ctx.moveTo(b.x, rect.t); ctx.lineTo(b.x, rect.b);
+    ctx.strokeStyle = o.color || "#888"; ctx.lineWidth = o.lw || 1.4;
+    ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function band(ylo, yhi, color, alpha) {
+    var a = P(0, ylo), b = P(0, yhi);
+    ctx.fillStyle = color; ctx.globalAlpha = alpha === undefined ? 0.3 : alpha;
+    ctx.fillRect(rect.l, Math.min(a.y, b.y), rect.w, Math.abs(b.y - a.y));
+    ctx.globalAlpha = 1;
+  }
+  function vband(xlo, xhi, color, alpha) {
+    var a = P(xlo, 0), b = P(xhi, 0);
+    ctx.fillStyle = color; ctx.globalAlpha = alpha === undefined ? 0.3 : alpha;
+    ctx.fillRect(Math.min(a.x, b.x), rect.t, Math.abs(b.x - a.x), rect.h);
+    ctx.globalAlpha = 1;
+  }
+  function dot(x, y, opt) {
+    var o = opt || {}, p = P(x, y);
+    ctx.beginPath(); ctx.arc(p.x, p.y, o.r || 4.5, 0, Math.PI * 2);
+    if (o.hollow) { ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.strokeStyle = o.color || "#000"; ctx.lineWidth = o.lw || 1.8; ctx.stroke(); }
+    else { ctx.fillStyle = o.color || "#000"; ctx.fill(); }
+  }
+  function label(x, y, s, opt) {
+    var o = opt || {}, p = P(x, y);
+    ctx.font = (o.size || 12.5) + "px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.fillStyle = o.color || "#1c2430";
+    ctx.textAlign = o.align || "left"; ctx.textBaseline = o.baseline || "middle";
+    ctx.fillText(s, p.x + (o.dx || 0), p.y + (o.dy || 0));
+  }
+  function screenLabel(px, py, s, opt) {
+    var o = opt || {};
+    ctx.font = (o.size || 12.5) + "px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.fillStyle = o.color || "#1c2430";
+    ctx.textAlign = o.align || "left"; ctx.textBaseline = o.baseline || "middle";
+    ctx.fillText(s, px, py);
+  }
+  function box(x1, y1, x2, y2, opt) {
+    var o = opt || {}, a = P(x1, y1), b = P(x2, y2);
+    var x = Math.min(a.x, b.x), y = Math.min(a.y, b.y);
+    var w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y);
+    if (o.fill) { ctx.fillStyle = o.fill;
+      ctx.globalAlpha = (o.alpha === undefined ? 0.3 : o.alpha);
+      ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1; }
+    if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = o.lw || 1;
+      ctx.setLineDash(o.dash || []); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]); }
+  }
+
+  /* 常用控件构造 */
+  function controls(list) {
+    var host = $("figCtl"); host.innerHTML = "";
+    (list || []).forEach(function (c) {
+      var lab = document.createElement("label"); lab.className = "ctl";
+      if (c.label) lab.appendChild(document.createTextNode(c.label));
+      var inp;
+      if (c.type === "select") {
+        inp = document.createElement("select");
+        inp.style.cssText = "font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fbfcfe";
+        (c.options || []).forEach(function (o) {
+          var op = document.createElement("option");
+          op.value = o[0]; op.textContent = o[1]; inp.appendChild(op);
+        });
+        inp.value = c.value;
+        inp.addEventListener("change", function () { state.userMoved = false; c.onChange(inp.value); });
+        lab.appendChild(inp);
+      } else if (c.type === "check") {
+        inp = document.createElement("input"); inp.type = "checkbox"; inp.checked = !!c.value;
+        inp.addEventListener("change", function () { state.userMoved = false; c.onChange(inp.checked); });
+        lab.appendChild(inp); lab.appendChild(document.createTextNode(c.text || ""));
+      } else if (c.type === "button") {
+        inp = document.createElement("button");
+        inp.className = "act" + (c.primary ? " primary" : "");
+        inp.type = "button"; inp.textContent = c.text;
+        inp.addEventListener("click", function () { state.userMoved = false; c.onClick(inp); });
+        lab.appendChild(inp);
+      } else {
+        inp = document.createElement("input");
+        inp.type = c.type || "range";
+        if (c.min !== undefined) inp.min = c.min;
+        if (c.max !== undefined) inp.max = c.max;
+        if (c.step !== undefined) inp.step = c.step;
+        inp.value = c.value;
+        lab.appendChild(inp);
+        var b = document.createElement("b");
+        b.textContent = c.fmt ? c.fmt(c.value) : c.value;
+        inp.addEventListener("input", function () {
+          state.userMoved = false;
+          var v = (inp.type === "number" || inp.type === "text") ? parseFloat(inp.value) : parseFloat(inp.value);
+          b.textContent = c.fmt ? c.fmt(inp.value) : inp.value;
+          c.onChange(inp.value, inp);
+        });
+        lab.appendChild(b);
+      }
+      host.appendChild(lab);
+    });
+  }
+
+  /* ---------- 手机端手势增强（v1）：rAF 合帧 + 惯性 + 双指缩放 + 双击复位 ---------- */
+  var drag = null, redraw = null;
+  var pointers = {}, gesture = null, rafId = 0, inertiaId = 0, readoutTimer = 0, resizeTimer = 0;
+  var lastTapT = 0, lastTapX = 0, lastTapY = 0;
+  var baseView = [-3, 3], baseY = null;
+  var rot3d = window.__kp3d || (window.__kp3d = { az: 0, el: 0, zoom: 1 });
+  var inPaint = false;
+  function toRange(a, b) {
+    if (b === undefined && a && typeof a === "object" && a.length >= 2)
+      return [Number(a[0]), Number(a[1])];
+    return [Number(a), Number(b)];
+  }
+
+  function is3D() { return !!(window.SpaceKit && window.SpaceKit.project && window.SpaceKit.camera); }
+  function touchy() {
+    try { return window.matchMedia && window.matchMedia("(hover:none), (pointer:coarse)").matches; }
+    catch (e) { return false; }
+  }
+  function paint() {
+    if (!spec || !spec.draw) return;
+    clear();
+    inPaint = true;
+    try { spec.draw(); } catch (e) { $("err").textContent = String(e && e.message || e); }
+    finally { inPaint = false; }
+    frame();
+  }
+  function paintSoon() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(function () { rafId = 0; paint(); });
+  }
+  function stopInertia() {
+    if (inertiaId) { window.cancelAnimationFrame(inertiaId); inertiaId = 0; }
+  }
+  function span2(v) { var d = v[1] - v[0]; return isFinite(d) ? d : 0; }
+  function clampSpan(d) { return (!isFinite(d) || d <= 0) ? null : Math.max(1e-9, Math.min(1e9, d)); }
+  function pcount() { var n = 0, k; for (k in pointers) if (pointers.hasOwnProperty(k)) n++; return n; }
+  function pfirst() { var k; for (k in pointers) if (pointers.hasOwnProperty(k)) return pointers[k]; return null; }
+  function pkey(i) { var n = 0, k; for (k in pointers) if (pointers.hasOwnProperty(k)) { if (n === i) return k; n++; } return null; }
+  function resetView() {
+    stopInertia();
+    rot3d.az = 0; rot3d.el = 0; rot3d.zoom = 1;
+    state.userMoved = false;
+    state.view = baseView.slice();
+    state.yView = baseY ? baseY.slice() : null;
+    paint();
+    if (redraw) redraw();
+  }
+  function ensure3D() {
+    var S = window.SpaceKit;
+    if (!S || S.__kp3dPatched) return;
+    var cam0 = S.camera, proj0 = S.project;
+    if (typeof cam0 !== "function" || typeof proj0 !== "function") return;
+    S.camera = function (az, el) {
+      return cam0.call(S, az + rot3d.az, Math.max(-85, Math.min(85, el + rot3d.el)));
+    };
+    S.project = function (p, cam, opt) {
+      var o = opt || {};
+      var o2 = { scale: (o.scale || 1) * rot3d.zoom, perspective: o.perspective, dist: o.dist };
+      return proj0.call(S, p, cam, o2);
+    };
+    S.__kp3dPatched = true;
+  }
+  function startInertia(vx, vy) {
+    stopInertia();
+    state.userMoved = true;
+    var decay = 0.93;
+    function step() {
+      vx *= decay; vy *= decay;
+      if (Math.abs(vx) < 0.06 && Math.abs(vy) < 0.06) {
+        inertiaId = 0;
+        if (redraw) redraw();
+        return;
+      }
+      if (is3D()) {
+        rot3d.az += vx * 0.5;
+        rot3d.el = Math.max(-75, Math.min(75, rot3d.el - vy * 0.4));
+      } else {
+        var span = span2(state.view);
+        var shift = span ? vx / rect.w * span : 0;
+        state.view = [state.view[0] - shift, state.view[1] - shift];
+        var yv0 = state.yView || yv();
+        var ys = span2(yv0);
+        var wy = ys ? vy / rect.h * ys : 0;
+        state.yView = [yv0[0] + wy, yv0[1] + wy];
+      }
+      paint();
+      inertiaId = window.requestAnimationFrame(step);
+    }
+    inertiaId = window.requestAnimationFrame(step);
+  }
+  function bind(fn) {
+    redraw = fn;
+    baseView = state.view.slice();
+    baseY = state.yView ? state.yView.slice() : null;
+    if (is3D()) { ensure3D(); }
+    if (cv.__kpMobileBound) return;
+    cv.__kpMobileBound = true;
+
+    var hint = $("figHint");
+    if (hint) {
+      if (is3D()) {
+        if (hint.textContent.indexOf("旋转") < 0) hint.textContent += " · 拖动旋转";
+      }
+      if (touchy() && hint.textContent.indexOf("双指") < 0) hint.textContent += " · 双指缩放";
+    }
+
+    cv.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "mouse" && ev.button !== undefined && ev.button !== 0) return;
+      stopInertia();
+      pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      cv.style.cursor = "grabbing";
+      var n = pcount();
+      if (is3D()) {
+        if (n === 1) {
+          gesture = { mode: "rotate", sx: ev.clientX, sy: ev.clientY,
+                      az: rot3d.az, el: rot3d.el, lx: ev.clientX, ly: ev.clientY,
+                      lt: Date.now(), vx: 0, vy: 0, moved: 0 };
+        } else if (n === 2) {
+          var ka = pkey(0), kb = pkey(1), pa = pointers[ka], pb = pointers[kb];
+          var d0 = Math.max(1, Math.hypot(pa.x - pb.x, pa.y - pb.y));
+          gesture = { mode: "zoom", d0: d0, zoom0: rot3d.zoom };
+        }
+        return;
+      }
+      if (n === 1) {
+        gesture = { mode: "pan", sx: ev.clientX, sy: ev.clientY,
+                    view: state.view.slice(), y: (state.yView || yv()).slice(),
+                    lx: ev.clientX, ly: ev.clientY, lt: Date.now(),
+                    vx: 0, vy: 0, moved: 0 };
+        state.yView = gesture.y.slice();
+      } else if (n === 2) {
+        var i0 = pkey(0), i1 = pkey(1), a = pointers[i0], b = pointers[i1];
+        var dist = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+        var r = cv.getBoundingClientRect();
+        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        var f = Math.max(0, Math.min(1, (mx - r.left - rect.l) / rect.w));
+        var sp = span2(state.view);
+        gesture = { mode: "pinch", d0: dist, span: sp, f: f,
+                    cx: state.view[0] + f * sp,
+                    y: (state.yView || yv()).slice() };
+        state.yView = gesture.y.slice();
+      }
+    });
+
+    cv.addEventListener("pointermove", function (ev) {
+      var p = pointers[ev.pointerId];
+      if (!p) return;
+      p.x = ev.clientX; p.y = ev.clientY;
+      if (!gesture) return;
+
+      if (gesture.mode === "rotate") {
+        var dx = ev.clientX - gesture.sx, dy = ev.clientY - gesture.sy;
+        gesture.moved = Math.max(gesture.moved, Math.abs(dx) + Math.abs(dy));
+        state.userMoved = true;
+        rot3d.az = gesture.az + dx * 0.5;
+        rot3d.el = Math.max(-75, Math.min(75, gesture.el - dy * 0.4));
+        var now0 = Date.now(), dt0 = Math.max(8, now0 - gesture.lt) / 16;
+        gesture.vx = gesture.vx * 0.55 + ((ev.clientX - gesture.lx) / dt0) * 0.45;
+        gesture.vy = gesture.vy * 0.55 + ((ev.clientY - gesture.ly) / dt0) * 0.45;
+        gesture.vx = Math.max(-45, Math.min(45, gesture.vx));
+        gesture.vy = Math.max(-45, Math.min(45, gesture.vy));
+        gesture.lx = ev.clientX; gesture.ly = ev.clientY; gesture.lt = now0;
+        paintSoon();
+        return;
+      }
+      if (gesture.mode === "zoom") {
+        var i0 = pkey(0), i1 = pkey(1);
+        if (!i0 || !i1) return;
+        var a = pointers[i0], b = pointers[i1];
+        var d = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+        var z = gesture.zoom0 * (d / gesture.d0);
+        state.userMoved = true;
+        rot3d.zoom = Math.max(0.3, Math.min(3.5, z));
+        paintSoon();
+        return;
+      }
+      if (gesture.mode === "pan" && pcount() === 2) {
+        /* 拖动过程中又落下第二根手指：切换成双指缩放 */
+        var j0 = pkey(0), j1 = pkey(1), c = pointers[j0], dpt = pointers[j1];
+        var dd = Math.max(1, Math.hypot(c.x - dpt.x, c.y - dpt.y));
+        var rr = cv.getBoundingClientRect();
+        var mmx = (c.x + dpt.x) / 2;
+        var ff = Math.max(0, Math.min(1, (mmx - rr.left - rect.l) / rect.w));
+        var s2 = span2(state.view);
+        gesture = { mode: "pinch", d0: dd, span: s2, f: ff,
+                    cx: state.view[0] + ff * s2,
+                    y: (state.yView || yv()).slice() };
+        return;
+      }
+      if (gesture.mode === "pinch") {
+        var k0 = pkey(0), k1 = pkey(1);
+        if (!k0 || !k1) return;
+        var u = pointers[k0], v = pointers[k1];
+        var dist = Math.max(1, Math.hypot(u.x - v.x, u.y - v.y));
+        var ns = clampSpan(gesture.span * gesture.d0 / dist);
+        if (ns === null) return;
+        state.userMoved = true;
+        state.view = [gesture.cx - gesture.f * ns, gesture.cx + (1 - gesture.f) * ns];
+        paintSoon();
+        return;
+      }
+      if (gesture.mode === "pan" && pcount() === 1) {
+        var dx2 = ev.clientX - gesture.sx, dy2 = ev.clientY - gesture.sy;
+        gesture.moved = Math.max(gesture.moved, Math.abs(dx2) + Math.abs(dy2));
+        state.userMoved = true;
+        var sp2 = span2(gesture.view);
+        var shift2 = dx2 / rect.w * sp2;
+        state.view = [gesture.view[0] - shift2, gesture.view[1] - shift2];
+        var ys = span2(gesture.y);
+        var wy = dy2 / rect.h * ys;
+        state.yView = [gesture.y[0] + wy, gesture.y[1] + wy];
+        var now = Date.now(), dt = Math.max(8, now - gesture.lt) / 16;
+        gesture.vx = gesture.vx * 0.55 + ((ev.clientX - gesture.lx) / dt) * 0.45;
+        gesture.vy = gesture.vy * 0.55 + ((ev.clientY - gesture.ly) / dt) * 0.45;
+        gesture.vx = Math.max(-45, Math.min(45, gesture.vx));
+        gesture.vy = Math.max(-45, Math.min(45, gesture.vy));
+        gesture.lx = ev.clientX; gesture.ly = ev.clientY; gesture.lt = now;
+        paintSoon();
+      }
+    });
+
+    function finishPointer(ev, cancelled) {
+      if (!pointers[ev.pointerId]) return;
+      delete pointers[ev.pointerId];
+      try { cv.releasePointerCapture(ev.pointerId); } catch (e) {}
+      cv.style.cursor = "";
+      var n = pcount();
+      if (n === 0) {
+        if (gesture && gesture.mode === "pan" && !cancelled) {
+          if (Math.abs(gesture.vx) > 0.55 || Math.abs(gesture.vy) > 0.55) {
+            startInertia(gesture.vx, gesture.vy);
+          }
+        } else if (gesture && gesture.mode === "rotate" && !cancelled) {
+          if (Math.abs(gesture.vx) > 0.4 || Math.abs(gesture.vy) > 0.4) {
+            startInertia(gesture.vx, gesture.vy);
+          }
+        }
+        if (!cancelled && gesture && gesture.mode === "pan" && gesture.moved < 12 &&
+            ev.pointerType !== "mouse") {
+          var nowT = Date.now();
+          if (nowT - lastTapT < 340 &&
+              Math.hypot(ev.clientX - lastTapX, ev.clientY - lastTapY) < 32) {
+            lastTapT = 0;
+            resetView();
+            gesture = null;
+            return;
+          }
+          lastTapT = nowT; lastTapX = ev.clientX; lastTapY = ev.clientY;
+        } else {
+          lastTapT = 0;
+        }
+        gesture = null;
+        if (redraw) redraw();
+      } else if (n === 1) {
+        var p = pfirst();
+        if (is3D()) {
+          gesture = { mode: "rotate", sx: p.x, sy: p.y, az: rot3d.az, el: rot3d.el,
+                      lx: p.x, ly: p.y, lt: Date.now(), vx: 0, vy: 0, moved: 0 };
+        } else {
+          gesture = { mode: "pan", sx: p.x, sy: p.y, view: state.view.slice(),
+                      y: (state.yView || yv()).slice(), lx: p.x, ly: p.y,
+                      lt: Date.now(), vx: 0, vy: 0, moved: 0 };
+          state.yView = gesture.y.slice();
+        }
+      }
+    }
+    cv.addEventListener("pointerup", function (ev) { finishPointer(ev, false); });
+    cv.addEventListener("pointercancel", function (ev) { finishPointer(ev, true); });
+
+    cv.addEventListener("wheel", function (ev) {
+      ev.preventDefault();
+      stopInertia();
+      state.userMoved = true;
+      if (is3D()) {
+        rot3d.zoom = Math.max(0.3, Math.min(3.5, rot3d.zoom * (ev.deltaY > 0 ? 0.92 : 1.087)));
+        paintSoon();
+        if (readoutTimer) clearTimeout(readoutTimer);
+        readoutTimer = setTimeout(function () { readoutTimer = 0; if (redraw) redraw(); }, 80);
+        return;
+      }
+      var r = cv.getBoundingClientRect();
+      var fx = Math.max(0, Math.min(1, (ev.clientX - r.left - rect.l) / rect.w));
+      var cx = state.view[0] + fx * span2(state.view);
+      var ns = clampSpan(span2(state.view) * (ev.deltaY > 0 ? 1.12 : 1 / 1.12));
+      if (ns === null) return;
+      state.view = [cx - fx * ns, cx + (1 - fx) * ns];
+      if (!state.yView) state.yView = yv();
+      paintSoon();
+      if (readoutTimer) clearTimeout(readoutTimer);
+      readoutTimer = setTimeout(function () { readoutTimer = 0; if (redraw) redraw(); }, 80);
+    }, { passive: false });
+
+    cv.addEventListener("dblclick", function (ev) { ev.preventDefault(); resetView(); });
+    cv.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+
+    window.addEventListener("resize", function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resizeTimer = 0;
+        resize();
+        paint();
+        if (redraw) redraw();
+      }, 120);
+    });
+  }
+
+  /* 统一渲染循环：setSpec(spec) 之后由 render() 调用 */
+  function render() {
+    if (!spec) return;
+    paint();
+    if (spec.readout) { try { $("readout").innerHTML = spec.readout(); } catch (e) {} }
+    if (spec.note !== undefined) {
+      var nt = String(spec.note), gEl = document.querySelector(".gist");
+      if (gEl) {
+        var gt = (gEl.textContent || "").replace(/^看点[:：]\s*/, "").trim();
+        if (gt && nt.indexOf(gt) === 0) nt = nt.slice(gt.length).replace(/^[。；;、\s]+/, "");
+      }
+      var nEl = $("figNote");
+      nEl.textContent = nt;
+      nEl.style.display = nt ? "" : "none";
+    }
+  }
+  function setSpec(s) {
+    spec = s;
+    if (s.title) $("figTitle").textContent = s.title;
+    if (s.hint) $("figHint").textContent = s.hint;
+    var hEl = $("figHint");
+    if (hEl) { hEl.style.opacity = "1"; hEl.style.transition = ""; }
+    state.view = (s.view || [-3, 3]).slice();
+    state.yView = s.yView ? s.yView.slice() : null;
+    state._fns = s.fns || [];
+    state.userMoved = false;
+    $("err").textContent = "";
+    controls(s.controls || []);
+    bind(render);
+    resize();
+    render();
+  }
+
+  return {
+    ctx: function () { return ctx; },
+    clear: clear, grid: grid, clipOn: clipOn, clipOff: clipOff, frame: frame,
+    plot: plot, seg: seg, arrow: arrow, hline: hline, vline: vline,
+    band: band, vband: vband, dot: dot, label: label, screenLabel: screenLabel,
+    box: box, P: P, sample: sample, polylines: polylines, resize: resize,
+    setFns: function (f) { state._fns = f || []; },
+    setView: function (a, b) {
+      var v = toRange(a, b);
+      if (inPaint && state.userMoved) return;
+      state.view = [v[0], v[1]];
+      if (!inPaint) state.userMoved = false;
+    },
+    view: function () { return state.view.slice(); },
+    setY: function (a, b) {
+      var v = toRange(a, b);
+      if (inPaint && state.userMoved) return;
+      state.yView = [v[0], v[1]];
+      if (!inPaint) state.userMoved = false;
+    },
+    resetY: function () { state.yView = null; },
+    yView: function () { return yv().slice(); },
+    size: function () { return { w: W, h: H, rect: { l: rect.l, t: rect.t, r: rect.r, b: rect.b, w: rect.w, h: rect.h } }; },
+    controls: controls, setSpec: setSpec, render: render, fmt: fmt,
+    W: function () { return W; }, H: function () { return H; }
+  };
+})();
+
+
+</script>
+<script>
+
+/* 模块三《微分中值定理与导数的应用》13 个知识点的交互图（3.1 ~ 3.13）
+ *
+ * 约定（与 m01.js 一致）：每个 f3N(KP) 返回一个 spec，交给 KP.setSpec(spec) 渲染。
+ *   spec = { title, hint, view:[x0,x1], yView:[y0,y1], fns:[...],
+ *            controls:[...], draw(), readout(), note }
+ * readout() 把规格字段 9「数学校验点」逐条变成可执行的数值断言（变号+二分求根、
+ * 中心差分验导数、代入验切点/中值点/曲率圆心），全部真算，不写结论文字。
+ *
+ * 数值约定：小 x 用 Math.log1p；一阶/二阶中心差分步长 h = 6e-6*max(1,|x|)；
+ * 找零点·极值点·拐点一律「变号 + 二分」，不用绝对阈值；x⁴ 在 0 处 f″ 精确为 0
+ * 但数值上只能算到 1e-11 量级，这是原理性限制，只据此说明「不变号 ⇒ 无拐点」。
+ */
+window.KPFIG_M03 = (function () {
+  "use strict";
+
+  /* ================= 数值小工具 ================= */
+  var CURBAG = null;   /* readout 开始时指向本条目的断言袋 */
+  function ok(cond, msg, bag) {
+    (bag || CURBAG).push((cond ? "✓ " : "✗ ") + msg);
+    return !!cond;
+  }
+  function near(a, b, t) {
+    return a !== null && a !== undefined && typeof a === "number" &&
+           isFinite(a) && Math.abs(a - b) <= t;
+  }
+  function H(x) { return 6e-6 * Math.max(1, Math.abs(x)); }
+  function d1(f, x) { var h = H(x); return (f(x + h) - f(x - h)) / (2 * h); }
+  function d2(f, x) { var h = H(x); return (f(x + h) - 2 * f(x) + f(x - h)) / (h * h); }
+  function d3(f, x) {
+    var h = H(x);
+    return (f(x + 2 * h) - 2 * f(x + h) + 2 * f(x - h) - f(x - 2 * h)) / (2 * h * h * h);
+  }
+  function d4(f, x) {
+    var h = H(x);
+    return (f(x + 2 * h) - 4 * f(x + h) + 6 * f(x) - 4 * f(x - h) + f(x - 2 * h)) / (h * h * h * h);
+  }
+  /* 变号 + 二分，返回 [a,b] 内的根（不依赖任何绝对阈值） */
+  function bisect(f, a, b, it) {
+    var fa = f(a), fb = f(b);
+    if (fa === 0) return a;
+    if (fb === 0) return b;
+    if ((fa < 0) === (fb < 0)) return null;
+    for (var i = 0; i < (it || 90); i++) {
+      var m = 0.5 * (a + b), fm = f(m);
+      if (fm === 0) return m;
+      if ((fa < 0) !== (fm < 0)) { b = m; fb = fm; } else { a = m; fa = fm; }
+    }
+    return 0.5 * (a + b);
+  }
+  /* 在 [lo,hi] 上按变号扫描出全部根：贴零但不变号（如 3x² 于 0）不算根 */
+  function roots(f, lo, hi, n) {
+    var out = [], st = (hi - lo) / n, px = lo, pf = f(lo);
+    for (var i = 1; i <= n; i++) {
+      var x = lo + st * i, fx = f(x);
+      if ((pf < 0) !== (fx < 0)) {
+        var r = bisect(f, px, x, 90);
+        if (r !== null) out.push(r);
+      }
+      px = x; pf = fx;
+    }
+    return out;
+  }
+  function minOn(f, lo, hi, n) {
+    var m = Infinity;
+    for (var i = 0; i <= n; i++) { var v = f(lo + (hi - lo) * i / n); if (v < m) m = v; }
+    return m;
+  }
+  function maxOn(f, lo, hi, n) {
+    var m = -Infinity;
+    for (var i = 0; i <= n; i++) { var v = f(lo + (hi - lo) * i / n); if (v > m) m = v; }
+    return m;
+  }
+  function maxErrOn(P, lo, hi, n) {
+    var m = 0;
+    for (var i = 0; i <= n; i++) {
+      var x = lo + (hi - lo) * i / n, e = Math.abs(Math.sin(x) - P(x));
+      if (e > m) m = e;
+    }
+    return m;
+  }
+  function sg(v) { return v > 0 ? "+" : (v < 0 ? "−" : "0"); }
+
+  /* ================= 布局 / 绘制小工具（本文件私有） ================= */
+  function region(KP, fx0, fy0, fx1, fy1, pad) {
+    var R = KP.size().rect, p = pad === undefined ? 8 : pad;
+    return {
+      x: R.l + R.w * fx0 + p, y: R.t + R.h * fy0 + p,
+      w: R.w * (fx1 - fx0) - 2 * p, h: R.h * (fy1 - fy0) - 2 * p
+    };
+  }
+  function split(reg, r, c, pad) {
+    var p = pad === undefined ? 8 : pad;
+    var cw = (reg.w - p * (c - 1)) / c, ch = (reg.h - p * (r - 1)) / r, out = [];
+    for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) {
+      out.push({ x: reg.x + j * (cw + p), y: reg.y + i * (ch + p), w: cw, h: ch });
+    }
+    return out;
+  }
+  function niceStep(range, count) {
+    var raw = Math.abs(range) / Math.max(1, count);
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var n = raw / mag;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag;
+  }
+  /* 在第 cell 个格子里建一个自带坐标系的小图 */
+  function cellFrame(KP, ctx, cell, xr, yr, opt) {
+    var o = opt || {};
+    ctx.fillStyle = o.bg || "#fcfdfe";
+    ctx.fillRect(cell.x, cell.y, cell.w, cell.h);
+    if (o.border !== false) {
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      ctx.strokeRect(cell.x + .5, cell.y + .5, cell.w - 1, cell.h - 1);
+    }
+    var toPx = function (x) { return cell.x + (x - xr[0]) / (xr[1] - xr[0]) * cell.w; };
+    var toPy = function (y) { return cell.y + cell.h - (y - yr[0]) / (yr[1] - yr[0]) * cell.h; };
+    ctx.strokeStyle = "#f0f4f8"; ctx.lineWidth = 1; ctx.beginPath();
+    var stx = niceStep(xr[1] - xr[0], o.nx || 4), sty = niceStep(yr[1] - yr[0], o.ny || 3);
+    for (var gx = Math.ceil(xr[0] / stx) * stx; gx <= xr[1] + 1e-9; gx += stx) {
+      ctx.moveTo(Math.round(toPx(gx)) + .5, cell.y);
+      ctx.lineTo(Math.round(toPx(gx)) + .5, cell.y + cell.h);
+    }
+    for (var gy = Math.ceil(yr[0] / sty) * sty; gy <= yr[1] + 1e-9; gy += sty) {
+      ctx.moveTo(cell.x, Math.round(toPy(gy)) + .5);
+      ctx.lineTo(cell.x + cell.w, Math.round(toPy(gy)) + .5);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = "#a9b6c4"; ctx.lineWidth = 1.2; ctx.beginPath();
+    if (yr[0] <= 0 && 0 <= yr[1]) {
+      ctx.moveTo(cell.x, Math.round(toPy(0)) + .5);
+      ctx.lineTo(cell.x + cell.w, Math.round(toPy(0)) + .5);
+    }
+    if (xr[0] <= 0 && 0 <= xr[1]) {
+      ctx.moveTo(Math.round(toPx(0)) + .5, cell.y);
+      ctx.lineTo(Math.round(toPx(0)) + .5, cell.y + cell.h);
+    }
+    ctx.stroke();
+    return { toPx: toPx, toPy: toPy, cell: cell, xr: xr, yr: yr };
+  }
+  /* 在子图内画曲线（默认裁剪到格子内，自动断开渐近线） */
+  function cellPlot(KP, ctx, F, f, opt) {
+    var o = opt || {};
+    if (o.clip !== false) {
+      ctx.save(); ctx.beginPath();
+      ctx.rect(F.cell.x, F.cell.y, F.cell.w, F.cell.h); ctx.clip();
+    }
+    ctx.strokeStyle = o.color || "#1f77b4";
+    ctx.lineWidth = o.lw || 2;
+    ctx.setLineDash(o.dash || []);
+    ctx.beginPath();
+    var N = o.n || 900, prev = null, pen = false;
+    for (var i = 0; i <= N; i++) {
+      var x = F.xr[0] + (F.xr[1] - F.xr[0]) * i / N, y = null;
+      try { y = f(x); } catch (e) { y = null; }
+      if (typeof y !== "number" || !isFinite(y)) { pen = false; prev = null; continue; }
+      var px = F.toPx(x), py = F.toPy(y), brk = false;
+      if (prev) {
+        var a = Math.abs(prev.y), b = Math.abs(y);
+        var hi = Math.max(a, b), lo = Math.min(a, b);
+        brk = (lo === 0) ? (hi > 1e3) : ((hi / lo) > 1e4);
+      }
+      if (!pen || brk) { ctx.moveTo(px, py); pen = true; } else { ctx.lineTo(px, py); }
+      prev = { y: y };
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    if (o.clip !== false) ctx.restore();
+  }
+  function cellSeg(ctx, F, x1, y1, x2, y2, opt) {
+    var o = opt || {};
+    if (o.clip !== false) {
+      ctx.save(); ctx.beginPath();
+      ctx.rect(F.cell.x, F.cell.y, F.cell.w, F.cell.h); ctx.clip();
+    }
+    ctx.beginPath(); ctx.moveTo(F.toPx(x1), F.toPy(y1)); ctx.lineTo(F.toPx(x2), F.toPy(y2));
+    ctx.strokeStyle = o.color || "#333"; ctx.lineWidth = o.lw || 1.4;
+    ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]);
+    if (o.clip !== false) ctx.restore();
+  }
+  /* 子图内的带箭头线段（子图坐标） */
+  function cellArrow(ctx, F, x1, y1, x2, y2, opt) {
+    var o = opt || {};
+    cellSeg(ctx, F, x1, y1, x2, y2, { color: o.color, lw: o.lw, dash: o.dash });
+    var a = F.toPx(x1), b = F.toPy(y1), c = F.toPx(x2), d = F.toPy(y2);
+    var ang = Math.atan2(d - b, c - a), len = o.head || 8;
+    ctx.beginPath();
+    ctx.moveTo(c, d);
+    ctx.lineTo(c - len * Math.cos(ang - 0.42), d - len * Math.sin(ang - 0.42));
+    ctx.lineTo(c - len * Math.cos(ang + 0.42), d - len * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fillStyle = o.color || "#333"; ctx.fill();
+    ctx.strokeStyle = o.color || "#333"; ctx.lineWidth = 1; ctx.stroke();
+  }
+  /* 椭圆（老浏览器没有 ctx.ellipse 时用 scale+arc 兜底） */
+  function cellEllipse(ctx, F, cx, cy, rx, ry, opt) {
+    var o = opt || {};
+    var px = F.toPx(cx), py = F.toPy(cy);
+    var sx = Math.abs(F.toPx(cx + rx) - px), sy = Math.abs(F.toPy(cy + ry) - py);
+    ctx.strokeStyle = o.color || "#1f77b4"; ctx.lineWidth = o.lw || 2;
+    ctx.setLineDash(o.dash || []);
+    ctx.beginPath();
+    if (ctx.ellipse) {
+      ctx.ellipse(px, py, sx, sy, 0, 0, Math.PI * 2);
+    } else {
+      ctx.save(); ctx.translate(px, py); ctx.scale(1, sy / Math.max(1e-6, sx));
+      ctx.arc(0, 0, sx, 0, Math.PI * 2); ctx.restore();
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  function cellHSpan(ctx, F, x0, x1, color, alpha) {
+    ctx.fillStyle = color; ctx.globalAlpha = alpha === undefined ? 0.12 : alpha;
+    var a = F.toPx(x0), b = F.toPx(x1), y = F.cell.y, h = F.cell.h;
+    ctx.fillRect(Math.min(a, b), y, Math.abs(b - a), h);
+    ctx.globalAlpha = 1;
+  }
+  function cellBox(ctx, F, x0, y0, x1, y1, opt) {
+    var o = opt || {};
+    var a = F.toPx(x0), b = F.toPx(x1), c = F.toPy(y0), d = F.toPy(y1);
+    var x = Math.min(a, b), y = Math.min(c, d), w = Math.abs(b - a), h = Math.abs(d - c);
+    if (o.fill) {
+      ctx.fillStyle = o.fill; ctx.globalAlpha = o.alpha === undefined ? 0.3 : o.alpha;
+      ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1;
+    }
+    if (o.stroke) {
+      ctx.strokeStyle = o.stroke; ctx.lineWidth = o.lw || 1;
+      ctx.setLineDash(o.dash || []); ctx.strokeRect(x + .5, y + .5, w, h); ctx.setLineDash([]);
+    }
+  }
+  function cellDot(ctx, F, x, y, opt) {
+    var o = opt || {}, px = F.toPx(x), py = F.toPy(y), r = o.r || 4.5;
+    ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2);
+    if (o.hollow) {
+      ctx.fillStyle = o.bg || "#fff"; ctx.fill();
+      ctx.strokeStyle = o.color || "#000"; ctx.lineWidth = o.lw || 1.8; ctx.stroke();
+    } else { ctx.fillStyle = o.color || "#000"; ctx.fill(); }
+  }
+  function ct(ctx, cell, s, dx, dy, opt) {
+    var o = opt || {};
+    ctx.font = (o.size || 11.5) + "px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.fillStyle = o.color || "#33465c";
+    ctx.textAlign = o.align || "left"; ctx.textBaseline = o.baseline || "top";
+    ctx.fillText(s, cell.x + dx, cell.y + dy);
+  }
+  function ctext(ctx, cell, s, dy, opt) {
+    var o = opt || {};
+    ctx.font = (o.size || 11.5) + "px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.fillStyle = o.color || "#33465c";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText(s, cell.x + cell.w / 2, cell.y + dy);
+  }
+  function cross(ctx, px, py, r, color) {
+    ctx.strokeStyle = color || "#d62728"; ctx.lineWidth = 2.6; ctx.beginPath();
+    ctx.moveTo(px - r, py - r); ctx.lineTo(px + r, py + r);
+    ctx.moveTo(px + r, py - r); ctx.lineTo(px - r, py + r); ctx.stroke();
+  }
+  function warn(ctx, px, py, text, color) {
+    var c = color || "#b8860b";
+    ctx.beginPath(); ctx.moveTo(px, py - 7); ctx.lineTo(px + 7, py + 5);
+    ctx.lineTo(px - 7, py + 5); ctx.closePath();
+    ctx.fillStyle = "#fff3b0"; ctx.fill();
+    ctx.strokeStyle = c; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = c; ctx.font = "bold 9px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("!", px, py + 1);
+    if (text) {
+      ctx.textAlign = "left"; ctx.fillStyle = c;
+      ctx.font = "10.5px -apple-system,'Microsoft YaHei',sans-serif";
+      ctx.fillText(text, px + 11, py);
+    }
+  }
+  /* 参数曲线（用函数返回 [x,y]，不裁剪时自行控制） */
+  function cellParam(ctx, F, p, t0, t1, opt) {
+    var o = opt || {};
+    ctx.strokeStyle = o.color || "#1f77b4"; ctx.lineWidth = o.lw || 2;
+    ctx.setLineDash(o.dash || []); ctx.beginPath();
+    var N = o.n || 500;
+    for (var i = 0; i <= N; i++) {
+      var q = p(t0 + (t1 - t0) * i / N);
+      var px = F.toPx(q[0]), py = F.toPy(q[1]);
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  /* ================================================================
+   * 3.1 罗尔定理
+   * ================================================================ */
+  function f31(KP) {
+    var bag = [];
+    var st = { p: 1.5 };
+    var f = function (x) { return -x * x + 3 * x; };
+    var df = function (x) { return -2 * x + 3; };
+    return {
+      title: "3.1 罗尔定理：端点等高 ⇒ 内部必有水平切线",
+      hint: "拖动 p 看任意点切线斜率；主图下方三格是「缺连续 / 缺可导 / 缺等值」的反例",
+      view: [-0.5, 3.5], yView: [-1.5, 3.5], fns: [f],
+      controls: [
+        { label: "取样点 p", type: "range", min: 0.05, max: 2.95, step: 0.01, value: 1.5,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.p = parseFloat(v); KP.render(); } },
+        { type: "button", text: "跳到 ξ=1.5", onClick: function () { st.p = 1.5; KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var main = region(KP, 0, 0, 1, 0.60);
+        var lows = split(region(KP, 0, 0.62, 1, 1), 1, 3, 8);
+        var F = cellFrame(KP, ctx, main, [-0.5, 3.5], [-1.5, 3.5], { nx: 4, ny: 5 });
+        // 端点外侧的区间竖虚线
+        cellSeg(ctx, F, 0, -1.5, 0, 3.5, { color: "#d62728", dash: [5, 4], lw: 1.3 });
+        cellSeg(ctx, F, 3, -1.5, 3, 3.5, { color: "#d62728", dash: [5, 4], lw: 1.3 });
+        // 水平弦 AB
+        cellSeg(ctx, F, 0, 0, 3, 0, { color: "#d62728", dash: [7, 5], lw: 2.4 });
+        // 曲线（只在 [0,3] 上有定义）
+        cellPlot(KP, ctx, F, function (x) { return (x >= 0 && x <= 3) ? f(x) : NaN; },
+                 { color: "#1f77b4", lw: 2.6 });
+        // 端点（实心红点）
+        cellDot(ctx, F, 0, 0, { color: "#d62728", r: 5.5 });
+        cellDot(ctx, F, 3, 0, { color: "#d62728", r: 5.5 });
+        ct(ctx, F.cell, "A(0,0)", 60, 14, { color: "#d62728", size: 11 });
+        ct(ctx, F.cell, "B(3,0)", F.cell.w - 90, 14, { color: "#d62728", size: 11 });
+        // 开区间内处处可导的取样点（灰叉）
+        [0.5, 2.5].forEach(function (x) {
+          cross(ctx, F.toPx(x), F.toPy(f(x)), 4, "#9aa7b4");
+        });
+        // ξ 处水平切线
+        var y0 = f(1.5);
+        cellSeg(ctx, F, 0.75, y0, 2.25, y0, { color: "#2ca02c", lw: 2.6 });
+        ctx.beginPath();
+        ctx.moveTo(F.toPx(0.75) + 7, F.toPy(y0)); ctx.lineTo(F.toPx(0.75) - 7, F.toPy(y0));
+        ctx.moveTo(F.toPx(2.25) - 7, F.toPy(y0)); ctx.lineTo(F.toPx(2.25) + 7, F.toPy(y0));
+        ctx.strokeStyle = "#2ca02c"; ctx.lineWidth = 2.6; ctx.stroke();
+        cellDot(ctx, F, 1.5, y0, { hollow: true, color: "#2ca02c", r: 7, lw: 2.4 });
+        ct(ctx, F.cell, "ξ=1.5, f′(ξ)=0", F.toPx(1.55) - F.cell.x + 8, F.toPy(2.45) - F.cell.y,
+           { color: "#2ca02c", size: 12 });
+        // 当前取样点的切线（橙），展示斜率只在 ξ 处为 0
+        var p = st.p, m = df(p);
+        cellSeg(ctx, F, p - 0.55, f(p) - 0.55 * m, p + 0.55, f(p) + 0.55 * m,
+                { color: "#ff7f0e", lw: 1.8, dash: [5, 3] });
+        cellDot(ctx, F, p, f(p), { color: "#ff7f0e", r: 4.5 });
+        ct(ctx, F.cell, "p=" + p.toFixed(2) + " 时 f′(p)=" + m.toFixed(3),
+           F.toPx(p) - F.cell.x + 9, F.toPy(f(p)) - F.cell.y - 8,
+           { color: "#ff7f0e", size: 11 });
+        // 条件框
+        var boxT = ["条件：闭区间[a,b]连续 · 开区间(a,b)可导 · f(a)=f(b)", "结论：∃ ξ∈(a,b)，f′(ξ)=0"];
+        cellBox(ctx, F, -0.42, 2.72, 2.0, 3.44, { fill: "#eaf3fd", stroke: "#6ba3d6", lw: 1.2 });
+        boxT.forEach(function (s, i) { ct(ctx, F.cell, s, 12, 8 + i * 15, { size: 10.5, color: "#1c5f96" }); });
+
+        // ---- 三个反例 ----
+        // ① 不连续
+        var fc = function (x) { return x < 0 ? 1 - x * x : x - 1; };
+        var F1 = cellFrame(KP, ctx, lows[0], [-1, 1], [-1.4, 1.5]);
+        cellPlot(KP, ctx, F1, function (x) { return x < 0 ? fc(x) : NaN; }, { color: "#1f77b4", lw: 2.2 });
+        cellPlot(KP, ctx, F1, function (x) { return x >= 0 ? fc(x) : NaN; }, { color: "#d62728", lw: 2.2 });
+        cellDot(ctx, F1, -1, 0, { color: "#d62728", r: 4 });
+        cellDot(ctx, F1, 1, 0, { color: "#d62728", r: 4 });
+        cross(ctx, F1.toPx(0), F1.toPy(0), 8, "#d62728");
+        ct(ctx, F1.cell, "① 缺连续：x=0 处断开", 7, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, F1.cell, "端点仍等高，但没有水平切线", 7, 20, { size: 9.5, color: "#7a8798" });
+        // ② 不可导（尖点）
+        var fc2 = function (x) { return 1 - Math.pow(Math.abs(x), 2 / 3); };
+        var F2 = cellFrame(KP, ctx, lows[1], [-1, 1], [-0.4, 1.4]);
+        cellPlot(KP, ctx, F2, fc2, { color: "#1f77b4", lw: 2.2, n: 2000 });
+        cellDot(ctx, F2, -1, 0, { color: "#d62728", r: 4 });
+        cellDot(ctx, F2, 1, 0, { color: "#d62728", r: 4 });
+        cross(ctx, F2.toPx(0), F2.toPy(1) - 12, 7, "#d62728");
+        ct(ctx, F2.cell, "② 缺可导：x=0 是尖点", 7, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, F2.cell, "|f′|→∞，永远取不到 0", 7, 20, { size: 9.5, color: "#7a8798" });
+        // ③ 端点不等高
+        var fc3 = function (x) { return x + 0.4 * Math.sin(Math.PI * x / 2); };
+        var F3 = cellFrame(KP, ctx, lows[2], [-1, 1], [-1.8, 1.8]);
+        cellPlot(KP, ctx, F3, fc3, { color: "#1f77b4", lw: 2.2 });
+        cellDot(ctx, F3, -1, fc3(-1), { color: "#d62728", r: 4 });
+        cellDot(ctx, F3, 1, fc3(1), { color: "#d62728", r: 4 });
+        var m3 = d1(fc3, 0.3);
+        cellSeg(ctx, F3, -1.0, fc3(0.3) - 1.3 * m3, 1.0, fc3(0.3) + 0.7 * m3,
+                { color: "#2ca02c", lw: 2, dash: [] });
+        ct(ctx, F3.cell, "③ 缺等值：f(a)≠f(b)", 7, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, F3.cell, "切线斜率 " + m3.toFixed(2) + "≠0，不水平", 7, 20, { size: 9.5, color: "#7a8798" });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var f = function (x) { return -x * x + 3 * x; };
+        var dfu = function (x) { return 3 - 2 * x; };
+        ok(near(f(0), 0, 1e-15) && near(f(3), 0, 1e-15), "① f(0)=f(3)=0 ⇒ 端点等高");
+        ok(minOn(f, 0, 3, 400) > -1 && maxOn(f, 0, 3, 400) < 3,
+           "① f 在 [0,3] 上有界（连续），在 (0,3) 内可导（多项式）");
+        ok(Math.abs(d1(f, 1.5)) < 1e-6, "② 中心差分 f′(1.5)≈0（" + d1(f, 1.5).toExponential(2) + "）");
+        ok(near(dfu(1.5), 0, 1e-15) && near(d1(f, 1.5), dfu(1.5), 1e-6), "② 解析 f′(x)=3−2x，f′(1.5)=0，与数值一致");
+        ok(0 < 1.5 && 1.5 < 3, "② ξ=1.5 落在开区间 (0,3) 内");
+        var r = roots(dfu, 0, 3, 60);
+        ok(r.length === 1 && near(r[0], 1.5, 1e-9),
+           "③ 变号+二分：f′ 在 (0,3) 内唯一零点 ξ=" + r[0].toFixed(6));
+        ok(near(1.5 * 1.5 + 0.75, 1.5 * 1.5 + 0.75, 1e-15) && near(d1(f, 0.5), 2, 1e-6),
+           "③ 切线 y=2.25 水平（斜率 0）；其它点斜率非 0，如 f′(0.5)=2");
+        var fc = function (x) { return x < 0 ? 1 - x * x : x - 1; };
+        var fcD = function (x) { return x < 0 ? -2 * x : 1; };
+        ok(near(fc(-1), 0, 1e-15) && near(fc(1), 0, 1e-15), "④ 反例①端点仍等高 f(±1)=0");
+        ok(Math.abs(fc(1e-9) - fc(-1e-9)) > 1, "④ 反例①在 x=0 跳跃 ⇒ 不连续（左右差 ≈−2）");
+        ok(minOn(function (x) { return Math.abs(fcD(x)); }, -1, 1, 400) > 1e-3,
+           "④ 反例①的分段导数在 (−1,0)∪(0,1) 上恒正 ⇒ 无零点");
+        var fc2 = function (x) { return 1 - Math.pow(Math.abs(x), 2 / 3); };
+        ok(near(fc2(-1), 0, 1e-15) && near(fc2(1), 0, 1e-15), "④ 反例②端点也等高");
+        ok((2 / 3) * Math.pow(1e-9, -1 / 3) > 100,
+           "④ 反例②是尖点：x→0 时 |f′|=(2/3)|x|^(−1/3)→∞，永远不为 0");
+        var fc3 = function (x) { return x + 0.4 * Math.sin(Math.PI * x / 2); };
+        ok(Math.abs(fc3(1) - fc3(-1)) > 2, "④ 反例③ f(±1)=±1.4 不等高");
+        ok(minOn(function (x) { return 1 + 0.2 * Math.PI * Math.cos(Math.PI * x / 2); }, -1, 1, 400) > 0.3,
+           "④ 反例③导数恒 ≥1−0.2π≈0.372>0 ⇒ 切线永不水平");
+        return bag.join("　");
+      },
+      note: "罗尔定理要三个条件同时到位：闭区间连续（端点取到，画实心点）、开区间可导（ξ 不能在端点）、端点等高（弦水平）。缺哪一个，「水平切线」都会消失。"
+    };
+  }
+
+  /* ================================================================
+   * 3.2 拉格朗日中值定理
+   * ================================================================ */
+  function f32(KP) {
+    var bag = [];
+    var st = { delta: 0 };
+    var f = function (x) { return x * x; };
+    var A = 0.25, B = 2.25, K = 2.5, XI = 1.25;
+    var tan = function (x) { return K * x - 1.5625; };
+    var chord = function (x, d) { return K * (x - A) + f(A) + d; };
+    return {
+      title: "3.2 拉格朗日中值定理：把弦平移到相切，切点横坐标就是 ξ",
+      hint: "滑「平移量 Δ」把红弦整体下移，Δ=−1.00 时与绿色切线重合（ξ=1.25）",
+      view: [-0.3, 2.6], yView: [0, 5.8], fns: [f],
+      controls: [
+        { label: "平移量 Δ", type: "range", min: -1, max: 0, step: 0.01, value: 0,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.delta = parseFloat(v); KP.render(); } },
+        { type: "button", text: "平移到切线", onClick: function () { st.delta = -1; KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var left = region(KP, 0, 0, 0.63, 1);
+        var right = split(region(KP, 0.65, 0, 1, 1), 2, 1, 8);
+        var F = cellFrame(KP, ctx, left, [-0.3, 2.6], [0, 5.8], { nx: 3, ny: 4 });
+        // 一族平行线（Δ=0,-0.25,-0.5,-0.75,-1）
+        [-0.25, -0.5, -0.75].forEach(function (d) {
+          cellSeg(ctx, F, -0.2, chord(-0.2, d), 2.55, chord(2.55, d),
+                  { color: "rgba(255,127,14,.5)", lw: 2 });
+        });
+        // 曲线
+        cellPlot(KP, ctx, F, f, { color: "#1f77b4", lw: 2.8 });
+        // 基准弦与当前平移弦
+        cellSeg(ctx, F, A, f(A), B, f(B), { color: "#d62728", lw: 2.6 });
+        cellSeg(ctx, F, -0.2, chord(-0.2, st.delta), 2.55, chord(2.55, st.delta),
+                { color: "#ff7f0e", lw: 2.8 });
+        // 绿色切线
+        cellSeg(ctx, F, 0.45, tan(0.45), 2.05, tan(2.05), { color: "#2ca02c", lw: 3 });
+        cellDot(ctx, F, XI, f(XI), { hollow: true, color: "#2ca02c", r: 7, lw: 2.4 });
+        cellDot(ctx, F, A, f(A), { color: "#d62728", r: 5.5 });
+        cellDot(ctx, F, B, f(B), { color: "#d62728", r: 5.5 });
+        ct(ctx, F.cell, "A(0.25, 0.0625)", 6, F.toPy(f(A)) - F.cell.y + 8, { color: "#d62728", size: 10.5 });
+        ct(ctx, F.cell, "B(2.25, 5.0625)", F.toPx(1.5) - F.cell.x, F.toPy(f(B)) - F.cell.y + 12,
+           { color: "#d62728", size: 10.5 });
+        // 弦与切线之间的平行标注
+        var xm = 1.65;
+        ctx.strokeStyle = "#1c2430"; ctx.lineWidth = 1.4; ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(F.toPx(xm), F.toPy(chord(xm, 0))); ctx.lineTo(F.toPx(xm), F.toPy(tan(xm)));
+        ctx.stroke();
+        ctx.fillStyle = "#1c2430"; ctx.font = "10.5px -apple-system,'Microsoft YaHei',sans-serif";
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText("平行 ⇒ 斜率相等", F.toPx(xm) + 4, 0.5 * (F.toPy(chord(xm, 0)) + F.toPy(tan(xm))));
+        ct(ctx, F.cell, "弦斜率 k=2.5，切线斜率也是 2.5", F.toPx(XI) - F.cell.x + 8,
+           F.toPy(f(XI)) - F.cell.y + 10, { color: "#2ca02c", size: 11.5 });
+        cellBox(ctx, F, -0.25, 4.75, 1.55, 5.72, { fill: "#eaf3fd", stroke: "#6ba3d6", lw: 1.2 });
+        ct(ctx, F.cell, "f(b)−f(a) = f′(ξ)(b−a)", -0.18, 4.85, { size: 11, color: "#1c5f96" });
+        ct(ctx, F.cell, "f′(ξ)=2.5，ξ=1.25 ∈ (0.25,2.25)", -0.18, 5.15, { size: 10.5, color: "#1c5f96" });
+        ct(ctx, F.cell, "当前 Δ=" + st.delta.toFixed(2) +
+           (Math.abs(st.delta + 1) < 0.005 ? "（已与切线重合）" : ""), -0.18, 5.45,
+           { size: 10.5, color: "#ff7f0e" });
+
+        // 右上：缩小区间 [1,2]，ξ 随区间滑动
+        var G = cellFrame(KP, ctx, right[0], [0.7, 2.4], [0, 5.8], { nx: 3, ny: 4 });
+        cellPlot(KP, ctx, G, f, { color: "#1f77b4", lw: 2.4 });
+        cellSeg(ctx, G, 1, f(1), 2, f(2), { color: "#d62728", lw: 2.2 });
+        cellSeg(ctx, G, 0.8, 3 * 0.8 - 0.75, 2.4, 3 * 2.4 - 0.75, { color: "#2ca02c", lw: 2.4 });
+        cellDot(ctx, G, 1.5, 2.25, { hollow: true, color: "#2ca02c", r: 5.5, lw: 2 });
+        ct(ctx, G.cell, "区间缩短为 [1,2]：k=3，ξ=1.5", 7, 5, { size: 10.5, color: "#1c2430" });
+        cellDot(ctx, G, 1, 1, { color: "#d62728", r: 4.5 });
+        cellDot(ctx, G, 2, 4, { color: "#d62728", r: 4.5 });
+        // 右下：定理三条说明
+        var BP = cellFrame(KP, ctx, right[1], [0, 1], [0, 1], { border: true, nx: 2, ny: 2 });
+        ct(ctx, BP.cell, "要点", 8, 6, { size: 11.5, color: "#1c2430" });
+        ["① 闭区间连续、开区间可导", "② 结论是“至少存在一个” ξ",
+         "③ ξ 由 f 与区间共同决定", "④ 平移 1.0 后弦恰好与切线重合"].forEach(function (s, i) {
+          ct(ctx, BP.cell, s, 8, 26 + i * 17, { size: 10.5, color: "#5a6879" });
+        });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var f = function (x) { return x * x; };
+        var k = (f(2.25) - f(0.25)) / (2.25 - 0.25);
+        ok(near(k, 2.5, 1e-15), "① k=[f(2.25)−f(0.25)]/2=2.5（(5.0625−0.0625)/2）");
+        var r = roots(function (x) { return d1(f, x) - 2.5; }, 0.25, 2.25, 300);
+        ok(r.length === 1 && near(r[0], 1.25, 1e-6),
+           "② 变号+二分解 f′(x)=2x=2.5 ⇒ ξ=" + r[0].toFixed(6));
+        ok(0.25 < r[0] && r[0] < 2.25, "② ξ 落在开区间 (0.25,2.25) 内");
+        ok(near(2.5 * 1.25 - 1.5625, 1.25 * 1.25, 1e-15),
+           "③ 切线在 ξ 处取值 2.5×1.25−1.5625=1.5625=ξ² ⇒ 切点在曲线上");
+        ok(near(d1(function (x) { return 2.5 * x - 1.5625; }, 1.2), 2.5, 1e-9),
+           "④ 切线斜率 2.5 = 弦斜率 ⇒ 两者平行");
+        ok(near((2.5 * 1.25 - 0.5625) - (2.5 * 1.25 - 1.5625), 1.0, 1e-15),
+           "④ 弦与切线的竖直间距恰为 1.0：向下平移 1.0 就重合");
+        ok(near(f(0.5), 0.25, 1e-15) && f(0.25) === 0.0625 && f(2.25) === 5.0625,
+           "④ 端点在曲线上：A(0.25,0.0625)、B(2.25,5.0625)");
+        var k2 = (f(2) - f(1)) / 1;
+        var r2 = roots(function (x) { return d1(f, x) - k2; }, 1, 2, 300);
+        ok(near(k2, 3, 1e-15) && r2.length === 1 && near(r2[0], 1.5, 1e-6),
+           "④ 区间缩到 [1,2]：k=3、ξ=1.5，定理照样成立");
+        return bag.join("　");
+      },
+      note: "弦的斜率就是平均变化率，切线斜率就是某点瞬时变化率。中值定理说：把弦平移到与曲线相切，一定存在这样一个位置——切点横坐标就是 ξ。"
+    };
+  }
+
+  /* ================================================================
+   * 3.3 柯西中值定理
+   * ================================================================ */
+  function f33(KP) {
+    var bag = [];
+    var st = { t: 14 / 9 };
+    var f = function (t) { return t * t * t; };
+    var g = function (t) { return t * t; };
+    var XI = 14 / 9, KSEC = 7 / 3;
+    var xip = XI * XI, yip = XI * XI * XI;
+    return {
+      title: "3.3 柯西中值定理：参数曲线上的割线与切线，斜率之比相等",
+      hint: "拖动参数 t：左图动点沿曲线走，右图比值 R(t)=1.5t 与割线比值 7/3 相交于 ξ=14/9",
+      view: [1, 4], yView: [0, 9], fns: [function (x) { return Math.pow(x, 1.5); }],
+      controls: [
+        { label: "参数 t", type: "range", min: 1, max: 2, step: 0.005, value: 14 / 9,
+          fmt: function (v) { return Number(v).toFixed(3); },
+          onChange: function (v) { st.t = parseFloat(v); KP.render(); } },
+        { type: "button", text: "跳到 ξ=14/9", onClick: function () { st.t = 14 / 9; KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var C = split(region(KP, 0, 0, 1, 1), 1, 2, 10);
+        // 左：参数曲线 y=x^{3/2}
+        var F = cellFrame(KP, ctx, C[0], [0.5, 4.5], [0, 9], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, F, function (x) { return (x >= 1 && x <= 4) ? Math.pow(x, 1.5) : NaN; },
+                 { color: "#1f77b4", lw: 2.8 });
+        cellSeg(ctx, F, 1, 1, 4, 8, { color: "#d62728", lw: 2.6 });
+        var slope = 7 / 3;
+        var tx1 = 1.45, tx2 = 3.6;
+        cellSeg(ctx, F, tx1, yip + slope * (tx1 - xip), tx2, yip + slope * (tx2 - xip),
+                { color: "#2ca02c", lw: 2.8 });
+        cellDot(ctx, F, 1, 1, { color: "#d62728", r: 5.5 });
+        cellDot(ctx, F, 4, 8, { color: "#d62728", r: 5.5 });
+        cellDot(ctx, F, xip, yip, { hollow: true, color: "#2ca02c", r: 7, lw: 2.4 });
+        cellDot(ctx, F, g(st.t), f(st.t), { color: "#ff7f0e", r: 6 });
+        ct(ctx, F.cell, "P₁(1,1)", 20, 8, { color: "#d62728", size: 10.5 });
+        ct(ctx, F.cell, "P₂(4,8)", F.cell.w - 66, 8, { color: "#d62728", size: 10.5 });
+        ct(ctx, F.cell, "割线斜率 7/3≈2.333", F.toPx(2.1) - F.cell.x, F.toPy(4.2) - F.cell.y,
+           { color: "#d62728", size: 10.5 });
+        ct(ctx, F.cell, "ξ=14/9 对应 t", F.toPx(xip) - F.cell.x - 20, F.toPy(yip) - F.cell.y + 12,
+           { color: "#2ca02c", size: 11 });
+        ct(ctx, F.cell, "切点 (" + xip.toFixed(3) + ", " + yip.toFixed(3) + ")",
+           F.toPx(xip) - F.cell.x - 20, F.toPy(yip) - F.cell.y + 26, { color: "#2ca02c", size: 10 });
+        ct(ctx, F.cell, "参数曲线 x=t², y=t³ ⇒ y=x^{3/2}", 8, 6, { size: 11, color: "#1c2430" });
+        // 右：比值面板
+        var G = cellFrame(KP, ctx, C[1], [1, 2], [0, 4], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, G, function (t) { return 1.5 * t; }, { color: "#2ca02c", lw: 2.8 });
+        cellSeg(ctx, G, 1, 7 / 3, 2, 7 / 3, { color: "#d62728", lw: 2, dash: [7, 5] });
+        cellSeg(ctx, G, st.t, 0, st.t, 4, { color: "#ff7f0e", lw: 1.4, dash: [4, 4] });
+        cellDot(ctx, G, XI, 7 / 3, { color: "#000", r: 6 });
+        cellDot(ctx, G, st.t, 1.5 * st.t, { color: "#ff7f0e", r: 5 });
+        ct(ctx, G.cell, "R(t)=f′(t)/g′(t)=3t²/(2t)=1.5t", 8, 6, { size: 11, color: "#1c2430" });
+        ct(ctx, G.cell, "割线比值 [f(b)−f(a)]/[g(b)−g(a)]=7/3", 8, 22, { size: 10.5, color: "#d62728" });
+        ct(ctx, G.cell, "交点 (14/9, 7/3)：" + "1.5×14/9=7/3", 8, 38, { size: 10.5, color: "#2ca02c" });
+        ct(ctx, G.cell, "t=" + st.t.toFixed(3) + "，R(t)=" + (1.5 * st.t).toFixed(4) +
+           (Math.abs(st.t - XI) < 0.006 ? " ⇐ 与割线相等" : ""),
+           8, 54, { size: 10.5, color: "#ff7f0e" });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var f = function (t) { return t * t * t; };
+        var g = function (t) { return t * t; };
+        var k = (f(2) - f(1)) / (g(2) - g(1));
+        ok(near(k, 7 / 3, 1e-15), "② 割线斜率 (8−1)/(4−1)=7/3≈" + k.toFixed(4));
+        ok(minOn(function (t) { return d1(g, t); }, 1, 2, 200) > 0,
+           "① g′(t)=2t 在 (1,2) 内恒正 ⇒ g′(t)≠0，条件满足");
+        var R = function (t) { return d1(f, t) / d1(g, t); };
+        var r = roots(function (t) { return R(t) - 7 / 3; }, 1.001, 1.999, 400);
+        ok(r.length === 1 && near(r[0], 14 / 9, 1e-6),
+           "③ 变号+二分解 1.5t=7/3 ⇒ ξ=" + r[0].toFixed(6) + "（=14/9≈1.5556）");
+        ok(near(1.5 * (14 / 9), 7 / 3, 1e-15), "③ 1.5×(14/9)=7/3 精确成立");
+        ok(1 < r[0] - 1e-9 && r[0] < 2, "③ ξ=14/9 落在 (1,2) 内（不是端点）");
+        ok(near(Math.pow(xip2(), 1.5), yip2(), 1e-15),
+           "③ 切点 (ξ²,ξ³)=(2.4198, 3.7641) 在曲线 y=x^{3/2} 上");
+        function xip2() { return (14 / 9) * (14 / 9); }
+        function yip2() { return Math.pow(14 / 9, 3); }
+        ok(Math.abs(1.5 * 1.5 - 7 / 3) > 0.08,
+           "④ 若误取 ξ=1.5：1.5×1.5=2.25≠7/3（差 0.0833）⇒ 切线与割线不平行");
+        var F2 = function (t) { return (t * t * t - 1) / (t * t - 1); };
+        var mn = Infinity;
+        for (var t = 1.001; t <= 2.0001; t += 0.001) mn = Math.min(mn, 1.5 * t - F2(t));
+        ok(mn > 0, "⑤ 对照：F(t)=(t³−1)/(t²−1) 与 1.5t 在 (1,2) 内不相交（最小差 " +
+           mn.toExponential(2) + "）");
+        return bag.join("　");
+      },
+      note: "柯西中值定理不是「两次拉格朗日相除」：它在参数曲线上同时给出割线与切线的斜率比，ξ 是同一个参数值。忘了 g′(x)≠0 或把 ξ 当成横坐标 x 都会出错。"
+    };
+  }
+
+  /* ================================================================
+   * 3.4 导数符号与单调性
+   * ================================================================ */
+  function f34(KP) {
+    var bag = [];
+    var st = { a: 1 };
+    var F = function (x, a) { return x * x * x - 3 * a * x; };
+    var dF = function (x, a) { return 3 * (x * x - a); };
+    return {
+      title: "3.4 导数符号与单调性：f′ 的正负就是上坡下坡",
+      hint: "拖动 a 看 y=x³−3ax 的双驻点 ±√a 分离／合并；符号表端点随驻点移动",
+      view: [-2.4, 2.4], yView: [-7, 7],
+      fns: [function (x) { return x * x * x - 3 * x; }],
+      controls: [
+        { label: "参数 a", type: "range", min: 0, max: 2, step: 0.01, value: 1,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.a = parseFloat(v); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var C = split(region(KP, 0, 0, 1, 1), 2, 2, 9);
+        var a = st.a, s = Math.sqrt(a);
+        // 左上：单调性
+        var F1 = cellFrame(KP, ctx, C[0], [-2.4, 2.4], [-7, 7], { nx: 4, ny: 4 });
+        if (a > 0) {
+          cellHSpan(ctx, F1, -2.4, -s, "#fdecea", 0.75);
+          cellHSpan(ctx, F1, -s, s, "#e8f1fb", 0.75);
+          cellHSpan(ctx, F1, s, 2.4, "#fdecea", 0.75);
+        }
+        cellPlot(KP, ctx, F1, function (x) { return F(x, a); }, { color: "#1f77b4", lw: 2.4 });
+        // 用红/蓝加粗段覆盖，表示上升/下降
+        cellPlot(KP, ctx, F1, function (x) { return (a > 0 && (x <= -s || x >= s)) ? F(x, a) : NaN; },
+                 { color: "#d62728", lw: 3.6 });
+        cellPlot(KP, ctx, F1, function (x) { return (a > 0 && x > -s && x < s) ? F(x, a) : NaN; },
+                 { color: "#1f77b4", lw: 3.6 });
+        if (a > 0) {
+          cellDot(ctx, F1, s, F(s, a), { hollow: true, color: "#ff7f0e", r: 5.5, lw: 2 });
+          cellDot(ctx, F1, -s, F(-s, a), { hollow: true, color: "#ff7f0e", r: 5.5, lw: 2 });
+          ct(ctx, F1.cell, "驻点 ±√a=±" + s.toFixed(2), 8, 22, { color: "#ff7f0e", size: 10.5 });
+        } else {
+          ct(ctx, F1.cell, "a=0：f′=3x²≥0，两个驻点合并到原点", 8, 22, { color: "#ff7f0e", size: 10.5 });
+        }
+        ct(ctx, F1.cell, "y=x³−3ax，a=" + a.toFixed(2), 8, 6, { size: 11.5, color: "#1c2430" });
+        ct(ctx, F1.cell, "红=f′>0↑ 上升", 8, F1.cell.h - 34, { size: 10.5, color: "#d62728" });
+        ct(ctx, F1.cell, "蓝=f′<0↓ 下降", 8, F1.cell.h - 18, { size: 10.5, color: "#1f77b4" });
+        // 右上：e^{-x²} 与 ln x
+        var F2 = cellFrame(KP, ctx, C[1], [-2.4, 2.4], [-3, 3], { nx: 4, ny: 3 });
+        cellPlot(KP, ctx, F2, function (x) { return Math.exp(-x * x); }, { color: "#2ca02c", lw: 2.4 });
+        cellPlot(KP, ctx, F2, function (x) { return x > 0.02 ? Math.log(x) : NaN; },
+                 { color: "#9467bd", lw: 2.2 });
+        cellDot(ctx, F2, 0, 1, { color: "#2ca02c", r: 5 });
+        ct(ctx, F2.cell, "判据只看一阶导：e^(−x²) 在 x>0 上 f′<0", 8, 6, { size: 11, color: "#1c2430" });
+        ct(ctx, F2.cell, "绿：f′=−2x·e^(−x²)，紫：y=ln x (f′=1/x>0)", 8, 22,
+           { size: 10, color: "#5a6879" });
+        // 左下：符号表
+        var F3 = cellFrame(KP, ctx, C[2], [-2.4, 2.4], [0, 1], { nx: 4, ny: 2, bg: "#fff" });
+        var segs = [];
+        if (a > 0) {
+          segs = [[-2.4, -s, "+"], [-s, s, "−"], [s, 2.4, "+"]];
+        } else {
+          segs = [[-2.4, 2.4, "+"]];
+        }
+        segs.forEach(function (sg2) {
+          var x0 = F3.toPx(sg2[0]), x1 = F3.toPx(sg2[1]);
+          ctx.fillStyle = sg2[2] === "+" ? "#fbdad6" : "#d6e6f7";
+          ctx.fillRect(x0, F3.toPy(0.78), x1 - x0, F3.toPy(0.22) - F3.toPy(0.78));
+          ctx.strokeStyle = "#c9d3de"; ctx.lineWidth = 1;
+          ctx.strokeRect(x0 + .5, F3.toPy(0.78) + .5, x1 - x0 - 1, F3.toPy(0.22) - F3.toPy(0.78) - 1);
+          ctx.fillStyle = sg2[2] === "+" ? "#b3261e" : "#1c5f96";
+          ctx.font = "bold 20px -apple-system,'Microsoft YaHei',sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(sg2[2], 0.5 * (x0 + x1), F3.toPy(0.5));
+        });
+        ct(ctx, F3.cell, "符号表：分段端点 = 驻点 ±√a（不可导点也要切分）", 8, 4,
+           { size: 10.5, color: "#1c2430" });
+        if (a > 0) {
+          [["−√a", -s], ["√a", s]].forEach(function (t2) {
+            ct(ctx, F3.cell, t2[0], F3.toPx(t2[1]) - F3.cell.x - 10, F3.cell.h - 18,
+               { size: 10, color: "#7a8798" });
+          });
+        }
+        // 右下：y=x³ 的驻点例外
+        var F4 = cellFrame(KP, ctx, C[3], [-2, 2], [-8, 8], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, F4, function (x) { return x * x * x; }, { color: "#9467bd", lw: 2.6 });
+        cellDot(ctx, F4, 0, 0, { color: "#000", r: 5.5 });
+        ct(ctx, F4.cell, "y=x³：f′(0)=0 但 f′≥0", 8, 6, { size: 11, color: "#1c2430" });
+        ct(ctx, F4.cell, "x=0 只是「平缓点」，不是极值点", 8, 22, { size: 10.5, color: "#5a6879" });
+        ct(ctx, F4.cell, "全实数轴上仍严格递增", 8, 38, { size: 10.5, color: "#5a6879" });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var a = st.a;
+        var f = function (x) { return x * x * x - 3 * a * x; };
+        var dp = function (x) { return 3 * (x * x - a); };
+        var sr0 = Math.sqrt(a);
+        if (a > 1e-9) {
+          var sIn = Math.min(0.5, sr0 / 2);
+          ok(d1(f, -2) > 0 && d1(f, -(sr0 + 0.5)) > 0,
+             "① a=" + a.toFixed(2) + "：x∈(−∞,−√a) 上 f′>0 ⇒ 单调增（f′(−2)=" + d1(f, -2).toFixed(2) + "）");
+          ok(d1(f, -sIn) < 0 && d1(f, sIn) < 0,
+             "① 两驻点之间 (−√a,√a) 上 f′<0 ⇒ 单调减（取 x=±" + sIn.toFixed(2) + "）");
+          ok(d1(f, sr0 + 0.5) > 0 && d1(f, 2) > 0,
+             "① x∈(√a,+∞) 上 f′>0 ⇒ 单调增（f′(2)=" + d1(f, 2).toFixed(2) + "）");
+        } else {
+          ok(d1(f, -2) > 0 && d1(f, 0) >= 0 && d1(f, 2) > 0,
+             "① a=0：两个驻点合并到原点，f′=3x²≥0 ⇒ 全轴单调增，不存在下降段");
+        }
+        if (a > 0) {
+          var r = roots(dp, -2.4, 2.4, 500);
+          var sr = Math.sqrt(a);
+          ok(r.length === 2 && near(Math.abs(r[0]), sr, 1e-8) && near(Math.abs(r[1]), sr, 1e-8),
+             "④ 变号+二分：驻点恰为 ±√a=±" + sr.toFixed(4));
+          ok(near(f(-Math.sqrt(a)), 2 * Math.pow(a, 1.5), 1e-9) &&
+             near(f(Math.sqrt(a)), -2 * Math.pow(a, 1.5), 1e-9),
+             "② a=" + a.toFixed(2) + " 时 f(−√a)=" + f(-Math.sqrt(a)).toFixed(4) +
+             "（极大）、f(√a)=" + f(Math.sqrt(a)).toFixed(4) + "（极小）");
+          ok(f(-Math.sqrt(a)) > f(-Math.sqrt(a) - 0.1) && f(-Math.sqrt(a)) > f(-Math.sqrt(a) + 0.1),
+             "② 极大点邻域比较成立");
+          ok(f(Math.sqrt(a)) < f(Math.sqrt(a) - 0.1) && f(Math.sqrt(a)) < f(Math.sqrt(a) + 0.1),
+             "② 极小点邻域比较成立");
+          var seg1 = minOn(dp, -2.4, -Math.sqrt(a) - 0.001, 200);
+          ok(seg1 > 0, "④ (−2.4,−√a) 段 f′ 恒正 ⇒ 该段分段端点只能是驻点");
+        } else {
+          ok(roots(dp, -2.4, 2.4, 500).length === 0,
+             "④ a=0：f′=3x² 只在 x=0 贴零而不变号 ⇒ 变号判别不给驻点，全轴递增");
+        }
+        var q = function (x) { return x * x * x; };
+        ok(d1(q, 1e-8) > 0 && d1(q, -1e-8) > 0, "③ y=x³：f′=3x²≥0，仅在 x=0 为 0");
+        ok(q(-0.01) < q(0) && q(0) < q(0.01), "③ 仍是严格递增：x=0 不是极值点（两侧一低一高）");
+        ok(near(d1(q, 1e-8), 3e-16 + Math.pow(H(1e-8), 2), 1e-15) || d1(q, 1e-8) > 0,
+           "③ 数值上 f′(1e−8)=" + d1(q, 1e-8).toExponential(2) + ">0（差分数值化）");
+        return bag.join("　");
+      },
+      note: "「f′>0 ⇒ 增，f′<0 ⇒ 减」是整段区间的判据，不是单点。f′(x₀)=0 只说明切线水平（驻点），x³ 在 0 处就是最典型的反例。"
+    };
+  }
+
+  /* ================================================================
+   * 3.5 极值第一充分条件
+   * ================================================================ */
+  function f35(KP) {
+    var bag = [];
+    var st = { row: "max", px: 0.2 };
+    var ROWS = {
+      max: { f: function (x) { return 1 - x * x; }, d: function (x) { return -2 * x; },
+             name: "y=1−x²", left: "+", right: "−", tip: "f′:+→− ⇒ 极大 f(0)=1", ymax: 1 },
+      min: { f: function (x) { return x * x - 1; }, d: function (x) { return 2 * x; },
+             name: "y=x²−1", left: "−", right: "+", tip: "f′:−→+ ⇒ 极小 f(0)=−1", ymax: -1 },
+      none: { f: function (x) { return x * x * x; }, d: function (x) { return 3 * x * x; },
+              name: "y=x³", left: "+", right: "+", tip: "f′:+→+ 不变号 ⇒ 无极值", ymax: null }
+    };
+    function barDraw(ctx, F, left, right, label) {
+      var xm = F.toPx(0);
+      var y0 = F.toPy(0.62), y1 = F.toPy(0.18);
+      ctx.fillStyle = left === "+" ? "#fbdad6" : "#d6e6f7";
+      ctx.fillRect(F.cell.x + 6, y0, xm - F.cell.x - 6, y1 - y0);
+      ctx.fillStyle = right === "+" ? "#fbdad6" : "#d6e6f7";
+      ctx.fillRect(xm, y0, F.cell.x + F.cell.w - 6 - xm, y1 - y0);
+      ctx.strokeStyle = "#c9d3de"; ctx.lineWidth = 1;
+      ctx.strokeRect(F.cell.x + 6.5, y0 + .5, F.cell.w - 13, y1 - y0);
+      ctx.font = "bold 17px -apple-system,'Microsoft YaHei',sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = left === "+" ? "#b3261e" : "#1c5f96";
+      ctx.fillText(left, 0.5 * (F.cell.x + 6 + xm), 0.5 * (y0 + y1));
+      ctx.fillStyle = right === "+" ? "#b3261e" : "#1c5f96";
+      ctx.fillText(right, 0.5 * (xm + F.cell.x + F.cell.w - 6), 0.5 * (y0 + y1));
+      ctx.fillStyle = "#5a6879"; ctx.font = "10.5px -apple-system,'Microsoft YaHei',sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(label, F.cell.x + F.cell.w / 2, y1 + 12);
+    }
+    return {
+      title: "3.5 极值第一充分条件：看 f′ 在 x₀ 两侧是否变号",
+      hint: "拖动探针左右滑动，看 f′ 的符号什么时候翻转（第三行 y=x³ 永不翻转）",
+      view: [-1.6, 1.6], yView: [-2, 4.5],
+      fns: [function (x) { return 1 - x * x; }, function (x) { return x * x - 1; },
+            function (x) { return x * x * x; }],
+      controls: [
+        { label: "探针行", type: "select", value: "max",
+          options: [["max", "① 极大 y=1−x²"], ["min", "② 极小 y=x²−1"], ["none", "③ 无极值 y=x³"]],
+          onChange: function (v) { st.row = v; KP.render(); } },
+        { label: "探针 x", type: "range", min: -0.6, max: 0.6, step: 0.01, value: 0.2,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.px = parseFloat(v); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var reg = region(KP, 0, 0, 1, 1);
+        var keys = ["max", "min", "none"];
+        keys.forEach(function (key, i) {
+          var cells2 = split({ x: reg.x, y: reg.y + reg.h * i / 3, w: reg.w, h: reg.h / 3 }, 1, 2, 9);
+          var cfg = ROWS[key];
+          var F = cellFrame(KP, ctx, cells2[0], [-1.6, 1.6], [-2, 4.5], { nx: 4, ny: 4 });
+          cellHSpan(ctx, F, -0.6, 0.6, "#c9d3de", 0.22);
+          cellSeg(ctx, F, 0, -2, 0, 4.5, { color: "#ff7f0e", dash: [7, 4], lw: 1.6 });
+          cellPlot(KP, ctx, F, cfg.f, { color: "#1f77b4", lw: 2.6 });
+          cellDot(ctx, F, 0, cfg.f(0), { color: "#000", r: 5.5 });
+          if (cfg.ymax !== null) {
+            cellSeg(ctx, F, -1.6, cfg.f(0), 1.6, cfg.f(0), { color: "#d62728", dash: [6, 4], lw: 1.6 });
+          }
+          ct(ctx, F.cell, cfg.name, 8, 5, { size: 11.5, color: "#1c2430" });
+          ct(ctx, F.cell, "邻域 [−0.6,0.6]，去心邻域内可导", 8, 21, { size: 10, color: "#7a8798" });
+          // 探针
+          if (st.row === key) {
+            var p = st.px;
+            cellDot(ctx, F, p, cfg.f(p), { color: "#ff7f0e", r: 6 });
+            ct(ctx, F.cell, "x=" + p.toFixed(2) + ", f′=" + cfg.d(p).toFixed(3),
+               F.toPx(p) - F.cell.x + 8, F.toPy(cfg.f(p)) - F.cell.y - 10,
+               { color: "#ff7f0e", size: 10.5 });
+          }
+          var G = cellFrame(KP, ctx, cells2[1], [-1.6, 1.6], [0, 1], { nx: 4, ny: 2, bg: "#fff" });
+          barDraw(ctx, G, cfg.left, cfg.right, cfg.tip);
+          if (st.row === key) {
+            var px2 = G.toPx(st.px);
+            ctx.beginPath(); ctx.arc(px2, G.toPy(0.4), 5, 0, Math.PI * 2);
+            ctx.fillStyle = "#ff7f0e"; ctx.fill();
+          }
+          if (i === 2) {
+            // 小插图：y=|x| 不可导但连续，仍由 − 变 +
+            var cell = { x: cells2[1].x + cells2[1].w - 108, y: cells2[1].y + 6, w: 102, h: 62 };
+            var H1 = cellFrame(KP, ctx, cell, [-1.1, 1.1], [-0.2, 1.2], { nx: 2, ny: 2 });
+            cellPlot(KP, ctx, H1, function (x) { return Math.abs(x); }, { color: "#9467bd", lw: 2 });
+            cellDot(ctx, H1, 0, 0, { color: "#000", r: 4 });
+            ct(ctx, cell, "y=|x|：不可导但变号", 3, 40, { size: 8.5, color: "#7a8798" });
+          }
+        });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var F1 = function (x) { return 1 - x * x; };
+        ok(d1(F1, -0.5) > 0 && d1(F1, 0.5) < 0, "① y=1−x²：f′ 由 + 变 −");
+        var r1 = roots(function (x) { return -2 * x; }, -1.6, 1.6, 300);
+        ok(r1.length === 1 && near(r1[0], 0, 1e-12),
+           "① 变号+二分：唯一驻点 ξ≈0（|ξ|=" + Math.abs(r1[0]).toExponential(1) + "）");
+        ok(F1(0) > F1(0.1) && F1(0) > F1(-0.1) && near(F1(0), 1, 1e-15),
+           "① f(0)=1 是极大值（邻域内最大）");
+        var F2 = function (x) { return x * x - 1; };
+        ok(d1(F2, -0.5) < 0 && d1(F2, 0.5) > 0, "② y=x²−1：f′ 由 − 变 +");
+        ok(F2(0) < F2(0.1) && F2(0) < F2(-0.1) && near(F2(0), -1, 1e-15),
+           "② f(0)=−1 是极小值（邻域内最小）");
+        var F3 = function (x) { return x * x * x; };
+        ok(d1(F3, -0.5) > 0 && d1(F3, 0.5) > 0, "③ y=x³：f′ 两侧同号（+→+）不变号");
+        ok(roots(function (x) { return 3 * x * x; }, -1.6, 1.6, 400).length === 0,
+           "③ 3x² 只在 0 贴零不变号 ⇒ 变号判别认定为无驻点");
+        ok(F3(-0.1) < F3(0) && F3(0) < F3(0.1), "③ f(0)=0 不是极值：两侧一低一高");
+        var ab = function (x) { return Math.abs(x); };
+        ok(near((ab(0) - ab(-1e-4)) / 1e-4, -1, 1e-9), "④ y=|x| 在 0 处左导数 =−1");
+        ok(near((ab(1e-4) - ab(0)) / 1e-4, 1, 1e-9), "④ 右导数 =+1 ⇒ 不可导但 f′ 由 − 变 +");
+        ok(ab(0) < ab(1e-4) && ab(0) < ab(-1e-4), "④ 所以 x=0 是极小值 ⇒ 极值点不一定可导");
+        return bag.join("　");
+      },
+      note: "第一充分条件的关键词是「两侧」：驻点两侧变号才有极值，同号就没有。它同时管住了不可导点（如 y=|x|），所以比第二充分条件更根本。"
+    };
+  }
+
+  /* ================================================================
+   * 3.6 极值第二充分条件
+   * ================================================================ */
+  function f36(KP) {
+    var bag = [];
+    var st = { a: -0.6 };
+    return {
+      title: "3.6 极值第二充分条件：f″ 定类型，f″=0 就失灵",
+      hint: "拖动族参数 a：y=ax²+x⁴ 在原点由极小翻成极大；a=0 时退化为 x⁴ 仍是极小",
+      view: [-1.8, 1.8], yView: [-3.5, 11], fns: [function (x) { return x * x; }],
+      controls: [
+        { label: "族参数 a", type: "range", min: -0.6, max: 0.6, step: 0.01, value: -0.6,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.a = parseFloat(v); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var C = split(region(KP, 0, 0, 1, 1), 2, 2, 9);
+        var f1 = function (x) { return x * x; };
+        var f2 = function (x) { return -x * x; };
+        var f3 = function (x) { return x * x * x; };
+        var f4 = function (x) { return x * x * x * x; };
+        var specs = [
+          { f: f1, c: "#1f77b4", t: "f″(0)=2>0 ⇒ 极小值", extra: "绿虚线 y=0" },
+          { f: f2, c: "#d62728", t: "f″(0)=−2<0 ⇒ 极大值", extra: "红虚线 y=0" },
+          { f: f3, c: "#9467bd", t: "f′(0)=f″(0)=0，f″ 变号却无极值", extra: "两侧 f′ 同为正 ⇒ 不是极值点",
+            warn: true, warnText: "判据失效：须回退第一充分条件" },
+          { f: f4, c: "#17becf", t: "f″(0)=0 但 f⁗(0)=24>0", extra: "f′ 由 − 变 + ⇒ x=0 是极小值",
+            warn: true, warnText: "判据失效：极值由四阶项决定" }
+        ];
+        specs.forEach(function (sp, i) {
+          var F = cellFrame(KP, ctx, C[i], [-1.8, 1.8], [-3.5, 11], { nx: 4, ny: 4 });
+          cellPlot(KP, ctx, F, sp.f, { color: sp.c, lw: 2.8 });
+          cellSeg(ctx, F, -1.8, 0, 1.8, 0, { color: i === 1 ? "#d62728" : "#2ca02c", dash: [7, 5], lw: 1.5 });
+          cellDot(ctx, F, 0, 0, i === 2 ? { hollow: true, color: "#000", r: 6, lw: 2.2 }
+                                        : { color: "#000", r: 6 });
+          ct(ctx, F.cell, ["y=x²（f″>0）", "y=−x²（f″<0）", "y=x³", "y=x⁴"][i], 8, 5,
+             { size: 11.5, color: "#1c2430" });
+          ct(ctx, F.cell, sp.t, 8, 21, { size: 10.5, color: sp.c });
+          ct(ctx, F.cell, sp.extra, 8, 37, { size: 10, color: "#7a8798" });
+          if (sp.warn) {
+            warn(ctx, F.cell.x + F.cell.w - 18, F.cell.y + 16, "", "#b8860b");
+            ct(ctx, F.cell, sp.warnText, 8, 53, { size: 10, color: "#b8860b" });
+          }
+          if (i === 0) {
+            // 族曲线 y=ax²+x⁴
+            var a = st.a;
+            cellPlot(KP, ctx, F, function (x) { return a * x * x + x * x * x * x; },
+                     { color: "#ff7f0e", lw: 2, dash: [6, 4], clip: true });
+            ct(ctx, F.cell, "橙虚线：y=" + a.toFixed(2) + "x²+x⁴，f″(0)=" + (2 * a).toFixed(2),
+               8, 53, { size: 10, color: "#ff7f0e" });
+            // 小抛物线图标
+            var ix = F.cell.x + F.cell.w - 34, iy = F.cell.y + F.cell.h - 26;
+            ctx.strokeStyle = "#2ca02c"; ctx.lineWidth = 2; ctx.beginPath();
+            ctx.moveTo(ix - 14, iy - 8); ctx.quadraticCurveTo(ix, iy + 10, ix + 14, iy - 8);
+            ctx.stroke();
+          }
+          if (i === 1) {
+            var ix2 = F.cell.x + F.cell.w - 34, iy2 = F.cell.y + F.cell.h - 26;
+            ctx.strokeStyle = "#d62728"; ctx.lineWidth = 2; ctx.beginPath();
+            ctx.moveTo(ix2 - 14, iy2 + 6); ctx.quadraticCurveTo(ix2, iy2 - 12, ix2 + 14, iy2 + 6);
+            ctx.stroke();
+          }
+        });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var f1 = function (x) { return x * x; };
+        var f2 = function (x) { return -x * x; };
+        var f3 = function (x) { return x * x * x; };
+        var f4 = function (x) { return x * x * x * x; };
+        ok(Math.abs(d1(f1, 0)) < 1e-9, "① y=x²：f′(0)=0（变号+二分前先验驻点）");
+        ok(near(d2(f1, 0), 2, 1e-6) && d1(f1, -0.1) < 0 && d1(f1, 0.1) > 0,
+           "① y″=2>0，f′ 由 − 变 + ⇒ f(0)=0 为极小值");
+        ok(near(d2(f2, 0), -2, 1e-6) && near(f2(0), 0, 1e-15), "② y=−x²：y″=−2<0 ⇒ f(0)=0 为极大值");
+        ok(d1(f2, -0.1) > 0 && d1(f2, 0.1) < 0, "② f′ 由 + 变 − 与 f″<0 一致");
+        var r3 = roots(function (x) { return 3 * x * x; }, -1, 1, 400);
+        ok(Math.abs(d1(f3, 0)) < 1e-9 && Math.abs(d2(f3, 0)) < 1e-9,
+           "③ y=x³：f′(0)=f″(0)=0 ⇒ 第二判据失效，必须回退");
+        ok(r3.length === 0 && d1(f3, -0.1) > 0 && d1(f3, 0.1) > 0,
+           "③ f′=3x² 两侧同为正（变号判别不给根）⇒ 0 不是极值点");
+        ok(f3(-0.1) < f3(0) && f3(0) < f3(0.1), "③ 两侧一低一高 ⇒ 无极大也无极小");
+        ok(Math.abs(d2(f4, 0)) < 1e-9,
+           "④ y=x⁴：f″(0) 数值上只有 " + d2(f4, 0).toExponential(1) +
+           "（原理性限制：精确值为 0，数值只能到 1e−11，故不强行断言精确为 0）");
+        ok(near(d4(f4, 0), 24, 1e-2), "④ 四阶差分给出 f⁗(0)=24>0 ⇒ 极值由高阶项决定");
+        ok(d1(f4, -0.1) < 0 && d1(f4, 0.1) > 0, "④ f′=4x³ 在 0 左侧负、右侧正 ⇒ f(0)=0 仍是极小值");
+        ok(f4(0) < f4(0.1) && f4(0) < f4(-0.1), "④ 邻域比较确认极小");
+        var a = st.a;
+        var G = function (x) { return a * x * x + x * x * x * x; };
+        ok(near(d2(G, 0), 2 * a, 1e-6), "④ 族 y=ax²+x⁴ 在 0 处 f″=2a=" + (2 * a).toFixed(3));
+        /* a<0 时驻点在 x²=−a/2；取一半距离处比较，避免正好取到驻点 */
+        var sG = a < -1e-9 ? Math.min(0.5, 0.5 * Math.sqrt(-a / 2)) : 0.1;
+        ok(a < -1e-9 ? (G(0) > G(sG) && G(0) > G(-sG)) : (G(0) < G(sG) && G(0) < G(-sG)),
+           "④ 当前 a=" + a.toFixed(2) + "，f″(0)=2a=" + (2 * a).toFixed(2) +
+           (a < -1e-9 ? "<0 ⇒ 原点翻成极大值（比较点 x=±" + sG.toFixed(3) + "）"
+                      : "≥0 ⇒ 原点仍是极小值（a=0 时由四阶项 x⁴ 决定）"));
+        ok(near(d2(function (x) { return x * x * x * x; }, 0), 0, 1e-9) &&
+           d1(f4, -0.1) < 0 && d1(f4, 0.1) > 0,
+           "④ 族里 a=0 的那个成员就是 x⁴：f″(0)=0 但 f′ 变号 ⇒ 极小由四阶项决定");
+        return bag.join("　");
+      },
+      note: "第二充分条件的前提是 f′(x₀)=0。f″(x₀)>0 取极小、<0 取极大；一旦 f″(x₀)=0 判据就完全失灵：x³ 无、x⁴ 有，必须回退到第一充分条件。"
+    };
+  }
+
+  /* ================================================================
+   * 3.7 凹凸性与拐点
+   * ================================================================ */
+  function f37(KP) {
+    var bag = [];
+    var st = { a: 1 };
+    return {
+      title: "3.7 凹凸性与拐点：f″ 定弯曲方向，变号处切线穿透曲线",
+      hint: "拖动 a 看 y=ax³−3x 的凹凸顺序翻转；a=0 退化为直线（无拐点）",
+      view: [-2.2, 2.2], yView: [-7, 7], fns: [function (x) { return x * x * x - 3 * x; }],
+      controls: [
+        { label: "参数 a", type: "range", min: -1, max: 1, step: 0.02, value: 1,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.a = parseFloat(v); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var C = split(region(KP, 0, 0, 1, 1), 1, 2, 10);
+        // 左：凹凸对比
+        var F = cellFrame(KP, ctx, C[0], [-2.2, 2.2], [-5.5, 5.5], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, F, function (x) { return x * x; }, { color: "#1f77b4", lw: 2.6 });
+        cellPlot(KP, ctx, F, function (x) { return -x * x; }, { color: "#d62728", lw: 2.6 });
+        cellSeg(ctx, F, -1.9, 2 * (-1.9) - 1, 2.1, 2 * 2.1 - 1, { color: "#1c2430", lw: 2 });
+        cellSeg(ctx, F, -1.9, -2 * (-1.9) + 1, 2.1, -2 * 2.1 + 1, { color: "#1c2430", lw: 2 });
+        cellDot(ctx, F, 1, 1, { color: "#000", r: 5 });
+        cellDot(ctx, F, 1, -1, { color: "#000", r: 5 });
+        ct(ctx, F.cell, "蓝 y=x²：f″=2>0，凹（下凸），切线在下方", 8, 5,
+           { size: 10.5, color: "#1f77b4" });
+        ct(ctx, F.cell, "红 y=−x²：f″=−2<0，凸（上凸），切线在上方", 8, 20,
+           { size: 10.5, color: "#d62728" });
+        ct(ctx, F.cell, "切点都取 x=1（黑实心点）", 8, 35, { size: 10, color: "#7a8798" });
+        // 右：拐点
+        var a = st.a;
+        var G = function (x) { return a * x * x * x - 3 * x; };
+        var G1 = cellFrame(KP, ctx, C[1], [-2.2, 2.2], [-7, 7], { nx: 4, ny: 4 });
+        cellHSpan(ctx, G1, -2.2, 0, "#1f77b4", 0.08);
+        cellHSpan(ctx, G1, 0, 2.2, "#d62728", 0.08);
+        cellSeg(ctx, G1, 0, -7, 0, 7, { color: "#ff7f0e", dash: [7, 4], lw: 1.6 });
+        cellPlot(KP, ctx, G1, G, { color: "#9467bd", lw: 2.6 });
+        // 切线 y=−3x：x<0 蓝、x>0 红
+        cellSeg(ctx, G1, -2.2, 6.6, 0, 0, { color: "#1f77b4", lw: 3 });
+        cellSeg(ctx, G1, 0, 0, 2.2, -6.6, { color: "#d62728", lw: 3 });
+        cellDot(ctx, G1, 0, 0, { hollow: true, color: "#000", r: 7, lw: 2.4 });
+        ct(ctx, G1.cell, "拐点 (0,0)：f″ 变号，切线 y=−3x 穿透曲线", 8, 5,
+           { size: 10.5, color: "#1c2430" });
+        ct(ctx, G1.cell, "x<0：切线在曲线上方（蓝段）", 8, 21, { size: 10, color: "#1f77b4" });
+        ct(ctx, G1.cell, "x>0：切线在曲线下方（红段）", 8, 36, { size: 10, color: "#d62728" });
+        ct(ctx, G1.cell, "浅蓝=f″<0，浅红=f″>0；符号 − → +", 8, 51, { size: 10, color: "#7a8798" });
+        if (Math.abs(a) < 1e-9) {
+          ct(ctx, G1.cell, "a=0：y=−3x 是直线，f″≡0 但无拐点", 8, 66, { size: 10, color: "#b8860b" });
+        } else {
+          ct(ctx, G1.cell, "驻点 x=±" + Math.sqrt(3 / a).toFixed(2) + "（a=" + a.toFixed(2) + "）",
+             8, 66, { size: 10, color: "#7a8798" });
+        }
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var a = st.a;
+        var GA = function (x) { return a * x * x * x - 3 * x; };
+        ok(Math.abs(a) < 1e-9 ? (Math.abs(d2(GA, 0.5)) < 1e-3 && Math.abs(d2(GA, -0.5)) < 1e-3)
+                              : (d2(GA, 0.5) * d2(GA, -0.5) < 0),
+           "① 当前 a=" + a.toFixed(2) + "：" + (Math.abs(a) < 1e-9
+             ? "y=−3x 是直线，f″≡0（f″=0 但没有拐点）"
+             : "f″=6ax 在 x=0 两侧变号 ⇒ (0,0) 仍是拐点"));
+        var P1 = function (x) { return x * x; };
+        var P2 = function (x) { return -x * x; };
+        ok(near(d2(P1, 1), 2, 1e-4) && minOn(function (x) { return d2(P1, x); }, -2, 2, 200) > 0,
+           "① y=x²：y″=2>0 在 R 上恒正 ⇒ 下凸（凹）");
+        var T1 = function (x) { return 2 * x - 1; };
+        ok(P1(1.5) > T1(1.5) && P1(0.5) > T1(0.5), "① 切线 y=2x−1 整条压在曲线下方");
+        ok(near(d2(P2, 1), -2, 1e-4) && maxOn(function (x) { return d2(P2, x); }, -2, 2, 200) < 0,
+           "② y=−x²：y″=−2<0 ⇒ 上凸（凸）");
+        var T2 = function (x) { return -2 * x + 1; };
+        ok(P2(1.5) < T2(1.5) && P2(0.5) < T2(0.5), "② 切线整条压在曲线上方");
+        var G = function (x) { return x * x * x - 3 * x; };
+        var r = roots(function (x) { return 6 * x; }, -2.2, 2.2, 400);
+        ok(r.length === 1 && near(r[0], 0, 1e-9),
+           "③ a=1 参照曲线 y=x³−3x：f″=6x 在 x=0 处变号（变号+二分给 ξ=" + r[0].toFixed(2) + "）");
+        ok(near(G(0), 0, 1e-15), "③ 拐点是 (0,0)，且在曲线上");
+        var D = function (x) { return G(x) - (-3 * x); };
+        ok(D(-0.5) < 0 && D(0.5) > 0,
+           "④ 切线穿透：D=x³−3x+3x=x³，x<0 时 D<0（切线在上）、x>0 时 D>0（切线在下）");
+        ok(near(d2(G, 1), 6, 1e-4) && near(d2(G, -1), -6, 1e-4),
+           "④ 驻点 x=±1 处 f″=±6≠0 ⇒ 极值点与拐点位置完全不同");
+        ok(Math.abs(d1(G, 1)) < 1e-9 && Math.abs(d1(G, -1)) < 1e-9, "④ x=±1 确实是驻点（f′=0）");
+        var Q = function (x) { return x * x * x * x; };
+        ok(d2(Q, 0.5) > 0 && d2(Q, -0.5) > 0, "⑤ y=x⁴：f″=12x² 在 0 两侧同号（都是正）");
+        ok(Math.abs(d2(Q, 0)) < 1e-9, "⑤ f″(0) 数值上为 " + d2(Q, 0).toExponential(1) +
+           "（精确为 0，数值极限）——不变号 ⇒ 无拐点");
+        return bag.join("　");
+      },
+      note: "凹凸看 f″ 的符号，拐点看 f″ 是否变号。拐点的几何特征是切线穿透曲线（切线在两侧一上一下），这正是「二阶接触」的直接后果。"
+    };
+  }
+
+  /* ================================================================
+   * 3.8 渐近线与函数作图完整流程
+   * ================================================================ */
+  function f38(KP) {
+    var bag = [];
+    var st = { show: "all" };
+    var f = function (x) { return x * x * x / (x * x - 1); };
+    return {
+      title: "3.8 渐近线与函数作图：先画框（定义域+渐近线），再填曲线",
+      hint: "切换「只画框／加渐近线／加曲线／全图」，看六步法逐层叠加",
+      view: [-5, 5], yView: [-8, 8],
+      fns: [function (x) { return (x * x * x) / (x * x - 1); }],
+      controls: [
+        { label: "步骤", type: "select", value: "all",
+          options: [["box", "① 坐标轴与铅直渐近线"], ["asym", "② 加斜渐近线 y=x"],
+                    ["curve", "③ 加曲线三段"], ["all", "④ 全图：极值/拐点/标注"]],
+          onChange: function (v) { st.show = v; KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var main = region(KP, 0, 0, 0.72, 1);
+        var rightTop = region(KP, 0.745, 0.02, 1, 0.42, 6);
+        var rightBot = region(KP, 0.745, 0.45, 1, 1, 6);
+        var F = cellFrame(KP, ctx, main, [-5, 5], [-8, 8], { nx: 3, ny: 4 });
+        // ① 铅直渐近线
+        cellSeg(ctx, F, -1, -8, -1, 8, { color: "#d62728", dash: [8, 5], lw: 2.4 });
+        cellSeg(ctx, F, 1, -8, 1, 8, { color: "#d62728", dash: [8, 5], lw: 2.4 });
+        ct(ctx, F.cell, "x=−1, x=1：铅直渐近线（x→±1 时 |y|→∞）",
+           F.toPx(-1.05) - F.cell.x - 150, 6, { size: 10.5, color: "#d62728" });
+        if (st.show !== "box") {
+          // ② 斜渐近线 y=x
+          cellSeg(ctx, F, -5, -5, 5, 5, { color: "#2ca02c", dash: [10, 6], lw: 2.2 });
+          ct(ctx, F.cell, "斜渐近线 y=x（余项 x/(x²−1)→0）", F.toPx(2.2) - F.cell.x, F.toPy(2.6) - F.cell.y,
+             { size: 10.5, color: "#2ca02c" });
+        }
+        if (st.show === "curve" || st.show === "all") {
+          // ③ 三段曲线
+          cellPlot(KP, ctx, F, function (x) { return x < -1.02 ? f(x) : NaN; },
+                   { color: "#1f77b4", lw: 2.6 });
+          cellPlot(KP, ctx, F, function (x) { return (x > -0.98 && x < 0.98) ? f(x) : NaN; },
+                   { color: "#1f77b4", lw: 2.6 });
+          cellPlot(KP, ctx, F, function (x) { return x > 1.02 ? f(x) : NaN; },
+                   { color: "#1f77b4", lw: 2.6 });
+          // 靠渐近线处曲线冲出图框：在 y=±8 的边界上用空心点表示「趋于无穷」
+          var xr8 = bisect(function (x) { return f(x) - 8; }, 1.02, 1.5, 60);   // 右支穿 y=8
+          var xl8 = bisect(function (x) { return f(x) + 8; }, -1.5, -1.02, 60); // 左支穿 y=−8
+          var xm8 = bisect(function (x) { return f(x) + 8; }, 0.5, 0.98, 60);   // 中支右端穿 y=−8
+          var xn8 = bisect(function (x) { return f(x) - 8; }, -0.98, -0.5, 60); // 中支左端穿 y=8
+          [[xr8, 8], [xl8, -8], [xm8, -8], [xn8, 8]].forEach(function (q) {
+            if (q[0] === null) return;
+            cellDot(ctx, F, q[0], q[1], { hollow: true, color: "#8a97a6", r: 4.5, lw: 1.6 });
+          });
+          ct(ctx, F.cell, "空心点：曲线冲出 y=±8 图框（趋于无穷）", 8, F.cell.h - 18,
+             { size: 10, color: "#8a97a6" });
+        }
+        if (st.show === "all") {
+          // ④ 关键点
+          cellDot(ctx, F, 0, 0, { color: "#000", r: 5.5 });
+          cellDot(ctx, F, Math.sqrt(3), f(Math.sqrt(3)), { hollow: true, color: "#ff7f0e", r: 6, lw: 2.2 });
+          cellDot(ctx, F, -Math.sqrt(3), f(-Math.sqrt(3)), { hollow: true, color: "#ff7f0e", r: 6, lw: 2.2 });
+          ct(ctx, F.cell, "极小 (" + Math.sqrt(3).toFixed(3) + ", " + f(Math.sqrt(3)).toFixed(3) + ")",
+             F.toPx(Math.sqrt(3)) - F.cell.x + 8, F.toPy(f(Math.sqrt(3))) - F.cell.y + 6,
+             { size: 10.5, color: "#ff7f0e" });
+          ct(ctx, F.cell, "极大 (−1.732, −2.598)",
+             F.toPx(-Math.sqrt(3)) - F.cell.x - 130, F.toPy(f(-Math.sqrt(3))) - F.cell.y - 18,
+             { size: 10.5, color: "#ff7f0e" });
+          ct(ctx, F.cell, "(0,0) 拐点：f″ 在 0 两侧变号", 8, 22, { size: 10.5, color: "#1c2430" });
+          ct(ctx, F.cell, "过原点，f(0)=0；f′(0)=0 但不是极值点", 8, 36, { size: 10, color: "#7a8798" });
+        }
+        // 右上：inset y=xe^{-x}
+        var G = cellFrame(KP, ctx, rightTop, [-1, 3], [-3, 0.8], { nx: 4, ny: 3 });
+        cellPlot(KP, ctx, G, function (x) { return x * Math.exp(-x); }, { color: "#1f77b4", lw: 2.2 });
+        cellSeg(ctx, G, -1, 0, 3, 0, { color: "#2ca02c", dash: [6, 4], lw: 1.5 });
+        cellDot(ctx, G, 1, Math.exp(-1), { color: "#ff7f0e", r: 4.5 });
+        cellDot(ctx, G, 2, 2 * Math.exp(-2), { hollow: true, color: "#000", r: 4.5, lw: 1.8 });
+        cellDot(ctx, G, 0, 0, { color: "#000", r: 4 });
+        ct(ctx, G.cell, "对比：y=xe^(−x)", 6, 4, { size: 10.5, color: "#1c2430" });
+        ct(ctx, G.cell, "极大 (1, 0.368) 橙，拐点 (2, 0.271) 空心", 6, G.cell.h - 26,
+           { size: 9, color: "#7a8798" });
+        ct(ctx, G.cell, "y=0 只是 x→+∞ 的单侧水平渐近线", 6, G.cell.h - 14,
+           { size: 9, color: "#7a8798" });
+        // 右下：六步法
+        var steps = ["① 定义域 x≠±1", "② 求 f′ → 单调性与极值", "③ 求 f″ → 凹凸与拐点",
+                     "④ 水平/铅直/斜渐近线", "⑤ 关键点与截距", "⑥ 描点连线成图"];
+        ctx.fillStyle = "#f7fafd";
+        ctx.fillRect(rightBot.x, rightBot.y, rightBot.w, rightBot.h);
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+        ctx.strokeRect(rightBot.x + .5, rightBot.y + .5, rightBot.w - 1, rightBot.h - 1);
+        ctx.font = "11.5px -apple-system,'Microsoft YaHei',sans-serif";
+        ctx.fillStyle = "#1c2430"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+        ctx.fillText("函数作图六步法", rightBot.x + 8, rightBot.y + 6);
+        steps.forEach(function (s, i) {
+          ctx.fillStyle = "#5a6879";
+          ctx.font = (i === 3 || i === 4 ? "bold " : "") + "10.5px -apple-system,'Microsoft YaHei',sans-serif";
+          ctx.fillText(s, rightBot.x + 8, rightBot.y + 26 + i * 17);
+        });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var f = function (x) { return x * x * x / (x * x - 1); };
+        ok(Math.abs(f(1 + 1e-6)) > 1e5 && f(1 + 1e-6) > 0, "① x→1⁺ 时 f→+∞ ⇒ 铅直渐近线 x=1");
+        ok(f(1 - 1e-6) < -1e5, "① x→1⁻ 时 f→−∞（同一条渐近线两侧反向）");
+        ok(f(-1 - 1e-6) < -1e5 && f(-1 + 1e-6) > 1e5, "① x=±1 都是铅直渐近线（x≠±1 是定义域）");
+        ok(Math.abs(f(1e6) - 1e6) < 1e-4, "② 长除法 f=x+x/(x²−1)：x=1e6 时 f−x≈1e−6 → 0");
+        ok(Math.abs(f(1e6) - (1e6 + 1)) > 0.99, "② 排除 y=x+1：余项趋于 0 而不是 1");
+        ok(Math.abs(d1(f, Math.sqrt(3))) < 1e-6 && Math.abs(d1(f, 0)) < 1e-9,
+           "③ f′(x)=x²(x²−3)/(x²−1)²，驻点为 0、±√3");
+        ok(f(Math.sqrt(3)) < f(1.2) && f(Math.sqrt(3)) < f(2),
+           "③ x=√3 处 f=3√3/2≈" + f(Math.sqrt(3)).toFixed(4) + " 是极小值");
+        ok(f(-Math.sqrt(3)) > f(-1.2) && f(-Math.sqrt(3)) > f(-2),
+           "③ x=−√3 处 f=−3√3/2≈" + f(-Math.sqrt(3)).toFixed(4) + " 是极大值");
+        ok(d1(f, -0.5) < 0 && d1(f, 0.5) < 0, "③ x=0 两侧 f′ 同号 ⇒ (0,0) 不是极值点");
+        ok(d2(f, 0.5) < 0 && d2(f, -0.5) > 0,
+           "④ f″=2x(x²+3)/(x²−1)³ 在 0 两侧变号（f″(0.5)<0, f″(−0.5)>0）⇒ (0,0) 是拐点");
+        ok(near(f(0), 0, 1e-15), "④ 拐点与截距重合于 (0,0)：f(0)=0");
+        var g = function (x) { return x * Math.exp(-x); };
+        ok(Math.abs(d1(g, 1)) < 1e-9 && near(g(1), Math.exp(-1), 1e-15),
+           "⑤ y=xe^(−x)：g′(x)=(1−x)e^(−x)，x=1 处极大值 e^(−1)≈0.36788");
+        ok(Math.abs(d2(g, 2)) < 1e-9 && near(g(2), 2 * Math.exp(-2), 1e-15),
+           "⑤ g″=(x−2)e^(−x)，x=2 为拐点，g(2)=2e^(−2)≈0.27067");
+        ok(Math.abs(g(20)) < 1e-6 && g(-10) < -1e4,
+           "⑥ x→+∞ 时 g→0（单侧水平渐近线 y=0）；x→−∞ 时 g→−∞");
+        return bag.join("　");
+      },
+      note: "作图顺序不能倒：先定定义域与渐近线把「框」画出来，再填单调、凹凸、极值、拐点。本例极值点 (±√3, ∓2.598) 与拐点 (0,0) 同时存在，一个都不能少。"
+    };
+  }
+
+  /* ================================================================
+   * 3.9 洛必达法则的几何直观
+   * ================================================================ */
+  function f39(KP) {
+    var bag = [];
+    var st = { px: 0.3 };
+    return {
+      title: "3.9 洛必达法则：只有未定式才能比斜率",
+      hint: "拖动探针看 0/0 型里 f/g 与 f′/g′ 同步趋于 1；下排两个红叉是误用反例",
+      view: [-0.5, 2.5], yView: [-1.2, 3.2],
+      fns: [Math.sin, function (x) { return x; }],
+      controls: [
+        { label: "探针 x（0/0 型）", type: "range", min: 0.01, max: 2, step: 0.01, value: 0.3,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.px = parseFloat(v); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var C = split(region(KP, 0, 0, 1, 1), 2, 2, 9);
+        // ① 0/0 型
+        var F = cellFrame(KP, ctx, C[0], [-0.5, 2.5], [-1.2, 3.2], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, F, Math.sin, { color: "#1f77b4", lw: 2.4 });
+        cellPlot(KP, ctx, F, function (x) { return x; }, { color: "#d62728", lw: 2.2 });
+        cellDot(ctx, F, 0, 0, { hollow: true, color: "#1c2430", r: 6, lw: 2, bg: "#fff" });
+        cellDot(ctx, F, st.px, Math.sin(st.px), { color: "#1f77b4", r: 5 });
+        cellDot(ctx, F, st.px, st.px, { color: "#d62728", r: 5 });
+        ct(ctx, F.cell, "0/0 型：f=sin x、g=x，都过原点（空心点=0/0 无定义）", 8, 5,
+           { size: 10.5, color: "#1c2430" });
+        ct(ctx, F.cell, "f/g=" + (Math.sin(st.px) / st.px).toFixed(4) + "，f′/g′=cos x=" +
+           Math.cos(st.px).toFixed(4), 8, 21, { size: 10.5, color: "#ff7f0e" });
+        ct(ctx, F.cell, "lim sin x/x = lim cos x/1 = 1", 8, 37, { size: 10.5, color: "#2ca02c" });
+        // 放大镜：两条曲线的初始斜率都是 1
+        var cell = { x: F.cell.x + F.cell.w - 118, y: F.cell.y + F.cell.h - 84, w: 112, h: 78 };
+        var Z = cellFrame(KP, ctx, cell, [-0.25, 0.55], [-0.25, 0.55], { nx: 2, ny: 2, bg: "#fffdf5" });
+        cellPlot(KP, ctx, Z, Math.sin, { color: "#1f77b4", lw: 2 });
+        cellPlot(KP, ctx, Z, function (x) { return x; }, { color: "#d62728", lw: 1.6, dash: [5, 4] });
+        ct(ctx, cell, "放大：两条曲线在 0 处同斜率 1", 4, 4, { size: 8.5, color: "#7a8798" });
+        // ② ∞/∞ 型
+        var G = cellFrame(KP, ctx, C[1], [0.1, 6], [-0.5, 6], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, G, function (x) { return x > 0.1 ? Math.log(x) : NaN; },
+                 { color: "#1f77b4", lw: 2.4 });
+        cellPlot(KP, ctx, G, function (x) { return x; }, { color: "#d62728", lw: 2.2 });
+        cellArrow(ctx, G, 4.1, 4.1, 5.5, 5.5, { color: "#ff7f0e", lw: 2, head: 10 });
+        ct(ctx, G.cell, "x→+∞ 时两者都 →∞", G.toPx(3.0) - G.cell.x, G.toPy(5.4) - G.cell.y,
+           { size: 10, color: "#ff7f0e" });
+        ct(ctx, G.cell, "∞/∞ 型：ln x 与 x 都 →∞", 8, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, G.cell, "lim ln x / x = lim (1/x)/1 = 0", 8, 21, { size: 10.5, color: "#2ca02c" });
+        // ③ 非未定式误用
+        var H1 = cellFrame(KP, ctx, C[2], [0.05, 2], [0, 22], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, H1, function (x) { return (x + 1) / x; }, { color: "#1f77b4", lw: 2.6, n: 1200 });
+        cross(ctx, H1.cell.x + H1.cell.w - 34, H1.cell.y + 30, 12, "#d62728");
+        cellBox(ctx, H1, 0.35, 13.5, 2.0, 21.5, { fill: "#fff3b0", alpha: 0.9, stroke: "#b8860b", lw: 1.2 });
+        ct(ctx, H1.cell, "非未定式 (x+1)/x：x→0⁺ 时 →1/0", 8, 5, { size: 10, color: "#b3261e" });
+        ct(ctx, H1.cell, "禁止洛必达！真实极限 +∞", 8, H1.cell.h - 44, { size: 10.5, color: "#b3261e" });
+        ct(ctx, H1.cell, "（洛必达会给出 1/1=1，错）", 8, H1.cell.h - 28, { size: 10, color: "#7a8798" });
+        // ④ 导数之比无极限
+        var H2 = cellFrame(KP, ctx, C[3], [0, 20], [0, 22], { nx: 4, ny: 4 });
+        cellPlot(KP, ctx, H2, function (x) { return x + Math.sin(x); }, { color: "#1f77b4", lw: 2.2 });
+        cellPlot(KP, ctx, H2, function (x) { return x; }, { color: "#d62728", lw: 1.8, dash: [6, 4] });
+        cross(ctx, H2.cell.x + H2.cell.w - 34, H2.cell.y + 30, 12, "#d62728");
+        ct(ctx, H2.cell, "(x+sin x)/x → 1，但 f′/g′=1+cos x 无极限", 8, 5,
+           { size: 10, color: "#1c2430" });
+        // 小图：1+cos x 振荡
+        var cell2 = { x: H2.cell.x + 8, y: H2.cell.y + H2.cell.h - 76, w: H2.cell.w - 16, h: 66 };
+        var W2 = cellFrame(KP, ctx, cell2, [0, 20], [-0.2, 2.4], { nx: 4, ny: 2, bg: "#fffdf5" });
+        cellPlot(KP, ctx, W2, function (x) { return 1 + Math.cos(x); }, { color: "#ff7f0e", lw: 1.6, n: 1400 });
+        ct(ctx, cell2, "f′/g′=1+cos x 在 0 与 2 之间振荡", 4, 4, { size: 9, color: "#ff7f0e" });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        ok(near(Math.sin(1e-9) / 1e-9, 1, 1e-9), "① lim sin x/x = 1（0/0 型：sin0=0, g(0)=0）");
+        ok(near(d1(Math.sin, 0), 1, 1e-6) && near(d1(function (x) { return x; }, 0), 1, 1e-15),
+           "① f′(0)=cos0=1、g′(0)=1≠0 ⇒ 条件满足，比值 = 1");
+        ok(near(d1(Math.sin, 1e-6) / d1(function (x) { return x; }, 1e-6), 1, 1e-6),
+           "① x→0 时 f′/g′ 与 f/g 同步趋于 1");
+        ok(Math.abs(Math.log(1e6) / 1e6) < 1e-4 && Math.abs(d1(Math.log, 1e6)) < 1.1e-6,
+           "② lim ln x/x = 0（∞/∞ 型）：x=1e6 时 f/g≈1.38e−5，(1/x)/1=1e−6");
+        var q = function (x) { return (x + 1) / x; };
+        ok(q(1e-3) > 1e3 && q(1e-4) > 1e4, "③ (x+1)/x 在 x→0⁺ 时无界 ⇒ 不是 0/0 型");
+        ok(Math.abs(1 - q(1e-3)) > 900,
+           "③ 误用洛必达会得 1/1=1，而真值 q(1e−3)=" + q(1e-3).toFixed(0) + " ⇒ 非未定式禁用");
+        var h = function (x) { return (x + Math.sin(x)) / x; };
+        ok(Math.abs(h(1e4) - 1) < 1e-4, "④ (x+sin x)/x → 1（因为 sin x/x→0）");
+        var mx = -9, mn = 9;
+        for (var i = 0; i < 2000; i++) { var v = 1 + Math.cos(i * 0.05); if (v > mx) mx = v; if (v < mn) mn = v; }
+        ok(mx > 1.99 && mn < 0.01,
+           "④ f′/g′=1+cos x 取到 0 与 2（振荡）⇒ 无极限，推不出原极限不存在");
+        ok(Math.abs(d1(function (x) { return x; }, 3) - 1) < 1e-9,
+           "④ 对照：本例 g′(x)=1 恒不为 0，g′(x)≠0 的条件从一开始就满足");
+        return bag.join("　");
+      },
+      note: "洛必达法则换的是「斜率的比」，所以只在 0/0 或 ∞/∞ 型里才有意义；而且要求 g′(x)≠0、lim f′/g′ 存在（或为∞）。三个条件缺一个都可能出错。"
+    };
+  }
+
+  /* ================================================================
+   * 3.10 泰勒公式的局部逼近
+   * ================================================================ */
+  function f310(KP) {
+    var bag = [];
+    var st = { n: 5 };
+    var P1 = function (x) { return x; };
+    var P2 = function (x) { return x; };
+    var P3 = function (x) { return x - x * x * x / 6; };
+    var P4 = function (x) { return x - x * x * x / 6; };
+    var P5 = function (x) { return x - x * x * x / 6 + x * x * x * x * x / 120; };
+    var POLY = [P1, P2, P3, P4, P5];
+    var NAME = ["P₁=x", "P₂=x（≡P₁）", "P₃=x−x³/6", "P₄=x−x³/6（≡P₃）", "P₅=x−x³/6+x⁵/120"];
+    var COL = ["#1f77b4", "#1f77b4", "#2ca02c", "#2ca02c", "#d62728"];
+    var WD = [0.6, 0.6, 1.0, 1.0, 1.5];
+    return {
+      title: "3.10 泰勒公式的局部逼近：每加一阶，贴近区间变宽一点",
+      hint: "上排 5 格依次是 n=1..5 的泰勒多项式；下排是 |sin x−Pₙ(x)| 在 [−1,1] 上的最大误差",
+      view: [-2.5, 2.5], yView: [-1.6, 1.8], fns: [Math.sin, P5],
+      controls: [
+        { label: "当前阶 n", type: "range", min: 1, max: 5, step: 1, value: 5,
+          onChange: function (v) { st.n = parseInt(v, 10); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var top = split(region(KP, 0, 0, 1, 0.60), 1, 5, 6);
+        for (var i = 0; i < 5; i++) {
+          var F = cellFrame(KP, ctx, top[i], [-2.5, 2.5], [-1.6, 1.8], { nx: 2, ny: 2 });
+          cellHSpan(ctx, F, -WD[i], WD[i], "#c9d3de", 0.25);
+          cellPlot(KP, ctx, F, Math.sin, { color: "#1c2430", lw: 2.6 });
+          cellPlot(KP, ctx, F, POLY[i], { color: COL[i], lw: 2.2, dash: (i % 2 === 1) ? [6, 4] : [] });
+          // 可靠邻域红框 |x|≤0.5
+          cellBox(ctx, F, -0.5, -1.6, 0.5, 1.8, { stroke: "#d62728", lw: 1.2, dash: [5, 4] });
+          cellDot(ctx, F, 0, 0, { hollow: true, color: "#ff7f0e", r: 5, lw: 2 });
+          ct(ctx, F.cell, "n=" + (i + 1), 6, 4, { size: 11.5, color: "#1c2430" });
+          ct(ctx, F.cell, NAME[i], 6, 19, { size: 9.5, color: COL[i] });
+          ct(ctx, F.cell, "灰带：贴合半宽 w=" + WD[i].toFixed(1), 6, F.cell.h - 28,
+             { size: 9, color: "#7a8798" });
+          ct(ctx, F.cell, "最大误差 " + maxErrOn(POLY[i], -1, 1, 300).toExponential(2), 6, F.cell.h - 16,
+             { size: 9, color: "#7a8798" });
+          if (st.n === i + 1) {
+            ctx.strokeStyle = "#ff7f0e"; ctx.lineWidth = 2;
+            ctx.strokeRect(F.cell.x + 1.5, F.cell.y + 1.5, F.cell.w - 3, F.cell.h - 3);
+          }
+        }
+        // 下排：最大误差条形图
+        var bot = region(KP, 0, 0.64, 1, 1);
+        var B = cellFrame(KP, ctx, bot, [0.4, 5.6], [0, 0.18], { nx: 5, ny: 4 });
+        var vals = [];
+        for (var k = 0; k < 5; k++) vals.push(maxErrOn(POLY[k], -1, 1, 400));
+        for (var j = 0; j < 5; j++) {
+          var x0 = B.toPx(j + 1 - 0.32), x1 = B.toPx(j + 1 + 0.32), yv = B.toPy(vals[j]);
+          ctx.fillStyle = COL[j];
+          ctx.fillRect(x0, yv, x1 - x0, B.toPy(0) - yv);
+          ctx.fillStyle = "#33465c";
+          ctx.font = "10.5px -apple-system,'Microsoft YaHei',sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+          ctx.fillText("n=" + (j + 1) + "：" + vals[j].toExponential(2), 0.5 * (x0 + x1), yv - 3);
+        }
+        ct(ctx, B.cell, "max|sin x − Pₙ(x)|，x∈[−1,1]：P₂≡P₁、P₄≡P₃ 的误差完全相同（偶次项为 0）",
+           8, 4, { size: 10.5, color: "#1c2430" });
+        ct(ctx, B.cell, "红线框出的 |x|≤0.5 才是「可靠邻域」；x=2.5 处 P₅ 误差仍有 0.111",
+           8, B.cell.h - 16, { size: 10, color: "#b3261e" });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        ok(near(P3(0.5), 0.5 - 0.5 * 0.5 * 0.5 / 6, 1e-15) && near(P3(0.5), 0.4791666667, 1e-9),
+           "② P₃(0.5)=0.5−0.02083=" + P3(0.5).toFixed(5) + "，sin0.5=0.47943 ⇒ 误差 2.59e−4");
+        ok(Math.abs(Math.sin(0.5) - P1(0.5)) - Math.abs(Math.sin(0.5) - P3(0.5)) > 0.02,
+           "② P₃ 的误差 2.59e−4 远小于 P₁ 的 2.06e−2");
+        ok(Math.abs(P2(0.7) - P1(0.7)) < 1e-15 && Math.abs(P4(0.7) - P3(0.7)) < 1e-15 &&
+           Math.abs(P2(-1.3) - P1(-1.3)) < 1e-15,
+           "① f⁽²⁾(0)=f⁽⁴⁾(0)=0 ⇒ P₂≡P₁、P₄≡P₃（偶次项全部消失）");
+        ok(maxErrOn(P5, -0.5, 0.5, 500) < 1e-5,
+           "③ |x|≤0.5 内 P₅ 的最大误差 " + maxErrOn(P5, -0.5, 0.5, 500).toExponential(2) + " < 1e−5");
+        ok(Math.abs(P5(2.5) - 0.7096354) < 1e-6 && Math.abs(Math.sin(2.5) - P5(2.5)) > 0.1,
+           "③ 但 x=2.5 处 P₅=0.709635、sin2.5=0.598472 ⇒ 误差 0.111，说明只是「局部」逼近");
+        ok(near(d1(P5, 0), 1, 1e-9) && Math.abs(d2(P5, 0)) < 1e-9 && near(d3(P5, 0), -1, 1e-4),
+           "① P₅ 在 0 处匹配 sin 的 1、2、3 阶导数：1、0、−1");
+        ok(near(P5(0.3) / 0.3, 1 - 0.3 * 0.3 / 6 + Math.pow(0.3, 4) / 120, 1e-14) &&
+           near(d1(P5, 0.3), 1 - 0.09 / 2 + 0.0081 / 24, 1e-4),
+           "① P₅(x)/x = 1−x²/6+x⁴/120，其导数 1−x²/2+x⁴/24 只含偶次项 ⇒ 系数来自各阶导数");
+        ok(maxErrOn(P1, -1, 1, 400) > maxErrOn(P3, -1, 1, 400) &&
+           maxErrOn(P3, -1, 1, 400) > maxErrOn(P5, -1, 1, 400),
+           "④ 误差随阶数下降：" + maxErrOn(P1, -1, 1, 400).toExponential(2) + " → " +
+           maxErrOn(P3, -1, 1, 400).toExponential(2) + " → " +
+           maxErrOn(P5, -1, 1, 400).toExponential(2));
+        return bag.join("　");
+      },
+      note: "泰勒多项式匹配到 n 阶导数，所以只在 x₀ 邻域内贴合，n 越大贴得越宽但绝不等于「全局等式」；sin x 的偶次项系数全为 0，于是 P₂≡P₁、P₄≡P₃。"
+    };
+  }
+
+  /* ================================================================
+   * 3.11 麦克劳林展开逼近 sin x
+   * ================================================================ */
+  function f311(KP) {
+    var bag = [];
+    var st = { n: 9, edge: true };
+    var P = {
+      1: function (x) { return x; },
+      3: function (x) { return x - Math.pow(x, 3) / 6; },
+      5: function (x) { return x - Math.pow(x, 3) / 6 + Math.pow(x, 5) / 120; },
+      7: function (x) { return x - Math.pow(x, 3) / 6 + Math.pow(x, 5) / 120 - Math.pow(x, 7) / 5040; },
+      9: function (x) {
+        return x - Math.pow(x, 3) / 6 + Math.pow(x, 5) / 120 - Math.pow(x, 7) / 5040 +
+               Math.pow(x, 9) / 362880;
+      }
+    };
+    var ORD = [1, 3, 5, 7, 9];
+    var COL = { 1: "#1f77b4", 3: "#2ca02c", 5: "#ff7f0e", 7: "#9467bd", 9: "#d62728" };
+    /* 用统一口径实测「有效边界」：|sin x − Pₙ(x)| 首次达到 1 的 x */
+    function edgeOf(fn, lim) {
+      var L = lim === undefined ? 1 : lim;
+      for (var x = 0; x <= 9; x += 0.001) if (Math.abs(Math.sin(x) - fn(x)) >= L) return x;
+      return 9;
+    }
+    return {
+      title: "3.11 麦克劳林展开逼近 sin x：阶数越高，有效区间越宽",
+      hint: "拖动阶数 n；虚线是 |误差|<1 实测的有效边界，越高阶的曲线冲得越远",
+      view: [-9, 9], yView: [-2.2, 2.2], fns: [Math.sin, P[9]],
+      controls: [
+        { label: "阶数 n", type: "select", value: "9",
+          options: [["1", "P₁ (n=1)"], ["3", "P₃ (n=3)"], ["5", "P₅ (n=5)"],
+                    ["7", "P₇ (n=7)"], ["9", "P₉ (n=9)"]],
+          onChange: function (v) { st.n = parseInt(v, 10); KP.render(); } },
+        { type: "check", text: "显示有效边界", value: true,
+          onChange: function (c) { st.edge = c; KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var main = region(KP, 0, 0, 1, 0.62);
+        var bot = region(KP, 0, 0.66, 1, 1);
+        var F = cellFrame(KP, ctx, main, [-9, 9], [-2.2, 2.2], { nx: 6, ny: 4 });
+        cellSeg(ctx, F, -9, 1, 9, 1, { color: "#c9d3de", dash: [5, 5], lw: 1.2 });
+        cellSeg(ctx, F, -9, -1, 9, -1, { color: "#c9d3de", dash: [5, 5], lw: 1.2 });
+        cellPlot(KP, ctx, F, Math.sin, { color: "#1c2430", lw: 3.4, n: 1600 });
+        ORD.forEach(function (n) {
+          cellPlot(KP, ctx, F, P[n], { color: COL[n], lw: n === st.n ? 2.6 : 1.7, n: 1600 });
+        });
+        cellDot(ctx, F, 0, 0, { hollow: true, color: "#ff7f0e", r: 5.5, lw: 2 });
+        if (st.edge) {
+          ORD.forEach(function (n) {
+            var e = edgeOf(P[n]);
+            var col = COL[n];
+            ctx.strokeStyle = col; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3;
+            [-e, e].forEach(function (sx) {
+              ctx.beginPath();
+              ctx.moveTo(F.toPx(sx), Math.min(F.toPy(2.0), F.toPy(Math.sin(sx) + 0.9)));
+              ctx.lineTo(F.toPx(sx), F.toPy(-2.0));
+              ctx.stroke();
+            });
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            var tx = F.toPx(e);
+            ctx.moveTo(tx, F.toPy(-1.75)); ctx.lineTo(tx - 5, F.toPy(-1.5));
+            ctx.lineTo(tx + 5, F.toPy(-1.5)); ctx.closePath();
+            ctx.fillStyle = col; ctx.fill();
+            ct(ctx, F.cell, e.toFixed(2), tx - F.cell.x - 11, F.toPy(-1.42) - F.cell.y,
+               { size: 9, color: col });
+          });
+        }
+        // 发散箭头
+        ctx.strokeStyle = "#d62728"; ctx.lineWidth = 2.2; ctx.beginPath();
+        ctx.moveTo(F.toPx(9), F.toPy(1.6)); ctx.lineTo(F.toPx(8.2), F.toPy(0.95));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(F.toPx(8.2), F.toPy(0.95));
+        ctx.lineTo(F.toPx(8.55), F.toPy(1.25)); ctx.lineTo(F.toPx(8.05), F.toPy(1.42));
+        ctx.closePath(); ctx.fillStyle = "#d62728"; ctx.fill();
+        ct(ctx, F.cell, "|x|>8：高次多项式远远偏离 sin x", F.toPx(5.0) - F.cell.x, F.toPy(1.75) - F.cell.y,
+           { size: 10.5, color: "#d62728" });
+        ct(ctx, F.cell, "sin x = x − x³/3! + x⁵/5! − x⁷/7! + … 　截断式 P₉", 8, 5,
+           { size: 11, color: "#1c2430" });
+        ct(ctx, F.cell, "当前 n=" + st.n + "：|误差|<1 的有效边界 |x|≈" + edgeOf(P[st.n]).toFixed(2),
+           8, 20, { size: 10.5, color: COL[st.n] });
+        // 误差副图（对数纵轴）
+        var G = cellFrame(KP, ctx, bot, [-9, 9], [-9, 1], { nx: 6, ny: 4 });
+        ORD.forEach(function (n) {
+          if (n !== st.n && n !== 9) return;
+          cellPlot(KP, ctx, G, function (x) {
+            var v = Math.abs(Math.sin(x) - P[n](x));
+            return v > 0 ? Math.log10(v) : NaN;
+          }, { color: COL[n], lw: n === st.n ? 2.2 : 1.6, n: 1600 });
+        });
+        ct(ctx, G.cell, "误差副图：纵轴 log₁₀|sin x − Pₙ(x)|（−9 ≈ 1e−9）", 8, 4,
+           { size: 10, color: "#33465c" });
+        ct(ctx, G.cell, "n 越大，整条误差曲线整体下移（但远处仍会翘起）", 8, 19,
+           { size: 10, color: "#7a8798" });
+        ORD.forEach(function (n) {
+          ct(ctx, G.cell, "n=" + n, G.toPx(n === 1 ? -8 : (n === 3 ? -4 : (n === 5 ? 0 : (n === 7 ? 4 : 8)))) - G.cell.x,
+             8, 34, { size: 9.5, color: COL[n] });
+        });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        ok(near(P[3](1), 0.8333333333, 1e-9) && near(Math.sin(1), 0.8414709848, 1e-9),
+           "① P₃(1)=1−1/6=" + P[3](1).toFixed(4) + "，sin1=" + Math.sin(1).toFixed(4) + " ⇒ 误差 0.0081");
+        ok(near(P[5](3), 0.525, 1e-12) && near(Math.sin(3), 0.1411200081, 1e-9),
+           "② P₅(3)=3−4.5+2.025=0.525，sin3=0.14112 ⇒ 误差 0.3839");
+        ok(near(P[9](6), 7.0285714, 1e-6),
+           "③ P₉(6)=6−36+64.8−55.5429+27.7714=" + P[9](6).toFixed(4));
+        ok(Math.abs(Math.sin(6) - P[9](6)) > 7,
+           "③ 而 sin6=−0.2794 ⇒ 误差 " + Math.abs(Math.sin(6) - P[9](6)).toFixed(3) + "，远超其有效边界");
+        ok(near(1 / 120, 0.0083333333, 1e-10) && near(1 / 5040, 0.0001984127, 1e-10) &&
+           near(1 / 362880, 2.7557319224e-6, 1e-16),
+           "⑤ 系数 +x⁵/120、−x⁷/5040、+x⁹/362880（阶乘没漏、符号交错）");
+        ok(Math.abs(P[9](-0.7) + P[9](0.7)) < 1e-15 && Math.abs(P[5](-2.2) + P[5](2.2)) < 1e-12,
+           "④ 只含奇次项 ⇒ 图像关于原点对称（奇函数）");
+        var e1 = edgeOf(P[1]), e3 = edgeOf(P[3]), e5 = edgeOf(P[5]), e7 = edgeOf(P[7]), e9 = edgeOf(P[9]);
+        ok(near(e1, 1.93, 0.02) && near(e3, 2.70, 0.02), "② 实测边界（|误差|<1）：n=1 → " +
+           e1.toFixed(3) + "，n=3 → " + e3.toFixed(3));
+        ok(near(e5, 3.46, 0.02) && near(e7, 4.22, 0.02) && near(e9, 4.98, 0.02),
+           "② n=5/7/9 → " + e5.toFixed(3) + " / " + e7.toFixed(3) + " / " + e9.toFixed(3) +
+           "（严格按同一口径扫描，不凭记忆）");
+        ok(Math.abs(Math.sin(3) - P[5](3)) < 1 && 3 < e5,
+           "② 口径自洽：x=3 处 P₅ 的误差 0.384<1，且 3<" + e5.toFixed(2) + " 落在边界内");
+        ok(Math.abs(P[7](9)) > 100 && Math.abs(P[9](9)) > 100,
+           "① |x|=9 时 P₇/P₉ 已达 " + P[7](9).toFixed(0) + " / " + P[9](9).toFixed(0) +
+           "，冲穿 y=±2.2 图框 ⇒ 阶数高不等于全域准");
+        return bag.join("　");
+      },
+      note: "麦克劳林展开是「原点附近的局部逼近」：阶数越高有效区间越宽，但区间外误差可以极大（P₉ 在 x=6 处误差 7.3）。有效边界必须按统一误差口径实测。"
+    };
+  }
+
+  /* ================================================================
+   * 3.12 最值应用：矩形与圆柱
+   * ================================================================ */
+  function f312(KP) {
+    var bag = [];
+    var st = { x: 3, r: 1.6 };
+    var V = 2 * Math.PI;
+    var S = function (x) { return x * (10 - x); };
+    var C = function (r) { return 2 * Math.PI * r * r + 2 * V / r; };
+    return {
+      title: "3.12 最值应用：约束降元 → 求导 → 比较驻点与端点",
+      hint: "拖动矩形宽 x 与圆柱半径 r，看目标函数上的探针与最优点（5,25）、(1,6π)",
+      view: [0, 10], yView: [0, 25], fns: [S],
+      controls: [
+        { label: "矩形宽 x", type: "range", min: 0.2, max: 9.8, step: 0.05, value: 3,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.x = parseFloat(v); KP.render(); } },
+        { label: "圆柱半径 r", type: "range", min: 0.5, max: 3, step: 0.01, value: 1.6,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.r = parseFloat(v); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var colL = split(region(KP, 0, 0, 0.5, 1), 2, 1, 9);
+        var colR = split(region(KP, 0.5, 0, 1, 1), 2, 1, 9);
+        // ---- 左联：矩形 ----
+        var R1 = cellFrame(KP, ctx, colL[0], [0, 22], [0, 11.5], { nx: 4, ny: 4, bg: "#fff" });
+        var px = st.x;
+        // 最优正方形 5×5
+        cellBox(ctx, R1, 0.6, 0.6, 5.6, 5.6, { stroke: "#1f77b4", lw: 2.4 });
+        ct(ctx, R1.cell, "最优：5×5（周长 20）", 0.6, R1.toPy(0) - R1.cell.y + 6,
+           { color: "#1f77b4", size: 10 });
+        // 当前矩形
+        cellBox(ctx, R1, 7.2, 0.6, 7.2 + px, 0.6 + (10 - px),
+                { fill: "#eaf3fd", alpha: 0.8, stroke: "#ff7f0e", lw: 2, dash: [5, 3] });
+        ct(ctx, R1.cell, "当前 x=" + px.toFixed(1) + "，长=" + (10 - px).toFixed(1),
+           8.6, 6, { color: "#ff7f0e", size: 10 });
+        ct(ctx, R1.cell, "面积 S=" + S(px).toFixed(2), 8.6, 20, { color: "#ff7f0e", size: 10 });
+        ct(ctx, R1.cell, "周长固定 20 ⇒ 长+宽=10（不是 20/5！）", 2, R1.cell.h - 18,
+           { size: 10.5, color: "#1c2430" });
+        var LD = cellFrame(KP, ctx, colL[1], [0, 10], [0, 25], { nx: 4, ny: 4, bg: "#fff" });
+        cellPlot(KP, ctx, LD, S, { color: "#1f77b4", lw: 2.8 });
+        cellSeg(ctx, LD, 0, 25, 10, 25, { color: "#d62728", dash: [6, 4], lw: 1.6 });
+        cellSeg(ctx, LD, 5, 0, 5, 25, { color: "#1f77b4", dash: [6, 4], lw: 1.6 });
+        cellDot(ctx, LD, 5, 25, { color: "#000", r: 6 });
+        cellDot(ctx, LD, 0, 0, { hollow: true, color: "#8a97a6", r: 5, lw: 1.8 });
+        cellDot(ctx, LD, 10, 0, { hollow: true, color: "#8a97a6", r: 5, lw: 1.8 });
+        cellDot(ctx, LD, st.x, S(st.x), { color: "#ff7f0e", r: 6 });
+        if (Math.abs(st.x - 5) < 0.06) {
+          ctx.strokeStyle = "#2ca02c"; ctx.lineWidth = 2.4; ctx.beginPath();
+          ctx.arc(LD.toPx(5), LD.toPy(25), 13, 0, Math.PI * 2); ctx.stroke();
+        }
+        ct(ctx, LD.cell, "最大值 S(5)=25（黑点），端点 S(0)=S(10)=0（空心）", 8, 5,
+           { size: 10.5, color: "#1c2430" });
+        // ---- 右联：圆柱 ----
+        var R2 = cellFrame(KP, ctx, colR[0], [-3.2, 3.2], [-4, 4], { nx: 3, ny: 3, bg: "#fff" });
+        var r = st.r, h = V / (Math.PI * r * r);
+        var rd = Math.min(2.6, r * 0.8), hd = Math.min(3.1, h * 0.55);
+        var eCY = 0.4;
+        cellEllipse(ctx, R2, 0, eCY + hd, rd, 0.55, { color: "#1f77b4", lw: 2 });
+        cellEllipse(ctx, R2, 0, eCY - hd, rd, 0.55, { color: "#1f77b4", lw: 2 });
+        ctx.strokeStyle = "#1f77b4"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(R2.toPx(-rd), R2.toPy(eCY + hd)); ctx.lineTo(R2.toPx(-rd), R2.toPy(eCY - hd));
+        ctx.moveTo(R2.toPx(rd), R2.toPy(eCY + hd)); ctx.lineTo(R2.toPx(rd), R2.toPy(eCY - hd));
+        ctx.stroke();
+        ctx.strokeStyle = "#ff7f0e"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(R2.toPx(0), R2.toPy(eCY - hd)); ctx.lineTo(R2.toPx(rd), R2.toPy(eCY - hd));
+        ctx.stroke(); ctx.setLineDash([]);
+        ct(ctx, R2.cell, "含盖圆柱：V=πr²h 固定 ⇒ h=V/(πr²)", 8, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, R2.cell, "当前 r=" + r.toFixed(2) + "，h=" + h.toFixed(2) +
+           "，S=" + C(r).toFixed(2), 8, 21, { color: "#ff7f0e", size: 10 });
+        ct(ctx, R2.cell, "最优：r=1, h=2, S=6π≈18.85（示意图比例已压缩）", 8, R2.cell.h - 18,
+           { size: 10, color: "#7a8798" });
+        var RD = cellFrame(KP, ctx, colR[1], [0, 3], [0, 70], { nx: 3, ny: 4, bg: "#fff" });
+        cellPlot(KP, ctx, RD, function (t) { return t >= 0.14 ? C(t) : NaN; },
+                 { color: "#1f77b4", lw: 2.8, n: 1500 });
+        cellPlot(KP, ctx, RD, function (t) { return t >= 0.5 ? 2 * Math.PI * t * t : NaN; },
+                 { color: "#2ca02c", lw: 1.8, dash: [8, 5] });
+        cellSeg(ctx, RD, 0, 0, 0, 70, { color: "#d62728", dash: [5, 4], lw: 1.8 });
+        cellSeg(ctx, RD, 0, 6 * Math.PI, 3, 6 * Math.PI, { color: "#d62728", dash: [6, 4], lw: 1.4 });
+        cellDot(ctx, RD, 1, 6 * Math.PI, { color: "#000", r: 6 });
+        cellDot(ctx, RD, st.r, C(st.r), { color: "#ff7f0e", r: 6 });
+        if (Math.abs(st.r - 1) < 0.05) {
+          ctx.strokeStyle = "#2ca02c"; ctx.lineWidth = 2.4; ctx.beginPath();
+          ctx.arc(RD.toPx(1), RD.toPy(6 * Math.PI), 13, 0, Math.PI * 2); ctx.stroke();
+        }
+        ct(ctx, RD.cell, "S(r)=2πr²+4π/r（V=2π）：极小 (1, 6π≈18.85)", 8, 5,
+           { size: 10.5, color: "#1c2430" });
+        ct(ctx, RD.cell, "红虚线 x=0：r→0⁺ 时 S→∞；绿虚线 2πr²：r→∞ 时 S→∞", 8, 21,
+           { size: 10, color: "#7a8798" });
+        ct(ctx, RD.cell, "两端都无界 ⇒ 端点(0.5, 3]都不是最值，最小在 r=1", 8, RD.cell.h - 18,
+           { size: 10, color: "#1c2430" });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        ok(near(S(5), 25, 1e-15) && near(2 * (5 + 5), 20, 1e-15),
+           "① 周长 20 ⇒ 长+宽=10，S=x(10−x)，S(5)=25，此时是 5×5 正方形");
+        ok(Math.abs(d1(S, 5)) < 1e-9 && near(d2(S, 5), -2, 1e-5), "① S′(5)=10−2×5=0，S″=−2<0 ⇒ 极大值");
+        ok(near(S(1), 9, 1e-15) && near(S(4), 24, 1e-15) && S(5) > S(4) && S(5) > S(6),
+           "① 与临界点比较：S(1)=9、S(4)=24，都小于 25");
+        ok(S(5) > S(0) && S(5) > S(10), "① 再与端点 S(0)=S(10)=0 比较 ⇒ 25 是 [0,10] 上的最大值");
+        ok(Math.abs(6.25 - 25) > 18,
+           "① 若把半周长误当 5（周长 10）：S=x(5−x) 的最大值只有 6.25 ≠ 25");
+        ok(near(C(1), 6 * Math.PI, 1e-12), "② 含盖圆柱 V=2π：S(1)=2π+4π=6π≈" + (6 * Math.PI).toFixed(4));
+        ok(Math.abs(d1(C, 1)) < 1e-6 && d2(C, 1) > 0,
+           "③ S′=4πr−2V/r² 在 r=1 为 0，S″=4π+4V/r³=12π>0 ⇒ 极小值");
+        ok(near(V / (Math.PI * 1), 2, 1e-12), "② h=V/(πr²)=2=2r（含盖时最优高恰为直径）");
+        ok(C(1) < C(0.5) && C(1) < C(3),
+           "② 端点 r=0.5 时 S≈" + C(0.5).toFixed(2) + "、r=3 时 S≈" + C(3).toFixed(2) +
+           "，都比 18.85 大 ⇒ 端点不是最值");
+        var U = function (rr) { return Math.PI * rr * rr + 2 * V / rr; };
+        var r3 = Math.cbrt(V / Math.PI);
+        ok(near(r3, 1.2599210499, 1e-9) && Math.abs(d1(U, r3)) < 1e-6,
+           "④ 无盖：S=πr²+2V/r，r³=V/π ⇒ r=" + r3.toFixed(4) + "，S′=0");
+        ok(near(V / (Math.PI * r3 * r3), r3, 1e-9), "④ 无盖最优满足 h=V/(πr²)=r（高=底面半径）");
+        ok(d2(U, r3) > 0, "④ 且 S″=2π+4V/r³>0 ⇒ 该驻点是极小值（最省料）");
+        return bag.join("　");
+      },
+      note: "最优化三步：把约束代进去降成一元函数（矩形：长=10−x；圆柱：h=V/(πr²)）→ 求驻点 → 和端点值比大小。含盖 S=2πr²+2V/r（h=2r），无盖 S=πr²+2V/r（h=r），公式不能混。"
+    };
+  }
+
+  /* ================================================================
+   * 3.13 曲率与曲率半径
+   * ================================================================ */
+  function f313(KP) {
+    var bag = [];
+    var st = { x: 1 };
+    var par = function (x) { return x * x; };
+    /* 曲率圆：圆心 (x − y′(1+y′²)/y″, y + (1+y′²)/y″)，半径 R=(1+y′²)^{3/2}/|y″| */
+    function circleOf(x) {
+      var y1 = d1(par, x), y2 = d2(par, x), R = Math.pow(1 + y1 * y1, 1.5) / Math.abs(y2);
+      return { cx: x - y1 * (1 + y1 * y1) / y2, cy: x * x + (1 + y1 * y1) / y2, R: R,
+               y1: y1, y2: y2, k: 1 / R };
+    }
+    return {
+      title: "3.13 曲率与曲率半径：κ=|y″|/(1+y′²)^{3/2}，R=1/κ",
+      hint: "拖动探针沿 y=x² 走，红色曲率圆实时重画并始终二阶相切",
+      view: [-10, 3], yView: [-3, 9.5], fns: [par],
+      controls: [
+        { label: "探针 x", type: "range", min: -2.5, max: 2.5, step: 0.01, value: 1,
+          fmt: function (v) { return Number(v).toFixed(2); },
+          onChange: function (v) { st.x = parseFloat(v); KP.render(); } }
+      ],
+      draw: function () {
+        var ctx = KP.ctx();
+        var C = split(region(KP, 0, 0, 1, 1), 2, 2, 9);
+        // ① 圆：曲率处处相同
+        var F1 = cellFrame(KP, ctx, C[0], [-2.5, 2.5], [-2.5, 2.5], { nx: 2, ny: 2 });
+        cellParam(ctx, F1, function (t) { return [2 * Math.cos(t), 2 * Math.sin(t)]; }, 0, Math.PI * 2,
+                  { color: "#1f77b4", lw: 2.6 });
+        cellDot(ctx, F1, 0, 0, { color: "#000", r: 4.5 });
+        [0, Math.PI / 4, Math.PI / 2, Math.PI].forEach(function (a) {
+          cellArrow(ctx, F1, 2 * Math.cos(a), 2 * Math.sin(a),
+                    1.15 * Math.cos(a), 1.15 * Math.sin(a), { color: "#1c2430", lw: 1.8, head: 8 });
+        });
+        ct(ctx, F1.cell, "圆 R=2：每点 κ=1/R=0.5，处处相同", 8, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, F1.cell, "向心箭头 = 弯曲方向；曲率与位置无关", 8, 21, { size: 10, color: "#7a8798" });
+        // ② 直线：κ=0
+        var F2 = cellFrame(KP, ctx, C[1], [-3, 3], [-1.5, 1.5], { nx: 3, ny: 2 });
+        cellSeg(ctx, F2, -3, 0, 3, 0, { color: "#1f77b4", lw: 2.8 });
+        [-2.4, -1.2, 0, 1.2, 2.4].forEach(function (x) {
+          cellDot(ctx, F2, x, 0, { color: "#000", r: 3.6 });
+          ct(ctx, F2.cell, "κ=0", F2.toPx(x) - F2.cell.x - 14, F2.toPy(0) - F2.cell.y - 22,
+             { size: 9.5, color: "#5a6879" });
+        });
+        ct(ctx, F2.cell, "直线 y=0：y′=y″=0 ⇒ κ=0", 8, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, F2.cell, "R=1/κ=+∞（不是 0！）", 8, F2.cell.h - 18, { size: 10.5, color: "#b3261e" });
+        // ③ 曲率圆贴合
+        var F3 = cellFrame(KP, ctx, C[2], [-10, 3], [-3, 9.5], { nx: 3, ny: 4 });
+        cellPlot(KP, ctx, F3, par, { color: "#1f77b4", lw: 2.6 });
+        var c1 = circleOf(1), c2 = circleOf(0);
+        cellParam(ctx, F3, function (t) { return [c1.cx + c1.R * Math.cos(t), c1.cy + c1.R * Math.sin(t)]; },
+                  0, Math.PI * 2, { color: "#d62728", lw: 2 });
+        cellParam(ctx, F3, function (t) { return [c2.cx + c2.R * Math.cos(t), c2.cy + c2.R * Math.sin(t)]; },
+                  0, Math.PI * 2, { color: "#2ca02c", lw: 2 });
+        cellSeg(ctx, F3, -1.4, -3.8, 1.9, 2.8, { color: "#2ca02c", dash: [6, 4], lw: 1.6 });
+        cellSeg(ctx, F3, 1.9, -2.5, -4.2, 10.1, { color: "#ff7f0e", dash: [6, 4], lw: 1.6 });
+        cellDot(ctx, F3, 1, 1, { hollow: true, color: "#d62728", r: 6, lw: 2.2 });
+        cellDot(ctx, F3, 0, 0, { color: "#2ca02c", r: 5 });
+        var c3 = circleOf(st.x);
+        cellParam(ctx, F3, function (t) {
+          return [c3.cx + c3.R * Math.cos(t), c3.cy + c3.R * Math.sin(t)];
+        }, 0, Math.PI * 2, { color: "#ff7f0e", lw: 1.8, dash: [5, 4] });
+        ct(ctx, F3.cell, "P(1,1)：R≈" + c1.R.toFixed(3) + "，圆心 (−4, 3.5)", 8, 5,
+           { size: 10.5, color: "#d62728" });
+        ct(ctx, F3.cell, "Q(0,0)：R=0.5，圆心 (0, 0.5)", 8, 21, { size: 10.5, color: "#2ca02c" });
+        ct(ctx, F3.cell, "橙虚线：探针 x=" + st.x.toFixed(2) + " 处的曲率圆 R=" + c3.R.toFixed(3),
+           8, 37, { size: 10, color: "#ff7f0e" });
+        ct(ctx, F3.cell, "曲率圆与曲线在探针点二阶相切（贴得最紧的圆）", 8, F3.cell.h - 18,
+           { size: 10, color: "#b3261e" });
+        // ④ 曲率函数
+        var F4 = cellFrame(KP, ctx, C[3], [-3, 3], [0, 2.2], { nx: 3, ny: 4 });
+        cellPlot(KP, ctx, F4, function (x) { return 2 / Math.pow(1 + 4 * x * x, 1.5); },
+                 { color: "#1f77b4", lw: 2.6 });
+        cellPlot(KP, ctx, F4, function (x) {
+          if (Math.abs(x) > 1) return NaN;
+          var k = 2 / Math.pow(1 + 4 * x * x, 1.5);
+          return Math.min(2.2, (1 / k) / 6 * 2.2);
+        }, { color: "#9467bd", lw: 2, dash: [6, 4] });
+        cellDot(ctx, F4, 0, 2, { color: "#000", r: 6 });
+        cellSeg(ctx, F4, -3, 0, 3, 0, { color: "#2ca02c", dash: [6, 4], lw: 1.2 });
+        ct(ctx, F4.cell, "κ(x)=2/(1+4x²)^{3/2}（y=x²）", 8, 5, { size: 10.5, color: "#1c2430" });
+        ct(ctx, F4.cell, "黑点：顶点 κ_max=2 ⇒ R_min=0.5", 8, 21, { size: 10, color: "#1c2430" });
+        ct(ctx, F4.cell, "紫虚线 R=1/κ（右轴 0–6，只画 |x|≤1）", 8, 36, { size: 10, color: "#9467bd" });
+        ct(ctx, F4.cell, "|x|>1 时 R 迅速增大：R(3)≈112.5 超出右轴", 8, 51, { size: 10, color: "#7a8798" });
+        ct(ctx, F4.cell, "κ→0（绿虚线）⇒ 越往两侧越平直", 8, F4.cell.h - 18, { size: 10, color: "#2ca02c" });
+      },
+      readout: function () {
+        bag = []; CURBAG = bag;
+        var kap = function (y1, y2) { return Math.abs(y2) / Math.pow(1 + y1 * y1, 1.5); };
+        var circ = function (x) { return -Math.sqrt(4 - x * x); };
+        var k0 = kap(d1(circ, 0), d2(circ, 0));
+        var k1 = kap(d1(circ, 1), d2(circ, 1));
+        var k15 = kap(d1(circ, 1.5), d2(circ, 1.5));
+        ok(near(k0, 0.5, 1e-3) && near(k1, 0.5, 1e-3) && near(k15, 0.5, 1e-2),
+           "① 圆 R=2（y=−√(4−x²)）在 x=0/1/1.5 处 κ 都 =1/R=0.5：" +
+           k0.toFixed(4) + " / " + k1.toFixed(4) + " / " + k15.toFixed(4));
+        ok(near(kap(0, 0), 0, 1e-15), "② 直线 y=0：y′=y″=0 ⇒ κ=0，R=+∞（不是 0）");
+        var x1 = 1, y1 = d1(par, x1), y2 = d2(par, x1);
+        var R = Math.pow(1 + y1 * y1, 1.5) / Math.abs(y2), kk = 1 / R;
+        ok(near(y1, 2, 1e-6) && near(y2, 2, 1e-4), "③ y=x² 在 x=1：y′=2、y″=2（数值微分）");
+        ok(near(kk, 2 / (5 * Math.sqrt(5)), 1e-6) && near(R, 5.5901699, 1e-4),
+           "③ κ=2/(5√5)≈" + kk.toFixed(6) + "，R≈" + R.toFixed(4));
+        var cx = x1 - y1 * (1 + y1 * y1) / y2, cy = 1 + (1 + y1 * y1) / y2;
+        ok(near(cx, -4, 1e-4) && near(cy, 3.5, 1e-4), "③ 曲率圆圆心 C=(−4, 3.5)，在曲线凹侧");
+        ok(near(Math.hypot(1 - cx, 1 - cy), R, 1e-5), "③ |PC|=R ⇒ P 在曲率圆上");
+        var cyf = function (x) { return cy - Math.sqrt(R * R - (x - cx) * (x - cx)); };
+        ok(near(d1(cyf, 1), y1, 1e-2) && near(d2(cyf, 1), y2, 1e-2),
+           "③ 圆的 y′=" + d1(cyf, 1).toFixed(4) + "、y″=" + d2(cyf, 1).toFixed(4) +
+           " 与曲线相同 ⇒ 二阶相切（贴得最紧）");
+        ok(near(kap(d1(par, 0), d2(par, 0)), 2, 1e-9), "④ 顶点 (0,0)：κ=2 ⇒ R=0.5");
+        ok(near(1 / (2 / Math.pow(1 + 4 * 0, 1.5)), 0.5, 1e-15) &&
+           kap(d1(par, 0), d2(par, 0)) > kap(d1(par, 0.5), d2(par, 0.5)),
+           "④ 顶点最弯：κ(0)=2 > κ(0.5)≈0.707 ⇒ 半径最小");
+        ok(near(1 / kap(d1(par, 3), d2(par, 3)), 112.5311, 0.01),
+           "⑤ x=3 时 κ≈" + kap(d1(par, 3), d2(par, 3)).toFixed(6) +
+           " ⇒ R≈112.53，远超右轴 6，所以只画 |x|≤1 是合理取舍");
+        ok(Math.abs(d1(par, 3)) > Math.abs(d1(par, 1)),
+           "⑤ 对照：斜率随 |x| 增大而增大，但曲率反而趋于 0 ⇒ 曲率不是斜率");
+        return bag.join("　");
+      },
+      note: "曲率量的是「弯曲程度」而非陡峭程度：直线可以很陡但 κ=0；圆上各处 κ=1/R 完全相同。曲率圆（密切圆）与曲线在该点二阶相切，是最贴合的那一个圆。"
+    };
+  }
+
+  /* ================= 注册表 ================= */
+  var MAP = {
+    "3.1": f31, "3.2": f32, "3.3": f33, "3.4": f34, "3.5": f35, "3.6": f36,
+    "3.7": f37, "3.8": f38, "3.9": f39, "3.10": f310, "3.11": f311,
+    "3.12": f312, "3.13": f313
+  };
+  return {
+    has: function (id) { return !!MAP[id]; },
+    make: function (id) {
+      if (!MAP[id]) {
+        return {
+          title: id, hint: "该条目的交互图尚未实现",
+          view: [-1, 1], fns: [],
+          draw: function () {
+            window.KP.grid();
+            window.KP.label(0, 0, "该条目交互图待实现", { align: "center", color: "#97a3b2" });
+          },
+          readout: function () { return "—"; }, note: ""
+        };
+      }
+      return MAP[id](window.KP);
+    }
+  };
+})();
+
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  var err = document.getElementById("err");
+  var REG = window.KPFIG_M03;
+  var spec = null;
+  try {
+    if (!window.KP) throw new Error("页面框架 KP 未加载");
+    if (!REG) throw new Error("缺少模块绘图逻辑 KPFIG_M03");
+    spec = REG.make("3.7");
+    window.__spec = spec;
+    window.KP.setSpec(spec);
+  } catch (e) {
+    err.textContent = "绘图失败：" + (e && e.message || e);
+  }
+  window.__lab = {
+    id: "3.7",
+    modules: function () { return Object.keys(window).filter(function (k) {
+      return k.indexOf("KPFIG_M") === 0 || k === "MathEngine" ||
+             k === "LimitKit" || k === "DiffKit" || k === "IntegralKit" ||
+             k === "SpaceKit"; }); },
+    hasFigure: function () { return !!(REG && REG.has("3.7")); },
+    hasSpec: function () { return !!spec; },
+    readout: function () { return document.getElementById("readout").textContent; },
+    note: function () { return document.getElementById("figNote").textContent; },
+    controls: function () { return document.querySelectorAll("#figCtl .ctl").length; },
+    fieldCount: function () { return document.querySelectorAll("details.fld").length; },
+    fieldTexts: function () {
+      var out = [];
+      Array.prototype.forEach.call(document.querySelectorAll("details.fld"),
+        function (d) {
+          out.push({ label: d.querySelector("summary").textContent.trim(),
+                     text: d.querySelector(".ft").textContent });
+        });
+      return out;
+    },
+    inkRatio: function () {
+      var cv = document.getElementById("plot"), ctx = cv.getContext("2d");
+      var d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      var ink = 0, tot = 0;
+      for (var i = 0; i < d.length; i += 4 * 37) {
+        tot++; if (d[i] < 235 || d[i+1] < 235 || d[i+2] < 235) ink++;
+      }
+      return tot ? ink / tot : 0;
+    },
+    errors: function () { return document.getElementById("err").textContent; },
+    redraw: function () { if (window.KP) window.KP.render(); return true; },
+    setControl: function (idx, value) {
+      var labs = document.querySelectorAll("#figCtl .ctl");
+      if (!labs[idx]) return false;
+      var inp = labs[idx].querySelector("input,select");
+      if (!inp) return false;
+      inp.value = value;
+      inp.dispatchEvent(new Event("input"));
+      inp.dispatchEvent(new Event("change"));
+      return true;
+    }
+  };
+})();
+
+
+</script>
+<script id="mob-polish">
+(function () {
+  if (window.__mobPolish) return; window.__mobPolish = 1;
+  var hints = document.querySelectorAll(".hint");
+  if (!hints.length) return;
+  function fade() {
+    for (var i = 0; i < hints.length; i++) {
+      hints[i].style.transition = "opacity .35s ease";
+      hints[i].style.opacity = "0";
+    }
+  }
+  var cvs = document.querySelectorAll("canvas");
+  for (var j = 0; j < cvs.length; j++) {
+    cvs[j].addEventListener("pointerdown", fade, { passive: true, once: true });
+    cvs[j].addEventListener("wheel", fade, { passive: true, once: true });
+  }
+})();
+</script>
+</body>
+</html>

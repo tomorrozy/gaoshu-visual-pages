@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="format-detection" content="telephone=no">
+<title>高等数学 · 空间解析几何</title>
+<style>
+  :root{--bg:#f5f7fa;--panel:#fff;--ink:#1c2430;--soft:#5a6879;--line:#dde3ea;
+    --blue:#1f77b4;--red:#d62728;--green:#2ca02c;--orange:#ff7f0e;--purple:#9467bd;
+    --shadow:0 1px 3px rgba(20,30,45,.08),0 8px 24px rgba(20,30,45,.06);}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-text-size-adjust:100%}
+  header{padding:13px 20px 11px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  header h1{margin:0;font-size:18px;font-weight:700}
+  header .sub{color:var(--soft);font-size:13px}
+  header .spacer{flex:1}
+  header a{color:var(--blue);text-decoration:none;font-size:13px;margin-left:10px}
+  header a:hover{text-decoration:underline}
+  .wrap{max-width:1400px;margin:0 auto;padding:16px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .card>h2{margin:0;padding:11px 14px 9px;font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.4px;border-bottom:1px solid var(--line)}
+  .lib{max-height:calc(100vh - 120px);overflow:auto}
+  .cat{padding:8px 10px 2px;font-size:12px;color:var(--soft);font-weight:700}
+  .item{display:block;text-align:left;border:0;background:transparent;padding:7px 12px;cursor:pointer;border-radius:8px;margin:1px 6px;width:calc(100% - 12px);font:inherit;color:inherit}
+  .item:hover{background:#eef3f9}
+  .item.on{background:#e3eefb;box-shadow:inset 0 0 0 1px #bcd8f5}
+  .item .e{font-size:14px;color:#123;font-weight:600}
+  .item .n{display:block;font-size:12px;color:var(--soft);margin-top:1px}
+  .main{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .plotwrap{position:relative;background:#fbfcfe;border-radius:0 0 12px 12px}
+  canvas{display:block;width:100%;border-radius:0 0 12px 12px;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  .hint{position:absolute;right:10px;bottom:8px;font-size:11.5px;color:#8a97a6;background:rgba(255,255,255,.9);padding:3px 8px;border-radius:6px;pointer-events:none}
+  .controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:12px 14px}
+  .ctl{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--soft)}
+  .ctl input[type=range]{width:110px}
+  .ctl b{color:var(--ink);font-variant-numeric:tabular-nums;min-width:38px;display:inline-block}
+  .ctl input[type=number],.ctl input[type=text]{font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fbfcfe;width:70px;font-family:"Consolas",Menlo,monospace}
+  button.act{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--ink)}
+  button.act:hover{background:#eef3f9}
+  button.act.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .readout{margin:0 14px 12px;padding:10px 13px;border-radius:10px;background:#f2f7fd;border:1px solid #d6e6f7;font-size:14px;line-height:1.95}
+  .readout .k{color:var(--soft)}
+  .readout b{font-variant-numeric:tabular-nums}
+  table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  table.tbl th,table.tbl td{padding:6px 10px;border-bottom:1px solid #eef2f7;text-align:right}
+  table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+  table.tbl thead th{color:var(--soft);font-weight:600;font-size:12.5px;border-bottom:1px solid var(--line)}
+  .pad{padding:0 14px 12px}
+  .note{padding:0 14px 14px;font-size:13.5px;color:var(--soft)}
+  .err{color:var(--red);font-size:13px;padding:0 14px 10px}
+  .err:empty{display:none}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  @media(max-width:760px){.two{grid-template-columns:1fr}.two>div+div{border-left:0!important;border-top:1px solid var(--line)}}
+  .two>div+div{border-left:1px solid var(--line)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 12px;font-size:12.5px;color:var(--soft)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+
+<style id="mob-enhance">
+/* ===== 手机端适配 mob-enhance v1（综合专题页） ===== */
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (max-width:900px){
+  header{padding:10px max(12px,env(safe-area-inset-left)) 9px max(12px,env(safe-area-inset-right));
+    gap:8px 12px}
+  header h1{font-size:17px;line-height:1.35}
+  header .sub{font-size:12.5px;flex:1 1 100%;order:9;line-height:1.5}
+  header a{font-size:13px;min-height:38px;display:inline-flex;align-items:center;padding:6px 2px}
+  .wrap{grid-template-columns:1fr;padding:10px max(10px,env(safe-area-inset-left))
+    calc(28px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));gap:10px}
+  .main{order:1;gap:10px;min-width:0}
+  .lib{order:2;max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}
+  .card{border-radius:11px}
+  .card>h2{padding:9px 12px 7px;font-size:12.5px}
+  .plotwrap{user-select:none;-webkit-user-select:none}
+  canvas{border-radius:0 0 11px 11px;touch-action:none}
+  .hint{right:7px;bottom:7px;font-size:10.5px;padding:2px 7px;
+    max-width:calc(100% - 14px);white-space:normal;line-height:1.35;text-align:right}
+  input[type=number],input[type=text]{font-size:16px!important}
+  select{font-size:16px!important}
+  .item{min-height:42px;padding:9px 12px;font-size:14px}
+  .cat{padding:9px 10px 3px;font-size:12px}
+  .exprbar{padding:10px 12px;gap:8px}
+  .exprbar .fx{font-size:17px}
+  #expr{flex:1 1 100%;min-width:0;font-size:16px;padding:10px 12px;min-height:44px}
+  .controls{padding:0 12px 10px;gap:10px 12px}
+  .ctl{flex:1 1 100%;min-height:40px;justify-content:space-between;gap:10px;font-size:13px}
+  .ctl input[type=range]{flex:1 1 auto;width:auto;min-width:110px;height:34px;margin:0;accent-color:var(--blue)}
+  .ctl b{min-width:44px;text-align:right;font-size:13.5px}
+  .ctl select,.ctl input[type=number],.ctl input[type=text]{font-size:16px;min-height:40px;padding:7px 9px}
+  .ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+  button.act{min-height:42px;padding:9px 14px;font-size:14px;border-radius:10px}
+  .flags{padding:0 12px 12px;gap:10px 14px;font-size:13px}
+  .flags label{min-height:44px;font-size:13.5px}
+  .flags input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+  .row .del{min-width:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center}
+  .row .sw{width:18px;height:18px}
+  .readout{margin:0 12px 10px;font-size:13.5px;line-height:1.85;overflow-wrap:anywhere}
+  .pad,.readout{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .note,.err,.pad{padding-left:12px;padding-right:12px}
+  .two{grid-template-columns:1fr}
+  .two>div+div{border-left:0!important;border-top:1px solid var(--line)}
+  table.tbl{font-size:13px}
+  .tabs{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .chips{gap:6px;padding:0 12px 12px}
+  .chip{min-height:34px;padding:5px 11px;font-size:12.5px}
+  .legend{gap:10px;font-size:12px}
+  kbd{font-size:11px}
+}
+@media (max-width:420px){
+  header h1{font-size:16.5px}
+  .wrap{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .controls{padding:0 10px 9px}
+  .ctl{font-size:12.5px}
+  .ctl b{min-width:40px}
+  .readout{font-size:13px}
+}
+@media (hover:none),(pointer:coarse){
+  canvas{cursor:default}
+  button.act:hover,.item:hover,.chip:hover,.ovgrid a:hover{background:inherit}
+}
+@media (hover:hover) and (pointer:fine){
+  canvas{cursor:grab}
+}
+
+/* polish-marks v1 */
+.hint{transition:opacity .35s ease}
+#figNote:empty{display:none}
+@media (max-width:520px){
+  header .tags span{opacity:.88}
+  header .tags span:nth-child(2){display:none}
+}
+
+/* polish-marks v2：手机上把操作提示移出画布，避免盖住曲线 */
+@media (max-width:760px){
+  .plotwrap > .hint{
+    position:static; display:block; right:auto; bottom:auto;
+    margin:0; padding:7px 12px 1px; background:none;
+    text-align:center; font-size:11px; line-height:1.5;
+    max-width:none; white-space:normal; color:#8a97a6;
+  }
+  .plotwrap > canvas{border-radius:11px 11px 0 0}
+}
+
+/* polish-marks v3：目录卡片在手机上只保留优先级，隐藏「呈现方式」 */
+@media (max-width:760px){
+  .it .tags span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>空间解析几何</h1>
+  <span class="sub">坐标系 · 向量 · 平面与直线 · 柱面/旋转曲面/球面</span>
+  <span class="spacer"></span>
+  <a href="func-lab-standalone.html">通用绘图台</a>
+  <a href="limit-lab-standalone.html">极限</a>
+  <a href="diff-lab-standalone.html">导数</a>
+  <a href="integral-lab-standalone.html">积分</a>
+</header>
+
+<div class="wrap">
+  <aside class="card lib">
+    <h2>知识点（对应规格 5.1~5.13）</h2>
+    <div id="libBody"></div>
+  </aside>
+
+  <div class="main">
+    <div class="card">
+      <h2 id="plotTitle">三维场景</h2>
+      <div class="plotwrap">
+        <canvas id="plot"></canvas>
+        <div class="hint">按住拖动可旋转 · 滚轮缩放 · 双击复位</div>
+      </div>
+      <div class="controls">
+        <label class="ctl">方位角 az <input id="az" type="range" min="0" max="360" step="1" value="35"><b id="azVal">35°</b></label>
+        <label class="ctl">仰角 el <input id="el" type="range" min="5" max="85" step="1" value="25"><b id="elVal">25°</b></label>
+        <label class="ctl">缩放 <input id="zoom" type="range" min="20" max="220" step="2" value="100"><b id="zoomVal">1.0×</b></label>
+        <button class="act" id="btnReset">复位视角</button>
+        <button class="act" id="btnSpin">▶ 自动旋转</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="itemTitle">知识点</h2>
+      <div class="pad" id="itemNote" style="padding-top:12px;font-size:13.5px;color:#5a6879"></div>
+      <div class="controls" id="itemCtl"></div>
+      <div class="err" id="err"></div>
+      <div class="readout" id="readout">–</div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="card">
+      <h2>计算明细</h2>
+      <div class="pad" id="detailHost" style="padding-top:12px"></div>
+      <div class="note" id="detailNote"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+
+/*
+ * 空间解析几何内核（浏览器 / Node 双用）
+ *
+ * 两件事：
+ *   A. 把三维点投到二维屏幕（正交投影 + 相机旋转矩阵），供 canvas 画图；
+ *   B. 向量 / 平面 / 直线的解析计算（长度、夹角、距离、位置关系）。
+ *
+ * 对外接口：globalThis.SpaceKit
+ */
+(function (root) {
+  "use strict";
+
+  var S = {};
+
+  function V(a) { return [a[0], a[1], a[2]]; }
+  function add(a, b) { return [a[0]+b[0], a[1]+b[1], a[2]+b[2]]; }
+  function sub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function mul(a, k) { return [a[0]*k, a[1]*k, a[2]*k]; }
+  function dot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+  function cross(a, b) {
+    return [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
+  }
+  function norm(a) { return Math.sqrt(dot(a, a)); }
+  function unit(a) { var n = norm(a); return n === 0 ? [0,0,0] : mul(a, 1/n); }
+  function dist(a, b) { return norm(sub(a, b)); }
+  function scaled(a, b) { return dot(a, b) / (norm(a) * norm(b)); }
+
+  S.V = V; S.add = add; S.sub = sub; S.mul = mul; S.dot = dot; S.cross = cross;
+  S.norm = norm; S.unit = unit; S.dist = dist;
+
+  /* 夹角（弧度）。钳制到 [-1,1] 以避免浮点越界导致 acos 得 NaN */
+  S.angle = function (a, b) {
+    var c = scaled(a, b);
+    if (!isFinite(c)) return NaN;
+    return Math.acos(Math.max(-1, Math.min(1, c)));
+  };
+  S.angleDeg = function (a, b) { return S.angle(a, b) * 180 / Math.PI; };
+
+  /* 右手系检验：x × y 是否等于 z */
+  S.isRightHanded = function () {
+    var c = cross([1,0,0], [0,1,0]);
+    return c[0] === 0 && c[1] === 0 && c[2] === 1;
+  };
+
+  /* ---------------- 相机与投影 ---------------- */
+  /*
+   * az：方位角（0° 表示相机在 +x 轴上、朝原点看），el：仰角（正值为从上方俯视）。
+   *
+   * 相机位于 (cos az·cos el, sin az·cos el, sin el)·D，于是：
+   *   forward = (−cos az·cos el, −sin az·cos el, −sin el)   ← 由相机指向原点
+   *   right   = (−sin az, cos az, 0)                        ← 与 z 轴垂直
+   *   up      = right × forward = (−cos az·sin el, −sin az·sin el, cos el)
+   *
+   * 取 az=35°、el=25° 时：x 轴指向右下、y 轴指向左下、z 轴向上 ——
+   * 正是高数教材里那张图的样子，也保证屏幕上是右手系（x×y 指向观察者）。
+   * up 的 z 分量恒为 cos el > 0，所以 z 轴永远朝上，不会倒立。
+   */
+  S.camera = function (azDeg, elDeg) {
+    var az = azDeg * Math.PI / 180, el = elDeg * Math.PI / 180;
+    var ca = Math.cos(az), sa = Math.sin(az);
+    var ce = Math.cos(el), se = Math.sin(el);
+    var forward = [-ca * ce, -sa * ce, -se];
+    var right = [-sa, ca, 0];
+    var up = cross(right, forward);
+    return { forward: forward, right: right, up: up, az: az, el: el };
+  };
+
+  /*
+   * 把世界坐标点投到屏幕。
+   * 正交投影：屏幕坐标只看点在 right / up 上的分量；
+   * 但为了有透视感，用 forward 方向的距离做轻微缩放（dist 为相机距离）。
+   */
+  S.project = function (p, cam, opts) {
+    var o = opts || {};
+    var scale = o.scale || 1;
+    var persp = o.perspective === undefined ? true : o.perspective;
+    var D = o.dist || 8;
+    var x = dot(p, cam.right);
+    var y = dot(p, cam.up);
+    var z = dot(p, cam.forward);          // 越负表示越远
+    var k = scale;
+    if (persp) {
+      var depth = D + z;
+      if (depth < 0.35) depth = 0.35;      // 防止穿到相机后面时爆炸
+      k = scale * D / depth;
+    }
+    return { x: x * k, y: -y * k, depth: z };
+  };
+
+  /* 一次投影一组点 */
+  S.projectAll = function (pts, cam, opts) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) out.push(S.project(pts[i], cam, opts));
+    return out;
+  };
+
+  /* ---------------- 平面 ---------------- */
+  /*
+   * 平面用一般式 A x + B y + C z = D 表示（法向量 n=(A,B,C)）。
+   * S.planeFromPointNormal(P, n) ⇒ {A,B,C,D}
+   */
+  S.planeFromPointNormal = function (P, n) {
+    var A = n[0], B = n[1], C = n[2];
+    var D = A * P[0] + B * P[1] + C * P[2];
+    return { A: A, B: B, C: C, D: D, n: [A, B, C] };
+  };
+
+  /* 三点定平面 */
+  S.planeFromPoints = function (P, Q, R) {
+    var n = cross(sub(Q, P), sub(R, P));
+    return S.planeFromPointNormal(P, n);
+  };
+
+  S.planeValue = function (pl, P) {
+    return pl.A * P[0] + pl.B * P[1] + pl.C * P[2] - pl.D;
+  };
+
+  /* 点到平面距离 */
+  S.pointPlaneDistance = function (pl, P) {
+    return Math.abs(S.planeValue(pl, P)) / norm(pl.n);
+  };
+
+  /* 垂足 */
+  S.footOnPlane = function (pl, P) {
+    var n = pl.n;
+    var t = S.planeValue(pl, P) / dot(n, n);
+    return sub(P, mul(n, t));
+  };
+
+  /* 截距：与三条坐标轴的交点（若存在） */
+  S.planeIntercepts = function (pl) {
+    var out = {};
+    out.x = pl.A !== 0 ? pl.D / pl.A : null;
+    out.y = pl.B !== 0 ? pl.D / pl.B : null;
+    out.z = pl.C !== 0 ? pl.D / pl.C : null;
+    return out;
+  };
+
+  /* 在平面上取一个正交基底，用于画平面网格。
+     注意 origin 必须真正落在平面上：
+       平面上离原点最近的点 = n · D / |n|²
+     早期版本误写成 单位n · D / |n|²（分母用了单位向量的模，等于 1），
+     于是 origin 到平面差了一倍，网格整块浮在平面外 4 个单位。 */
+  S.planeBasis = function (pl, P) {
+    var n = unit(pl.n);
+    var helper = Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    var u = unit(cross(n, helper));
+    var v = cross(n, u);
+    var origin = P || mul(pl.n, pl.D / dot(pl.n, pl.n));
+    return { u: u, v: v, n: n, origin: origin };
+  };
+
+  /* 两平面夹角（取锐角） */
+  S.planeAngle = function (p1, p2) {
+    var c = Math.abs(scaled(p1.n, p2.n));
+    if (!isFinite(c)) return NaN;
+    return Math.acos(Math.max(0, Math.min(1, c))) * 180 / Math.PI;
+  };
+
+  /* 两平面交线方向（法向量叉积） */
+  S.planeIntersectionDir = function (p1, p2) {
+    return cross(p1.n, p2.n);
+  };
+
+  /* ---------------- 直线 ---------------- */
+  /* 参数式 P(t) = P0 + t·s */
+  S.linePoint = function (P0, s, t) { return add(P0, mul(s, t)); };
+
+  /* 直线与平面夹角：sinφ = |s·n| / (|s||n|) */
+  S.linePlaneAngle = function (s, pl) {
+    var c = Math.abs(dot(s, pl.n)) / (norm(s) * norm(pl.n));
+    if (!isFinite(c)) return NaN;
+    return Math.asin(Math.max(0, Math.min(1, c))) * 180 / Math.PI;
+  };
+
+  /* 直线与平面交点（平行时返回 null） */
+  S.linePlaneIntersect = function (P0, s, pl) {
+    var denom = dot(pl.n, s);
+    if (Math.abs(denom) < 1e-12) return null;      // 平行或线在面内
+    var t = (pl.D - dot(pl.n, P0)) / denom;
+    return S.linePoint(P0, s, t);
+  };
+
+  /* 直线是否落在平面内 */
+  S.lineInPlane = function (P0, s, pl) {
+    return Math.abs(dot(pl.n, s)) < 1e-9 &&
+           Math.abs(S.planeValue(pl, P0)) < 1e-9;
+  };
+
+  /* 两直线位置关系 */
+  S.lineRelation = function (P1, s1, P2, s2) {
+    var cr = cross(s1, s2);
+    var parallel = norm(cr) < 1e-9;
+    var d = sub(P2, P1);
+    if (parallel) {
+      // 平行：看 P2−P1 是否与 s1 平行
+      var cp = cross(d, s1);
+      var same = norm(cp) < 1e-9;
+      return same ? "coincident" : "parallel";
+    }
+    // 异面判据：混合积 (s1 × s2)·(P2−P1) 是否为 0
+    var mixed = dot(cr, d);
+    if (Math.abs(mixed) < 1e-9) return "intersect";
+    return "skew";
+  };
+
+  /* 两直线交点（仅相交时有效） */
+  S.lineIntersect = function (P1, s1, P2, s2) {
+    // 解 P1 + t s1 = P2 + u s2 的最小二乘
+    var d = sub(P2, P1);
+    var a11 = dot(s1, s1), a12 = -dot(s1, s2), a22 = dot(s2, s2);
+    var b1 = dot(d, s1), b2 = -dot(d, s2);
+    var det = a11 * a22 - a12 * a12;
+    if (Math.abs(det) < 1e-12) return null;
+    var t = (b1 * a22 - a12 * b2) / det;
+    return S.linePoint(P1, s1, t);
+  };
+
+  /* ---------------- 平行六面体 ---------------- */
+  S.mixedProduct = function (a, b, c) { return dot(cross(a, b), c); };
+
+  S.parallelepipedVolume = function (a, b, c) {
+    return Math.abs(S.mixedProduct(a, b, c));
+  };
+
+  /* 6 个面的顶点（O 为原点棱为 a,b,c） */
+  S.boxFaces = function (a, b, c) {
+    var O = [0,0,0];
+    var v = [O, a, b, c, add(a,b), add(a,c), add(b,c), add(add(a,b),c)];
+    var idx = [[0,1,4,2],[0,1,5,3],[0,2,6,3],[7,5,3,6],[7,5,1,4],[7,6,2,4]];
+    return idx.map(function (f) { return [v[f[0]], v[f[1]], v[f[2]], v[f[3]]]; });
+  };
+
+  /* ---------------- 曲面网格 ---------------- */
+  /*
+   * 抛物柱面 y = k x²：母线平行 z 轴，z∈[z0,z1]
+   */
+  S.cylinderMesh = function (k, xr, zr, nx, nz) {
+    var g = [];
+    for (var i = 0; i <= (nx || 20); i++) {
+      var row = [];
+      var x = xr[0] + (xr[1] - xr[0]) * i / (nx || 20);
+      for (var j = 0; j <= (nz || 8); j++) {
+        var z = zr[0] + (zr[1] - zr[0]) * j / (nz || 8);
+        row.push([x, k * x * x, z]);
+      }
+      g.push(row);
+    }
+    return g;
+  };
+
+  /*
+   * 旋转曲面：把 zOx 面上的母线 (x, 0, z) 绕 z 轴旋转。
+   * profile 是参数 t∈[0,1] → {x, z} 的函数。
+   */
+  S.revolutionMesh = function (profile, nTheta, nT) {
+    var g = [];
+    for (var i = 0; i <= (nTheta || 32); i++) {
+      var th = 2 * Math.PI * i / (nTheta || 32);
+      var row = [];
+      for (var j = 0; j <= (nT || 20); j++) {
+        var p = profile(j / (nT || 20));
+        row.push([p.x * Math.cos(th), p.x * Math.sin(th), p.z]);
+      }
+      g.push(row);
+    }
+    return g;
+  };
+
+  /* 球面网格：半径 R，中心原点 */
+  S.sphereMesh = function (R, nTh, nPh) {
+    var g = [];
+    for (var i = 0; i <= (nPh || 24); i++) {
+      var ph = Math.PI * i / (nPh || 24);
+      var row = [];
+      for (var j = 0; j <= (nTh || 32); j++) {
+        var th = 2 * Math.PI * j / (nTh || 32);
+        row.push([R * Math.sin(ph) * Math.cos(th),
+                  R * Math.sin(ph) * Math.sin(th),
+                  R * Math.cos(ph)]);
+      }
+      g.push(row);
+    }
+    return g;
+  };
+
+  /* 平面网格：在平面基底上铺一块正方形 */
+  S.planeMesh = function (pl, halfSize, n) {
+    var b = S.planeBasis(pl);
+    var g = [];
+    for (var i = 0; i <= (n || 12); i++) {
+      var row = [];
+      var u = -halfSize + 2 * halfSize * i / (n || 12);
+      for (var j = 0; j <= (n || 12); j++) {
+        var v = -halfSize + 2 * halfSize * j / (n || 12);
+        row.push(add(b.origin, add(mul(b.u, u), mul(b.v, v))));
+      }
+      g.push(row);
+    }
+    return g;
+  };
+
+  /* 圆（用于截痕）：圆心 c，半径 r，所在平面法向量 nrm */
+  S.circlePoints = function (c, r, nrm, n) {
+    var nn = unit(nrm);
+    var helper = Math.abs(nn[2]) < 0.9 ? [0,0,1] : [1,0,0];
+    var u = unit(cross(nn, helper)), v = cross(nn, u);
+    var out = [];
+    for (var i = 0; i <= (n || 64); i++) {
+      var t = 2 * Math.PI * i / (n || 64);
+      out.push(add(c, add(mul(u, r * Math.cos(t)), mul(v, r * Math.sin(t)))));
+    }
+    return out;
+  };
+
+  /* 把一组三维点投影成折线，便于 canvas 使用 */
+  S.polyToScreen = function (pts, cam, opts, cx, cy) {
+    return pts.map(function (p) {
+      var q = S.project(p, cam, opts);
+      return { x: q.x + cx, y: q.y + cy, depth: q.depth };
+    });
+  };
+
+  root.SpaceKit = S;
+  if (typeof module !== "undefined" && module.exports) module.exports = S;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var E = window.MathEngine, S = window.SpaceKit;
+
+  /* ==================== 13 个知识点 ==================== */
+  var ITEMS = [
+    { id: "5.1", title: "空间直角坐标系与点的投影", hint: "投到哪个面，哪个坐标归零；投到哪条轴，只保留该轴坐标。",
+      legend: [["#E377C2","点 P"],["#7F7F7F","投影虚线"],["#D62728","x 轴"],["#2CA02C","y 轴"],["#1F77B4","z 轴"]] },
+    { id: "5.2", title: "向量加减法：三角形法则与平行四边形法则", hint: "三角形法则首尾相接；平行四边形法则共起点看对角线。",
+      legend: [["#FF7F0E","a"],["#9467BD","b"],["#E377C2","a+b"],["#008B8B","a−b"]] },
+    { id: "5.3", title: "向量的数量积：夹角与投影", hint: "a·b = |a||b|cosθ，b 在 a 上的投影向量是 (a·b/|a|²)a。",
+      legend: [["#FF7F0E","a"],["#9467BD","b"],["#E377C2","投影"],["#17BECF","垂直对照"]] },
+    { id: "5.4", title: "向量的向量积与右手法则", hint: "|a×b| 等于平行四边形面积；方向同时垂直于 a、b，由右手定则决定。",
+      legend: [["#FF7F0E","a"],["#9467BD","b"],["#333333","a×b"]] },
+    { id: "5.5", title: "混合积与平行六面体体积", hint: "体积 = |[a,b,c]|；混合积为 0 ⇔ 三向量共面。",
+      legend: [["#FF7F0E","a"],["#9467BD","b"],["#E377C2","c"],["#17BECF","六面体"]] },
+    { id: "5.6", title: "平面的点法式与一般式", hint: "平面由「过一点 + 垂直于法向量」唯一确定。",
+      legend: [["#17BECF","平面 π"],["#000000","法向量 n"],["#D62728","截距点"]] },
+    { id: "5.7", title: "点到平面的距离", hint: "距离是沿法向量量的最短长度，垂足 = P − (n·P−D)/|n|² · n。",
+      legend: [["#D62728","点 P"],["#000000","垂足 Q"],["#7F7F7F","斜线对比"]] },
+    { id: "5.8", title: "空间直线的参数方程", hint: "一点加一个方向向量生成整条直线；t 就是「走了几个 s」。",
+      legend: [["#1F77B4","直线"],["#FF7F0E","方向向量 s"],["#17BECF","参数点"]] },
+    { id: "5.9", title: "直线与平面的三种位置关系", hint: "先看 s·n 是否为零，再看直线上的点是否满足平面方程。",
+      legend: [["#1F77B4","直线"],["#17BECF","平面"],["#D62728","交点"]] },
+    { id: "5.10", title: "两平面的夹角与交线", hint: "二面角取锐角；交线方向 = n₁×n₂。",
+      legend: [["#17BECF","π₁"],["#FFD966","π₂"],["#1F77B4","交线"]] },
+    { id: "5.11", title: "柱面：母线平行于 z 轴", hint: "方程缺 z ⇒ 母线平行 z 轴；各高度的截口都是同一条准线。",
+      legend: [["#17BECF","曲面"],["#E377C2","准线"],["#2CA02C","顶点线"],["#000000","母线"]] },
+    { id: "5.12", title: "旋转曲面：母线绕 z 轴旋转", hint: "z 坐标不变，把母线里的 x² 换成 x²+y²。",
+      legend: [["#17BECF","曲面"],["#E377C2","母线"],["#FF7F0E","转过 90°"]] },
+    { id: "5.13", title: "球面截痕法与空间曲线的投影", hint: "平面截球永远是圆；投影到 xOy 面就是让 z 归零。",
+      legend: [["#A6CEE3","球面"],["#D62728","截圆"],["#FF7F0E","投影柱面"],["#2CA02C","投影曲线"]] }
+  ];
+
+  var state = {
+    item: "5.1",
+    az: 35, el: 25, zoom: 1.0,
+    spin: false,
+    legs: {}   // 项内可调参数
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ==================== 画布与投影 ==================== */
+  var cv = $("plot"), ctx = cv.getContext("2d");
+  var W = 0, H = 0, cx = 0, cy = 0, baseScale = 40;
+
+  function resize() {
+    var r = cv.parentNode.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    W = Math.max(300, Math.round(r.width));
+    H = Math.round(Math.min(Math.max(W * (W < 620 ? 0.92 : 0.62), 300), window.innerHeight * 0.66));
+    cv.style.height = H + "px";
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    cx = W / 2; cy = H / 2 + 8;
+    baseScale = Math.min(W, H) / 13 * state.zoom;
+  }
+
+  function cam() { return S.camera(state.az, state.el); }
+  function proj(p) {
+    var q = S.project(p, cam(), { scale: baseScale, perspective: true, dist: 9 });
+    return { x: cx + q.x, y: cy + q.y, depth: q.depth };
+  }
+
+  function line3(a, b, opts) {
+    var o = opts || {};
+    var p = proj(a), q = proj(b);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+    ctx.strokeStyle = o.color || "#333";
+    ctx.lineWidth = o.lw || 1.5;
+    ctx.setLineDash(o.dash || []);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  function arrow3(a, b, opts) {
+    var o = opts || {};
+    line3(a, b, o);
+    var p = proj(a), q = proj(b);
+    var ang = Math.atan2(q.y - p.y, q.x - p.x);
+    // 箭头大小按投影长度自适应：固定像素值在长轴上会小到看不见
+    var span = Math.hypot(q.x - p.x, q.y - p.y);
+    var len = o.head || Math.max(7, Math.min(18, span * 0.10));
+    ctx.beginPath();
+    ctx.moveTo(q.x, q.y);
+    ctx.lineTo(q.x - len * Math.cos(ang - 0.4), q.y - len * Math.sin(ang - 0.4));
+    ctx.lineTo(q.x - len * Math.cos(ang + 0.4), q.y - len * Math.sin(ang + 0.4));
+    ctx.closePath();
+    ctx.fillStyle = o.color || "#333";
+    ctx.fill();
+  }
+
+  function dot3(p, opts) {
+    var o = opts || {};
+    var q = proj(p);
+    ctx.beginPath(); ctx.arc(q.x, q.y, o.r || 4.5, 0, Math.PI * 2);
+    if (o.hollow) {
+      ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.strokeStyle = o.color || "#000"; ctx.lineWidth = o.lw || 1.8; ctx.stroke();
+    } else {
+      ctx.fillStyle = o.color || "#000"; ctx.fill();
+    }
+  }
+
+  function text3(p, s, opts) {
+    var o = opts || {};
+    var q = proj(p);
+    ctx.font = (o.size || 12.5) + "px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.fillStyle = o.color || "#1c2430";
+    ctx.textAlign = o.align || "left";
+    ctx.textBaseline = o.baseline || "middle";
+    ctx.fillText(s, q.x + (o.dx || 0), q.y + (o.dy || 0));
+  }
+
+  /* 半透明面片：按深度排序后绘制，保证遮挡关系大致正确 */
+  function faces3(list) {
+    // list: [{pts:[[x,y,z],...], fill, stroke, lw, alpha}]
+    var arr = list.map(function (f) {
+      var depth = 0;
+      f.pts.forEach(function (p) { depth += proj(p).depth; });
+      return { f: f, d: depth / f.pts.length };
+    });
+    // depth 越小表示越远（forward 分量越负），先画远的
+    arr.sort(function (a, b) { return a.d - b.d; });
+    arr.forEach(function (o) {
+      var f = o.f, ps = f.pts.map(proj);
+      ctx.beginPath();
+      ps.forEach(function (q, i) { i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); });
+      ctx.closePath();
+      if (f.fill) { ctx.globalAlpha = f.alpha === undefined ? 0.35 : f.alpha; ctx.fillStyle = f.fill; ctx.fill(); ctx.globalAlpha = 1; }
+      if (f.stroke) { ctx.strokeStyle = f.stroke; ctx.lineWidth = f.lw || 0.8; ctx.stroke(); }
+    });
+  }
+
+  function grid3(mesh, opts) {
+    var o = opts || {};
+    // mesh: 二维数组 [i][j] -> [x,y,z]
+    for (var i = 0; i < mesh.length; i++) {
+      if (i % (o.stride || 1) !== 0 && i !== mesh.length - 1) continue;
+      for (var j = 0; j + 1 < mesh[i].length; j++) {
+        line3(mesh[i][j], mesh[i][j + 1], { color: o.color || "#BBD4E8", lw: o.lw || 0.8, dash: o.dash });
+      }
+    }
+    for (var j2 = 0; j2 < mesh[0].length; j2++) {
+      if (j2 % (o.stride || 1) !== 0 && j2 !== mesh[0].length - 1) continue;
+      for (var i2 = 0; i2 + 1 < mesh.length; i2++) {
+        line3(mesh[i2][j2], mesh[i2 + 1][j2], { color: o.color || "#BBD4E8", lw: o.lw || 0.8, dash: o.dash });
+      }
+    }
+  }
+
+  function circle3(c, r, nrm, opts) {
+    var pts = S.circlePoints(c, r, nrm, 72);
+    var o = opts || {};
+    ctx.beginPath();
+    pts.forEach(function (p, i) { var q = proj(p); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); });
+    ctx.strokeStyle = o.color || "#d62728";
+    ctx.lineWidth = o.lw || 2.6;
+    ctx.setLineDash(o.dash || []);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  function axes3(L) {
+    var s = L || 3;
+    arrow3([0,0,0], [s,0,0], { color: "#D62728", lw: 1.8 });
+    arrow3([0,0,0], [0,s,0], { color: "#2CA02C", lw: 1.8 });
+    arrow3([0,0,0], [0,0,s], { color: "#1F77B4", lw: 1.8 });
+    text3([s*1.08,0,0], "x", { color: "#D62728", size: 13 });
+    text3([0,s*1.08,0], "y", { color: "#2CA02C", size: 13 });
+    text3([0,0,s*1.08], "z", { color: "#1F77B4", size: 13 });
+    // 原点标记。之前只画了文字，被 z 轴压住看不见：
+    // 这里改成"白底小圆角块 + 文字"，保证在坐标轴交汇处也能读出来。
+    var oq = proj([0,0,0]);
+    ctx.save();
+    ctx.font = "12px -apple-system,'Microsoft YaHei',sans-serif";
+    var tx = "O", tw = ctx.measureText(tx).width;
+    var bx = oq.x - 20, by = oq.y + 5;
+    ctx.fillStyle = "rgba(255,255,255,.86)";
+    ctx.fillRect(bx - 3, by - 9, tw + 8, 17);
+    ctx.fillStyle = "#333";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(tx, bx, by);
+    ctx.restore();
+    // 原点本身也点一个小黑点
+    dot3([0,0,0], { color: "#000", r: 3 });
+  }
+
+  /* ==================== 各知识点的绘制 ==================== */
+  function draw51() {
+    var L = state.legs.L || 5;
+    var P = [2,3,4];
+    var face = [[2,3,0],[0,3,4],[2,0,4]];
+    var axis = [[2,0,0],[0,3,0],[0,0,4]];
+    // xOy 面网格
+    var g = [];
+    for (var i = 0; i <= 5; i++) {
+      var row = [];
+      for (var j = 0; j <= 5; j++) row.push([i, j, 0]);
+      g.push(row);
+    }
+    grid3(g, { color: "#E3ECF5", lw: 0.7 });
+    axes3(Math.max(4, L));
+    face.forEach(function (q) { line3(P, q, { color: "#9AA7B4", dash: [5,4], lw: 1.2 }); });
+    axis.forEach(function (q) { line3(P, q, { color: "#9AA7B4", dash: [5,4], lw: 1.2 }); });
+    face.forEach(function (q) { dot3(q, { hollow: true, color: "#333", r: 5 }); });
+    axis.forEach(function (q) { dot3(q, { color: "#000", r: 3.4 }); });
+    dot3([0,0,0], { color: "#000", r: 3.4 });
+    dot3(P, { color: "#E377C2", r: 7 });
+    text3(P, "P(2,3,4)", { color: "#C2185B", dy: -14, size: 13 });
+    text3([2,3,0], "(2,3,0)", { dy: 14, size: 11 });
+    text3([0,3,4], "(0,3,4)", { dx: -46, dy: -12, size: 11 });
+    text3([2,0,4], "(2,0,4)", { dx: 6, dy: 14, size: 11 });
+    line3([0,0,0], P, { color: "rgba(227,119,194,.55)", lw: 1.6 });
+    return {
+      rows: [["项", "值"],
+             ["面投影", "(2,3,0)、(0,3,4)、(2,0,4)"],
+             ["轴投影", "(2,0,0)、(0,3,0)、(0,0,4)"],
+             ["|OP|", "√29 ≈ " + S.norm(P).toFixed(4)],
+             ["最长投影", Math.max.apply(null, face.concat(axis).map(S.norm)).toFixed(4)]],
+      note: "规则：投到哪个坐标面，那个面的法向坐标归零；投到哪条轴，只保留该轴坐标。"
+    };
+  }
+
+  function draw52() {
+    var a = [2,1,0], b = [1,2,2];
+    var apb = S.add(a,b), amb = S.sub(a,b);
+    axes3(4);
+    arrow3([0,0,0], a, { color: "#FF7F0E", lw: 2.6 });
+    arrow3([0,0,0], b, { color: "#9467BD", lw: 2.6 });
+    arrow3([0,0,0], apb, { color: "#E377C2", lw: 2.8 });
+    arrow3([0,0,0], amb, { color: "#008B8B", lw: 2.8 });
+    // 平行四边形
+    line3(a, apb, { color: "#9AA7B4", dash: [5,4] });
+    line3(b, apb, { color: "#9AA7B4", dash: [5,4] });
+    text3(a, "a", { color: "#FF7F0E", dx: 8, dy: 10, size: 13 });
+    text3(b, "b", { color: "#9467BD", dx: -14, dy: -8, size: 13 });
+    text3(apb, "a+b", { color: "#E377C2", dy: -14, size: 13 });
+    text3(amb, "a−b", { color: "#008B8B", dy: 16, size: 13 });
+    [a,b,apb,amb].forEach(function (p) { dot3(p, { color: "#000", r: 3.6 }); });
+    return {
+      rows: [["量", "值", "模"],
+             ["a", "(2,1,0)", S.norm(a).toFixed(4)],
+             ["b", "(1,2,2)", S.norm(b).toFixed(3)],
+             ["a+b", "(3,3,2)", S.norm(apb).toFixed(4)],
+             ["a−b", "(1,−1,−2)", S.norm(amb).toFixed(4)],
+             ["三角不等式", "|a−b| ≤ |a+b| ≤ |a|+|b|", S.norm(amb).toFixed(3) + " ≤ " + S.norm(apb).toFixed(3) + " ≤ " + (S.norm(a)+S.norm(b)).toFixed(3)],
+             ["平行四边形恒等式", "|a+b|²+|a−b|² = 2(|a|²+|b|²)", (S.norm(apb)**2 + S.norm(amb)**2).toFixed(2) + " = " + (2*(S.norm(a)**2 + S.norm(b)**2)).toFixed(2)]],
+      note: "三角形法则看「首尾相接的终点」，平行四边形法则看「共起点的对角线」。"
+    };
+  }
+
+  function draw53() {
+    var a = [2,0,0], b = [1,1,1], b2 = [0,1,1];
+    var prj = S.mul(a, S.dot(a,b)/S.dot(a,a));
+    axes3(3);
+    arrow3([0,0,0], a, { color: "#FF7F0E", lw: 2.6 });
+    arrow3([0,0,0], b, { color: "#9467BD", lw: 2.6 });
+    arrow3([0,0,0], b2, { color: "#17BECF", lw: 2.2 });
+    line3(b, prj, { color: "#000", dash: [5,4], lw: 1.3 });
+    arrow3([0,0,0], prj, { color: "#E377C2", lw: 4.2, head: 8 });
+    dot3(prj, { hollow: true, color: "#333", r: 5 });
+    text3(a, "a", { color: "#FF7F0E", dx: 6, dy: 12, size: 13 });
+    text3(b, "b", { color: "#9467BD", dy: -14, size: 13 });
+    text3(b2, "b₂", { color: "#17BECF", dx: -6, dy: -14, size: 12 });
+    text3(prj, "投影", { color: "#E377C2", dy: 16, size: 12 });
+    var ang = S.angleDeg(a,b);
+    return {
+      rows: [["量", "值"],
+             ["a·b", String(S.dot(a,b))],
+             ["|a|", S.norm(a).toFixed(3)],
+             ["|b|", S.norm(b).toFixed(6) + "（√3）"],
+             ["cosθ", (S.dot(a,b)/(S.norm(a)*S.norm(b))).toFixed(6) + "（1/√3）"],
+             ["θ", ang.toFixed(4) + "°"],
+             ["投影向量", "(" + prj.join(", ") + ")"],
+             ["a·b₂", String(S.dot(a,b2)) + " ⇒ 夹角 " + S.angleDeg(a,b2).toFixed(1) + "°"]],
+      note: "数量积是标量：|a||b|cosθ 也等于「a 的长度 × b 在 a 上的投影长」。"
+    };
+  }
+
+  function draw54() {
+    var a = [2,0,0], b = [1,1,1], c = S.cross(a,b);
+    axes3(3);
+    faces3([{ pts: [[0,0,0], a, S.add(a,b), b], fill: "#17BECF", alpha: 0.3, stroke: "#17BECF", lw: 1.4 }]);
+    arrow3([0,0,0], a, { color: "#FF7F0E", lw: 2.6 });
+    arrow3([0,0,0], b, { color: "#9467BD", lw: 2.6 });
+    arrow3([0,0,0], c, { color: "#333333", lw: 3 });
+    text3(a, "a=(2,0,0)", { color: "#FF7F0E", dy: 14, size: 12 });
+    text3(b, "b=(1,1,1)", { color: "#9467BD", dx: 8, size: 12 });
+    text3(c, "a×b=(0,−2,2)", { color: "#333", dx: -10, dy: -14, size: 12 });
+    return {
+      rows: [["量", "值"],
+             ["a×b", "(0, −2, 2)"],
+             ["|a×b|", S.norm(c).toFixed(6) + "（= 2√2）"],
+             ["|a||b|", (S.norm(a)*S.norm(b)).toFixed(6) + "（= 2√3，漏乘 sinθ 的错误值）"],
+             ["sinθ", Math.sin(S.angle(a,b)).toFixed(6)],
+             ["(a×b)·a", String(S.dot(c,a))],
+             ["(a×b)·b", String(S.dot(c,b))],
+             ["b×a", "(" + S.cross(b,a).join(", ") + ")"],
+             ["夹角", S.angleDeg(a,b).toFixed(4) + "°"]],
+      note: "|a×b| 是平行四边形面积 = |a||b|sinθ；方向由右手定则决定，b×a 与它严格反向。"
+    };
+  }
+
+  function draw55() {
+    var a = [2,0,0], b = [0,2,0];
+    var coplanar = !!(state.legs.flat);
+    var c = coplanar ? [1,1,0] : [1,1,3];
+    axes3(4);
+    faces3(S.boxFaces(a,b,c).map(function (f) {
+      return { pts: f, fill: "#17BECF", alpha: 0.13, stroke: "#8FB8CC", lw: 0.7 };
+    }));
+    faces3([{ pts: [[0,0,0], a, S.add(a,b), b], fill: "#17BECF", alpha: 0.35, stroke: "#5A93B0", lw: 1 }]);
+    arrow3([0,0,0], a, { color: "#FF7F0E", lw: 2.4 });
+    arrow3([0,0,0], b, { color: "#9467BD", lw: 2.4 });
+    arrow3([0,0,0], c, { color: "#E377C2", lw: 2.4 });
+    if (!coplanar) {
+      line3(c, [c[0],c[1],0], { color: "#000", dash: [5,4], lw: 1.3 });
+      dot3([c[0],c[1],0], { hollow: true, color: "#333", r: 4.5 });
+      text3([1,1,1.5], "高 h=3", { size: 12 });
+    }
+    var vol = S.parallelepipedVolume(a,b,c);
+    return {
+      rows: [["量", "值"],
+             ["a×b", "(0, 0, 4)"],
+             ["底面积 |a×b|", "4"],
+             ["[a,b,c]", S.mixedProduct(a,b,c).toFixed(6)],
+             ["体积", vol.toFixed(6)],
+             ["判断", coplanar ? "共面（混合积为 0，体积 0）" : "不共面（体积 12）"]],
+      note: "体积 = |[a,b,c]| = 底面积 × 高；混合积为 0 ⇔ 三向量共面。轮换不改变混合积，交换任两个变号。"
+    };
+  }
+
+  function draw56() {
+    var pl = S.planeFromPointNormal([2,0,0], [1,2,2]);
+    axes3(3);
+    var mesh = S.planeMesh(pl, 1.6, 10);
+    // 先画面片再画网格线
+    var quads = [];
+    for (var i = 0; i + 1 < mesh.length; i++) {
+      for (var j = 0; j + 1 < mesh[i].length; j++) {
+        quads.push({ pts: [mesh[i][j], mesh[i][j+1], mesh[i+1][j+1], mesh[i+1][j]], fill: "#17BECF", alpha: 0.18 });
+      }
+    }
+    faces3(quads);
+    grid3(mesh, { color: "#7FB8D4", lw: 0.6, stride: 3 });
+    arrow3([2,0,0], S.add([2,0,0],[1,2,2]), { color: "#000", lw: 2.6 });
+    text3([3.2,2.2,2.2], "n=(1,2,2)", { color: "#000", size: 12 });
+    [[2,0,0],[0,1,0],[0,0,1]].forEach(function (p) {
+      dot3(p, { color: "#D62728", r: 4.5 });
+      text3(p, "(" + p.join(",") + ")", { dy: 15, size: 11, color: "#B71C1C" });
+    });
+    line3([2,0,0],[0,1,0], { color: "#9AA7B4", dash: [5,4] });
+    line3([2,0,0],[0,0,1], { color: "#9AA7B4", dash: [5,4] });
+    var ic = S.planeIntercepts(pl);
+    return {
+      rows: [["量", "值"],
+             ["方程", "x + 2y + 2z = 2"],
+             ["法向量 n", "(1, 2, 2)"],
+             ["三个截距", ic.x + "、" + ic.y + "、" + ic.z],
+             ["截距式", "x/2 + y/1 + z/1 = 1"],
+             ["原点到平面", S.pointPlaneDistance(pl,[0,0,0]).toFixed(6) + "（= 2/3）"],
+             ["平面内向量 u·n", String(S.dot(S.sub([0,1,0],[2,0,0]), pl.n))],
+             ["平面内向量 v·n", String(S.dot(S.sub([0,0,1],[2,0,0]), pl.n))]],
+      note: "点法式：n·(X−A) = 0。法向量垂直于平面内的一切方向，所以它不能画在平面里。"
+    };
+  }
+
+  function draw57() {
+    var pl = S.planeFromPointNormal([2,0,0], [1,2,2]);
+    var P = [1,1,1];
+    var Q = S.footOnPlane(pl, P);
+    var R = [2,0,0];
+    axes3(3);
+    var mesh = S.planeMesh(pl, 1.5, 8);
+    var quads = [];
+    for (var i = 0; i + 1 < mesh.length; i++) {
+      for (var j = 0; j + 1 < mesh[i].length; j++) {
+        quads.push({ pts: [mesh[i][j], mesh[i][j+1], mesh[i+1][j+1], mesh[i+1][j]], fill: "#17BECF", alpha: 0.16 });
+      }
+    }
+    faces3(quads);
+    grid3(mesh, { color: "#7FB8D4", lw: 0.6, stride: 4 });
+    line3(P, Q, { color: "#000", lw: 3.4 });
+    arrow3(Q, S.add(Q, [1,2,2]), { color: "#333", lw: 1.6, head: 7 });
+    line3(P, R, { color: "#9AA7B4", dash: [5,4], lw: 1.5 });
+    dot3(P, { color: "#D62728", r: 7 });
+    dot3(Q, { color: "#000", r: 5 });
+    dot3(R, { color: "#000", r: 3.6 });
+    text3(P, "P(1,1,1)", { color: "#B71C1C", dy: -14, size: 12 });
+    text3(Q, "Q(2/3,1/3,1/3)", { dy: 15, size: 11 });
+    text3(S.mul(S.add(P,Q),0.5), "d=1", { dx: -18, size: 12, color: "#000" });
+    return {
+      rows: [["量", "值"],
+             ["n·P − D", String(S.planeValue(pl, P))],
+             ["距离 d", S.pointPlaneDistance(pl, P).toFixed(6)],
+             ["垂足 Q", "(" + Q.map(function (v) { return Number(v.toFixed(6)); }).join(", ") + ")"],
+             ["Q 代入平面", String(Number(S.planeValue(pl,Q).toFixed(12)))],
+             ["PQ 与 n 夹角", S.angleDeg(S.sub(Q,P), pl.n).toFixed(4) + "°（共线）"],
+             ["斜线 |PR|", S.dist(P,R).toFixed(6) + "（√3 > d）"]],
+      note: "垂足 = P − (n·P−D)/|n|² · n。斜线一定比垂线段长，这正是「最短距离」的含义。"
+    };
+  }
+
+  function draw58() {
+    var P0 = [1,0,2], s = [2,1,-1];
+    axes3(4);
+    var t = [-1.6, 1.6];
+    var A = S.linePoint(P0, s, t[0]), B = S.linePoint(P0, s, t[1]);
+    line3(A, B, { color: "#1F77B4", lw: 3 });
+    arrow3(P0, S.add(P0,s), { color: "#FF7F0E", lw: 2.6 });
+    var cols = { "-1": "#17BECF", "0": "#000000", "1": "#E377C2" };
+    var rows = [["t", "坐标", "竖距 |z|"]];
+    [-1,0,1].forEach(function (tv) {
+      var p = S.linePoint(P0, s, tv);
+      var q = [p[0], p[1], 0];
+      line3(p, q, { color: "#9AA7B4", dash: [5,4], lw: 1.2 });
+      dot3(q, { hollow: true, color: "#333", r: 4.5 });
+      dot3(p, { color: cols[String(tv)], r: 6.5 });
+      text3(p, "t=" + tv, { dx: 8, dy: -8, size: 12, color: cols[String(tv)] });
+      rows.push([String(tv), "(" + p.map(function (v) { return Number(v.toFixed(4)); }).join(", ") + ")", Math.abs(p[2]).toFixed(1)]);
+    });
+    text3(S.add(P0,s), "s=(2,1,−1)", { color: "#FF7F0E", size: 12 });
+    return {
+      rows: rows,
+      note: "对称式 (x−1)/2 = y/1 = (z−2)/(−1)。三个参数点的 xOy 投影共线于 y=(x−1)/2。"
+    };
+  }
+
+  function draw59() {
+    var pl = S.planeFromPointNormal([2,0,0], [1,2,2]);
+    var which = state.legs.case === undefined ? 0 : state.legs.case;
+    axes3(3);
+    var mesh = S.planeMesh(pl, 1.5, 8);
+    var quads = [];
+    for (var i = 0; i + 1 < mesh.length; i++) {
+      for (var j = 0; j + 1 < mesh[i].length; j++) {
+        quads.push({ pts: [mesh[i][j], mesh[i][j+1], mesh[i+1][j+1], mesh[i+1][j]], fill: "#17BECF", alpha: 0.16 });
+      }
+    }
+    faces3(quads);
+    grid3(mesh, { color: "#7FB8D4", lw: 0.6, stride: 4 });
+
+    // 把直线限制在画面内
+    function clipLine(P0, s, tf) {
+      var a = S.linePoint(P0, s, tf[0]), b = S.linePoint(P0, s, tf[1]);
+      line3(a, b, { color: "#1F77B4", lw: 3.2 });
+      arrow3(P0, S.add(P0, s), { color: "#333", lw: 1.8, head: 8 });
+      return [a, b];
+    }
+    var rows = [["项", "s·n", "结论"]];
+    if (which === 0) {
+      var s1 = [0,0,1], P1 = [2,0,0];
+      clipLine(P1, s1, [-1.4, 1.6]);
+      dot3(P1, { color: "#D62728", r: 8 });
+      text3(P1, "交点 (2,0,0)", { dy: -14, size: 12, color: "#B71C1C" });
+      rows.push(["相交", String(S.dot(s1, pl.n)), "夹角 " + S.linePlaneAngle(s1, pl).toFixed(4) + "°"]);
+    } else if (which === 1) {
+      var s2 = [2,-1,0], P2 = [0,0,2];
+      clipLine(P2, s2, [-0.5, 1.6]);
+      text3([0,0,2], "点 (0,0,2)：n·P−D=2≠0", { dy: -14, size: 11 });
+      rows.push(["平行不重合", String(S.dot(s2, pl.n)), "s⊥n 但点不在面内"]);
+    } else {
+      var s3 = [2,-1,0], P3 = [2,0,0];
+      clipLine(P3, s3, [-1.2, 0.9]);
+      [P3, S.linePoint(P3,s3,0.75)].forEach(function (p) { dot3(p, { color: "#2CA02C", r: 6 }); });
+      text3([2,0,0], "整条线落在面内", { dy: -14, size: 12, color: "#1B5E20" });
+      rows.push(["线在面内", String(S.dot(s3, pl.n)), "且 n·P−D=0"]);
+    }
+    return {
+      rows: rows,
+      note: "两步判断：① s·n 是否为零（方向是否平行于平面）；② 直线上的点是否满足平面方程（在不在面内）。两者组合出相交/平行/线在面内。"
+    };
+  }
+
+  function draw510() {
+    var p1 = S.planeFromPointNormal([2,0,0], [1,2,2]);
+    var p2 = S.planeFromPointNormal([1,0,0], [2,-1,2]);
+    axes3(4);
+    function quadsOf(pl, half, col, al) {
+      var mesh = S.planeMesh(pl, half, 8), q = [];
+      for (var i = 0; i + 1 < mesh.length; i++) {
+        for (var j = 0; j + 1 < mesh[i].length; j++) {
+          q.push({ pts: [mesh[i][j], mesh[i][j+1], mesh[i+1][j+1], mesh[i+1][j]], fill: col, alpha: al });
+        }
+      }
+      return q;
+    }
+    faces3(quadsOf(p1, 1.7, "#17BECF", 0.15));
+    faces3(quadsOf(p2, 1.7, "#FFD966", 0.15));
+    var s = S.planeIntersectionDir(p1, p2);
+    var P = [0,0,1];
+    line3(S.linePoint(P,s,-0.45), S.linePoint(P,s,0.45), { color: "#1F77B4", lw: 3.6 });
+    dot3(P, { color: "#000", r: 5 });
+    text3(P, "交线上点 (0,0,1)", { dy: 16, size: 11 });
+    arrow3([2,0,0], S.add([2,0,0],p1.n), { color: "#000", lw: 2.4 });
+    arrow3([1,0,0], S.add([1,0,0],p2.n), { color: "#404040", lw: 2.4 });
+    text3([3.3,2.2,2.2], "n₁", { size: 12 });
+    text3([3.0,-1.6,2.2], "n₂", { size: 12, color: "#404040" });
+    return {
+      rows: [["量", "值"],
+             ["n₁·n₂", String(S.dot(p1.n,p2.n))],
+             ["|n₁|·|n₂|", "3 × 3 = 9"],
+             ["cosθ", (S.dot(p1.n,p2.n)/9).toFixed(6) + "（4/9）"],
+             ["夹角", S.planeAngle(p1,p2).toFixed(4) + "°（锐角）"],
+             ["补角", (180 - S.planeAngle(p1,p2)).toFixed(4) + "°（不要取这个）"],
+             ["交线方向", "(" + s.join(", ") + ")"],
+             ["s·n₁ / s·n₂", S.dot(s,p1.n) + " / " + S.dot(s,p2.n)]],
+      note: "二面角取锐角；若两法向量夹角是钝角，必须取补角。交线方向 = n₁×n₂，与两个法向量都垂直。"
+    };
+  }
+
+  function draw511() {
+    var k = state.legs.k === undefined ? 1 : state.legs.k;
+    var zr = [-1.5, 3];
+    axes3(4);
+    var mesh = S.cylinderMesh(k, [-2, 2], zr, 20, 8);
+    var quads = [];
+    for (var i = 0; i + 1 < mesh.length; i++) {
+      for (var j = 0; j + 1 < mesh[i].length; j++) {
+        quads.push({ pts: [mesh[i][j], mesh[i][j+1], mesh[i+1][j+1], mesh[i+1][j]], fill: "#17BECF", alpha: 0.12 });
+      }
+    }
+    faces3(quads);
+    grid3(mesh, { color: "#9CC8E0", lw: 0.55, stride: 4 });
+    // 准线（z=-1.5）与另一条截口
+    var prof = [];
+    for (var x = -2; x <= 2.0001; x += 0.08) prof.push([x, k*x*x, zr[0]]);
+    for (var i2 = 0; i2 + 1 < prof.length; i2++) line3(prof[i2], prof[i2+1], { color: "#E377C2", lw: 2.8 });
+    var prof2 = prof.map(function (p) { return [p[0], p[1], 2.5]; });
+    for (var i3 = 0; i3 + 1 < prof2.length; i3++) line3(prof2[i3], prof2[i3+1], { color: "#FF7F0E", lw: 2.2 });
+    // 母线（平行 z 轴）
+    [-2,-1,0,1,2].forEach(function (x0) {
+      line3([x0, k*x0*x0, zr[0]], [x0, k*x0*x0, zr[1]], { color: "#000", dash: [5,4], lw: 1.2 });
+    });
+    line3([0,0,zr[0]], [0,0,zr[1]], { color: "#2CA02C", lw: 3 });
+    text3([-2.3, 4.2, -1.8], "准线 z=−1：y=x²", { color: "#C2185B", size: 11 });
+    text3([2.1, 5.0, 2.5], "z=2.5 截口仍是 y=x²", { color: "#E65100", size: 11 });
+    text3([1.1, 1.4, 1.2], "5 根母线\n平行 z 轴", { size: 11 });
+    return {
+      rows: [["量", "值"],
+             ["曲面方程", "y = x²（缺 z）"],
+             ["母线方向", "平行 z 轴"],
+             ["z=−1 处截口", "y = x²"],
+             ["z=2.5 处截口", "y = x²（同一条）"],
+             ["x=±2 处 y", String(k*4)]],
+      note: "方程里缺哪个变量，母线就平行于哪条坐标轴。曲面的 z 方向是无界的，图中取一个区间只是为了画得下。"
+    };
+  }
+
+  function draw512() {
+    var shape = state.legs.shape || "paraboloid";
+    var prof = shape === "cone"
+      ? function (t) { return { x: 2*t, z: 2*t }; }
+      : function (t) { return { x: 2*t, z: 4*t*t }; };
+    axes3(4);
+    var mesh = S.revolutionMesh(prof, 36, 16);
+    var quads = [];
+    for (var i = 0; i + 1 < mesh.length; i++) {
+      for (var j = 0; j + 1 < mesh[i].length; j++) {
+        quads.push({ pts: [mesh[i][j], mesh[i][j+1], mesh[i+1][j+1], mesh[i+1][j]], fill: "#17BECF", alpha: 0.1 });
+      }
+    }
+    faces3(quads);
+    grid3(mesh, { color: "#9CC8E0", lw: 0.5, stride: 6 });
+    // 母线（4 个方位）
+    [[0,"#E377C2",3],[Math.PI/2,"#FF7F0E",3],[Math.PI,"#E377C2",1.4],[3*Math.PI/2,"#FF7F0E",1.4]].forEach(function (spec) {
+      var ang = spec[0], col = spec[1], lw = spec[2], pts = [];
+      for (var t = 0; t <= 1.0001; t += 0.04) {
+        var p = prof(t);
+        pts.push([p.x*Math.cos(ang), p.x*Math.sin(ang), p.z]);
+      }
+      for (var i2 = 0; i2 + 1 < pts.length; i2++) line3(pts[i2], pts[i2+1], { color: col, lw: lw });
+    });
+    line3([0,0,-0.3],[0,0,4.2], { color: "#1F77B4", lw: 2.6 });
+    // z=1 截痕
+    var r1 = shape === "cone" ? 1 : 1;
+    circle3([0,0,1], r1, [0,0,1], { color: "#D62728", lw: 2.6 });
+    var rows = [["量", "值"]];
+    if (shape === "cone") {
+      rows.push(["母线", "z = x（x≥0）"]);
+      rows.push(["旋转曲面", "z² = x² + y²，即 z = √(x²+y²)（锥面）"]);
+      rows.push(["z=1 截痕半径", "1"]);
+      rows.push(["z=2 截痕半径", "2（随高度线性增长）"]);
+    } else {
+      rows.push(["母线", "z = x²（x≥0, y=0）"]);
+      rows.push(["旋转曲面", "z = x² + y²（抛物面）"]);
+      rows.push(["z=1 截痕半径", "1"]);
+      rows.push(["z=4 截痕半径", "2（按 √z 增长）"]);
+    }
+    return {
+      rows: rows,
+      note: "绕 z 轴旋转时 z 不变，点到 z 轴的距离 √(x²+y²) 也不变，所以每个水平截口都是圆。把母线里的 x² 换成 x²+y² 就得到旋转曲面方程 —— 这一步替换若有差别，抛物面与锥面就混了。"
+    };
+  }
+
+  function draw513() {
+    var R = 5, z0 = 3, r = Math.sqrt(R*R - z0*z0);
+    axes3(6.5);
+    var sph = S.sphereMesh(R, 28, 18);
+    var quads = [];
+    for (var i = 0; i + 1 < sph.length; i++) {
+      for (var j = 0; j + 1 < sph[i].length; j++) {
+        quads.push({ pts: [sph[i][j], sph[i][j+1], sph[i+1][j+1], sph[i+1][j]], fill: "#A6CEE3", alpha: 0.07 });
+      }
+    }
+    faces3(quads);
+    grid3(sph, { color: "#B9D6EA", lw: 0.4, stride: 6 });
+    // 截平面 z=3
+    var pm = [];
+    for (var i2 = 0; i2 <= 8; i2++) {
+      var row = [];
+      for (var j2 = 0; j2 <= 8; j2++) {
+        row.push([-4.4 + 8.8 * i2 / 8, -4.4 + 8.8 * j2 / 8, z0]);
+      }
+      pm.push(row);
+    }
+    var pq = [];
+    for (var a = 0; a + 1 < pm.length; a++) {
+      for (var b = 0; b + 1 < pm[a].length; b++) {
+        pq.push({ pts: [pm[a][b], pm[a][b+1], pm[a+1][b+1], pm[a+1][b]], fill: "#FFD966", alpha: 0.16 });
+      }
+    }
+    faces3(pq);
+    grid3(pm, { color: "#E0C86A", lw: 0.5, stride: 4 });
+    // 截圆
+    circle3([0,0,z0], r, [0,0,1], { color: "#D62728", lw: 3 });
+    // 投影柱面
+    var cyl = [];
+    for (var th = 0; th <= 48; th++) {
+      var row2 = [];
+      for (var zz = -5; zz <= 5.001; zz += 0.5) {
+        var t2 = 2*Math.PI*th/48;
+        row2.push([r*Math.cos(t2), r*Math.sin(t2), zz]);
+      }
+      cyl.push(row2);
+    }
+    grid3(cyl, { color: "#FF7F0E", lw: 0.7, stride: 6 });
+    // 投影曲线
+    circle3([0,0,0], r, [0,0,1], { color: "#2CA02C", lw: 3 });
+    // 赤道
+    circle3([0,0,0], R, [0,0,1], { color: "#9AA7B4", lw: 1.6, dash: [6,5] });
+    // 四个特征点与投影虚线
+    [[4,0],[0,4],[-4,0],[0,-4]].forEach(function (p) {
+      dot3([p[0],p[1],z0], { color: "#000", r: 4.5 });
+      line3([p[0],p[1],z0], [p[0],p[1],0], { color: "#9AA7B4", dash: [5,4], lw: 1.2 });
+      dot3([p[0],p[1],0], { hollow: true, color: "#333", r: 4.5 });
+    });
+    dot3([0,0,z0], { color: "#000", r: 4 });
+    text3([0,0,z0+0.5], "圆心 (0,0,3)，半径 4", { dy: -16, size: 11.5 });
+    return {
+      rows: [["量", "值"],
+             ["球面", "x² + y² + z² = 25（R=5）"],
+             ["截平面", "z = 3"],
+             ["截圆半径", "√(25−9) = " + r],
+             ["投影柱面", "x² + y² = 16"],
+             ["投影曲线", "x² + y² = 16, z = 0"],
+             ["赤道半径", "5（对照，不是 4）"],
+             ["平面 x=2 截球", "y² + z² = 21，半径 " + Math.sqrt(21).toFixed(4)]],
+      note: "消去哪个坐标，就投到哪个坐标面：投到 xOy 面就消 z。投影柱面是曲面，还要再与 xOy 面联立才得到投影曲线。"
+    };
+  }
+
+  var DRAW = { "5.1": draw51, "5.2": draw52, "5.3": draw53, "5.4": draw54, "5.5": draw55,
+               "5.6": draw56, "5.7": draw57, "5.8": draw58, "5.9": draw59, "5.10": draw510,
+               "5.11": draw511, "5.12": draw512, "5.13": draw513 };
+
+  /* ==================== 渲染调度 ==================== */
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#ffffff"); bg.addColorStop(1, "#f7fafd");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    var fn = DRAW[state.item];
+    var info = { rows: [], note: "" };
+    if (fn) { try { info = fn() || info; } catch (e) { $("err").textContent = String(e.message || e); } }
+    renderTable(info.rows);
+    $("detailNote").textContent = info.note || "";
+  }
+
+  function renderTable(rows) {
+    var host = $("detailHost"); host.innerHTML = "";
+    if (!rows || !rows.length) return;
+    var t = document.createElement("table"); t.className = "tbl";
+    var thead = document.createElement("thead");
+    var tr = document.createElement("tr");
+    rows[0].forEach(function (h) { var c = document.createElement("th"); c.textContent = h; tr.appendChild(c); });
+    thead.appendChild(tr); t.appendChild(thead);
+    var tb = document.createElement("tbody");
+    for (var i = 1; i < rows.length; i++) {
+      var r = document.createElement("tr");
+      rows[i].forEach(function (v) { var c = document.createElement("td"); c.textContent = v; r.appendChild(c); });
+      tb.appendChild(r);
+    }
+    t.appendChild(tb); host.appendChild(t);
+  }
+
+  function renderLegend(item) {
+    var host = $("legend"); host.innerHTML = "";
+    (item.legend || []).forEach(function (l) {
+      var s = document.createElement("span");
+      s.innerHTML = '<i style="background:' + l[0] + '"></i>' + l[1];
+      host.appendChild(s);
+    });
+  }
+
+  function renderItemCtl(item) {
+    var host = $("itemCtl"); host.innerHTML = "";
+    function add(labelText, type, min, max, step, val, onChange) {
+      var lab = document.createElement("label"); lab.className = "ctl";
+      lab.appendChild(document.createTextNode(labelText));
+      var inp = document.createElement("input");
+      inp.type = type; if (min !== null) inp.min = min; if (max !== null) inp.max = max;
+      if (step !== null) inp.step = step; inp.value = val;
+      var b = document.createElement("b"); b.textContent = val;
+      inp.addEventListener("input", function () { b.textContent = inp.value; onChange(inp.value); render(); });
+      lab.appendChild(inp); lab.appendChild(b);
+      host.appendChild(lab);
+    }
+    var box = function (text) {
+      var lab = document.createElement("label"); lab.className = "ctl";
+      var i = document.createElement("input"); i.type = "checkbox";
+      i.checked = !!state.legs[text.key];
+      i.addEventListener("change", function () { state.legs[text.key] = i.checked; render(); });
+      lab.appendChild(i); lab.appendChild(document.createTextNode(text.label));
+      host.appendChild(lab);
+    };
+    if (item.id === "5.1") {
+      add("坐标范围 L", "range", 3, 8, 0.5, state.legs.L || 5, function (v) { state.legs.L = parseFloat(v); });
+    } else if (item.id === "5.5") {
+      box({ key: "flat", label: "让 c 退化成共面 →" });
+    } else if (item.id === "5.9") {
+      var lab = document.createElement("label"); lab.className = "ctl";
+      lab.appendChild(document.createTextNode("位置关系"));
+      var sel = document.createElement("select");
+      sel.style.cssText = "font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fbfcfe";
+      [["0","① 相交"],["1","② 平行不重合"],["2","③ 直线在平面内"]].forEach(function (o) {
+        var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1];
+        sel.appendChild(op);
+      });
+      sel.value = String(state.legs.case === undefined ? 0 : state.legs.case);
+      sel.addEventListener("change", function () { state.legs.case = parseInt(sel.value, 10); render(); });
+      lab.appendChild(sel); host.appendChild(lab);
+    } else if (item.id === "5.11") {
+      add("系数 k", "range", 0.3, 2, 0.1, state.legs.k === undefined ? 1 : state.legs.k, function (v) { state.legs.k = parseFloat(v); });
+    } else if (item.id === "5.12") {
+      var lab2 = document.createElement("label"); lab2.className = "ctl";
+      lab2.appendChild(document.createTextNode("曲面"));
+      var sel2 = document.createElement("select");
+      sel2.style.cssText = "font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fbfcfe";
+      [["paraboloid","旋转抛物面 z=x²+y²"],["cone","锥面 z=√(x²+y²)"]].forEach(function (o) {
+        var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1];
+        sel2.appendChild(op);
+      });
+      sel2.value = state.legs.shape || "paraboloid";
+      sel2.addEventListener("change", function () { state.legs.shape = sel2.value; render(); });
+      lab2.appendChild(sel2); host.appendChild(lab2);
+    }
+  }
+
+  function selectItem(id) {
+    state.item = id;
+    var item = ITEMS.filter(function (it) { return it.id === id; })[0];
+    if (!item) return;
+    $("itemTitle").textContent = item.id + "　" + item.title;
+    $("itemNote").textContent = item.hint;
+    $("readout").innerHTML = '<span class="k">正在展示：</span><b>' + item.title + '</b>';
+    $("err").textContent = "";
+    var items = document.querySelectorAll(".item");
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle("on", items[i].getAttribute("data-id") === id);
+    }
+    renderLegend(item);
+    renderItemCtl(item);
+    render();
+  }
+
+  function buildLib() {
+    var host = $("libBody"); host.innerHTML = "";
+    ITEMS.forEach(function (it) {
+      var b = document.createElement("button");
+      b.className = "item"; b.type = "button"; b.setAttribute("data-id", it.id);
+      b.innerHTML = '<span class="e"></span><span class="n"></span>';
+      b.querySelector(".e").textContent = it.id + "　" + it.title;
+      b.querySelector(".n").textContent = it.hint;
+      b.addEventListener("click", function () { selectItem(it.id); });
+      host.appendChild(b);
+    });
+  }
+
+  /* ==================== 视角交互 ==================== */
+  function setAz(v) { state.az = v; $("az").value = String(Math.round(v)); $("azVal").textContent = Math.round(v) + "°"; render(); }
+  function setEl(v) { state.el = v; $("el").value = String(Math.round(v)); $("elVal").textContent = Math.round(v) + "°"; render(); }
+  function setZoom(v) { state.zoom = v; $("zoom").value = String(Math.round(v * 100)); $("zoomVal").textContent = v.toFixed(1) + "×"; resize(); render(); }
+
+  $("az").addEventListener("input", function () { setAz(parseFloat(this.value)); });
+  $("el").addEventListener("input", function () { setEl(parseFloat(this.value)); });
+  $("zoom").addEventListener("input", function () { setZoom(parseFloat(this.value) / 100); });
+  $("btnReset").addEventListener("click", function () { setAz(35); setEl(25); setZoom(1.0); });
+
+  var spinTimer = null;
+  $("btnSpin").addEventListener("click", function () {
+    if (spinTimer) { clearInterval(spinTimer); spinTimer = null; $("btnSpin").textContent = "▶ 自动旋转"; return; }
+    $("btnSpin").textContent = "⏸ 暂停";
+    spinTimer = setInterval(function () {
+      var v = (state.az + 1.5) % 360;
+      state.az = v; $("az").value = String(Math.round(v)); $("azVal").textContent = Math.round(v) + "°";
+      render();
+    }, 50);
+  });
+
+    /* ---------- 手机端手势增强（v1）：rAF 合帧 + 惯性旋转 + 双指缩放 + 双击复位 ---------- */
+  var pointers = {}, gesture = null, rafId = 0, inertiaId = 0, lastTapT = 0, lastTapX = 0, lastTapY = 0;
+  function sLabTouchy() {
+    try { return window.matchMedia && window.matchMedia("(hover:none), (pointer:coarse)").matches; }
+    catch (e) { return false; }
+  }
+  (function () {
+    var h = document.querySelector(".hint");
+    if (h && sLabTouchy()) h.textContent = "单指旋转 · 双指缩放 · 双击复位";
+  })();
+  function sLabSpan(v) { var d = v[1] - v[0]; return isFinite(d) ? d : 0; }
+  function sLabClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function sLabRotate(az, el) {
+    state.az = ((az % 360) + 360) % 360;
+    state.el = sLabClamp(el, 5, 85);
+    $("az").value = String(Math.round(state.az));
+    $("azVal").textContent = Math.round(state.az) + "°";
+    $("el").value = String(Math.round(state.el));
+    $("elVal").textContent = Math.round(state.el) + "°";
+    render();
+  }
+  function sLabZoom(z) {
+    state.zoom = sLabClamp(z, 0.2, 2.2);
+    baseScale = Math.min(W, H) / 13 * state.zoom;
+    $("zoom").value = String(Math.round(state.zoom * 100));
+    $("zoomVal").textContent = state.zoom.toFixed(1) + "×";
+    render();
+  }
+  function sLabStopInertia() {
+    if (inertiaId) { window.cancelAnimationFrame(inertiaId); inertiaId = 0; }
+  }
+  function sLabCount() { var n = 0, k; for (k in pointers) if (pointers.hasOwnProperty(k)) n++; return n; }
+  function sLabFirst() { var k; for (k in pointers) if (pointers.hasOwnProperty(k)) return pointers[k]; return null; }
+  function sLabKey(i) { var n = 0, k; for (k in pointers) if (pointers.hasOwnProperty(k)) { if (n === i) return k; n++; } return null; }
+  function sLabReset() {
+    sLabStopInertia();
+    setAz(35); setEl(25); setZoom(1.0);
+  }
+  function sLabInertia(vx, vy) {
+    sLabStopInertia();
+    var decay = 0.93;
+    function step() {
+      vx *= decay; vy *= decay;
+      if (Math.abs(vx) < 0.06 && Math.abs(vy) < 0.06) { inertiaId = 0; render(); return; }
+      sLabRotate(state.az + vx * 0.5, state.el - vy * 0.4);
+      inertiaId = window.requestAnimationFrame(step);
+    }
+    inertiaId = window.requestAnimationFrame(step);
+  }
+  cv.addEventListener("pointerdown", function (ev) {
+    if (ev.pointerType === "mouse" && ev.button !== undefined && ev.button !== 0) return;
+    sLabStopInertia();
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+    cv.style.cursor = "grabbing";
+    var n = sLabCount();
+    if (n === 1) {
+      gesture = { mode: "rotate", sx: ev.clientX, sy: ev.clientY,
+                  az: state.az, el: state.el, lx: ev.clientX, ly: ev.clientY,
+                  lt: Date.now(), vx: 0, vy: 0, moved: 0 };
+    } else if (n === 2) {
+      var i0 = sLabKey(0), i1 = sLabKey(1), a = pointers[i0], b = pointers[i1];
+      var dist = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+      gesture = { mode: "zoom", d0: dist, zoom0: state.zoom };
+    }
+  });
+  cv.addEventListener("pointermove", function (ev) {
+    var p = pointers[ev.pointerId];
+    if (!p) return;
+    p.x = ev.clientX; p.y = ev.clientY;
+    if (!gesture) return;
+    if (gesture.mode === "rotate") {
+      var dx = ev.clientX - gesture.sx, dy = ev.clientY - gesture.sy;
+      gesture.moved = Math.max(gesture.moved, Math.abs(dx) + Math.abs(dy));
+      var az = gesture.az + dx * 0.5;
+      var el = gesture.el - dy * 0.4;
+      var now = Date.now(), dt = Math.max(8, now - gesture.lt) / 16;
+      gesture.vx = gesture.vx * 0.55 + ((ev.clientX - gesture.lx) / dt) * 0.45;
+      gesture.vy = gesture.vy * 0.55 + ((ev.clientY - gesture.ly) / dt) * 0.45;
+      gesture.lx = ev.clientX; gesture.ly = ev.clientY; gesture.lt = now;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(function () {
+        rafId = 0; sLabRotate(az, el);
+      });
+      return;
+    }
+    if (gesture.mode === "zoom") {
+      var k0 = sLabKey(0), k1 = sLabKey(1);
+      if (!k0 || !k1) return;
+      var u = pointers[k0], v = pointers[k1];
+      var d = Math.max(1, Math.hypot(u.x - v.x, u.y - v.y));
+      var z = gesture.zoom0 * (d / gesture.d0);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(function () { rafId = 0; sLabZoom(z); });
+    }
+  });
+  function sLabFinish(ev, cancelled) {
+    if (!pointers[ev.pointerId]) return;
+    delete pointers[ev.pointerId];
+    try { cv.releasePointerCapture(ev.pointerId); } catch (e) {}
+    cv.style.cursor = "";
+    var n = sLabCount();
+    if (n === 0) {
+      if (!cancelled && gesture && gesture.mode === "rotate" &&
+          (Math.abs(gesture.vx) > 0.4 || Math.abs(gesture.vy) > 0.4)) {
+        sLabInertia(gesture.vx, gesture.vy);
+      } else {
+        render();
+      }
+      if (!cancelled && gesture && gesture.mode === "rotate" && gesture.moved < 10 &&
+          ev.pointerType !== "mouse") {
+        var nowT = Date.now();
+        if (nowT - lastTapT < 340 &&
+            Math.hypot(ev.clientX - lastTapX, ev.clientY - lastTapY) < 32) {
+          lastTapT = 0;
+          gesture = null;
+          sLabReset();
+          return;
+        }
+        lastTapT = nowT; lastTapX = ev.clientX; lastTapY = ev.clientY;
+      } else {
+        lastTapT = 0;
+      }
+      gesture = null;
+    } else if (n === 1) {
+      var q = sLabFirst();
+      gesture = { mode: "rotate", sx: q.x, sy: q.y, az: state.az, el: state.el,
+                  lx: q.x, ly: q.y, lt: Date.now(), vx: 0, vy: 0, moved: 0 };
+    }
+  }
+  cv.addEventListener("pointerup", function (ev) { sLabFinish(ev, false); });
+  cv.addEventListener("pointercancel", function (ev) { sLabFinish(ev, true); });
+  cv.addEventListener("wheel", function (ev) {
+    ev.preventDefault();
+    sLabStopInertia();
+    if (rafId) window.cancelAnimationFrame(rafId);
+    var z = state.zoom * (ev.deltaY > 0 ? 0.92 : 1.087);
+    rafId = window.requestAnimationFrame(function () { rafId = 0; sLabZoom(z); });
+  }, { passive: false });
+  cv.addEventListener("dblclick", function (ev) { ev.preventDefault(); sLabReset(); });
+  cv.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+  window.addEventListener("resize", function () { resize(); render(); });
+
+  /* ==================== 启动 ==================== */
+  function boot() {
+    buildLib();
+    resize();
+    selectItem("5.1");
+  }
+  boot();
+
+  /* ==================== 测试接口 ==================== */
+  window.__lab = {
+    kit: function () { return Object.keys(S); },
+    itemCount: function () { return document.querySelectorAll(".item").length; },
+    items: function () { return ITEMS.map(function (i) { return { id: i.id, title: i.title }; }); },
+    select: function (id) {
+      if (!ITEMS.some(function (i) { return i.id === id; })) return false;
+      selectItem(id); return state.item;
+    },
+    current: function () { return state.item; },
+    setAz: function (v) { setAz(v); return state.az; },
+    setEl: function (v) { setEl(v); return state.el; },
+    setZoom: function (v) { setZoom(v); return state.zoom; },
+    setLeg: function (k, v) { state.legs[k] = v; render(); return state.legs[k]; },
+    cam: function () { return S.camera(state.az, state.el); },
+    project: function (p) { var q = proj(p); return { x: q.x, y: q.y, depth: q.depth }; },
+    canvasSize: function () { return { w: W, h: H, cx: cx, cy: cy }; },
+    // 几何计算直通（供断言）
+    cross: S.cross, dot: S.dot, norm: S.norm, angleDeg: S.angleDeg,
+    planeFromPointNormal: S.planeFromPointNormal,
+    pointPlaneDistance: S.pointPlaneDistance,
+    footOnPlane: S.footOnPlane,
+    linePlaneAngle: S.linePlaneAngle,
+    lineRelation: S.lineRelation,
+    planeAngle: S.planeAngle,
+    planeIntersectionDir: S.planeIntersectionDir,
+    mixedProduct: S.mixedProduct,
+    isRightHanded: S.isRightHanded,
+    sphereMesh: S.sphereMesh,
+    circlePoints: S.circlePoints,
+    revMesh: S.revolutionMesh,
+    cylMesh: S.cylinderMesh,
+    tableRows: function () {
+      var trs = document.querySelectorAll("#detailHost tbody tr");
+      var out = [];
+      for (var i = 0; i < trs.length; i++) {
+        var tds = trs[i].querySelectorAll("td");
+        var row = []; for (var j = 0; j < tds.length; j++) row.push(tds[j].textContent);
+        out.push(row);
+      }
+      return out;
+    },
+    tableHead: function () {
+      var ths = document.querySelectorAll("#detailHost thead th");
+      var out = []; for (var i = 0; i < ths.length; i++) out.push(ths[i].textContent);
+      return out;
+    },
+    detailNote: function () { return $("detailNote").textContent; },
+    itemNote: function () { return $("itemNote").textContent; },
+    legendCount: function () { return document.querySelectorAll("#legend span").length; },
+    // 像素采样：用于确认画布上真的画了东西
+    inkRatio: function () {
+      var d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      var ink = 0, total = 0;
+      for (var i = 0; i < d.length; i += 4 * 37) {
+        total++;
+        // 背景接近纯白，明显偏离白即算"有内容"
+        if (d[i] < 235 || d[i+1] < 235 || d[i+2] < 235) ink++;
+      }
+      return total ? ink / total : 0;
+    }
+  };
+})();
+</script>
+<script id="mob-polish">
+(function () {
+  if (window.__mobPolish) return; window.__mobPolish = 1;
+  var hints = document.querySelectorAll(".hint");
+  if (!hints.length) return;
+  function fade() {
+    for (var i = 0; i < hints.length; i++) {
+      hints[i].style.transition = "opacity .35s ease";
+      hints[i].style.opacity = "0";
+    }
+  }
+  var cvs = document.querySelectorAll("canvas");
+  for (var j = 0; j < cvs.length; j++) {
+    cvs[j].addEventListener("pointerdown", fade, { passive: true, once: true });
+    cvs[j].addEventListener("wheel", fade, { passive: true, once: true });
+  }
+})();
+</script>
+</body>
+</html>

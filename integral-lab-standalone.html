@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="format-detection" content="telephone=no">
+<title>高等数学 · 定积分及其应用</title>
+<style>
+  :root{--bg:#f5f7fa;--panel:#fff;--ink:#1c2430;--soft:#5a6879;--line:#dde3ea;
+    --blue:#1f77b4;--red:#d62728;--green:#2ca02c;--orange:#ff7f0e;--purple:#9467bd;
+    --shadow:0 1px 3px rgba(20,30,45,.08),0 8px 24px rgba(20,30,45,.06);}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-text-size-adjust:100%}
+  header{padding:13px 20px 11px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  header h1{margin:0;font-size:18px;font-weight:700}
+  header .sub{color:var(--soft);font-size:13px}
+  header .spacer{flex:1}
+  header a{color:var(--blue);text-decoration:none;font-size:13px;margin-left:10px}
+  header a:hover{text-decoration:underline}
+  .wrap{max-width:1400px;margin:0 auto;padding:16px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .card>h2{margin:0;padding:11px 14px 9px;font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.4px;border-bottom:1px solid var(--line)}
+  .lib{max-height:calc(100vh - 120px);overflow:auto}
+  .cat{padding:8px 10px 2px;font-size:12px;color:var(--soft);font-weight:700}
+  .item{display:block;text-align:left;border:0;background:transparent;padding:7px 12px;cursor:pointer;border-radius:8px;margin:1px 6px;width:calc(100% - 12px);font:inherit;color:inherit}
+  .item:hover{background:#eef3f9}
+  .item.on{background:#e3eefb;box-shadow:inset 0 0 0 1px #bcd8f5}
+  .item .e{font-family:"Cambria Math",Georgia,serif;font-size:15px;color:#123}
+  .item .n{display:block;font-size:12px;color:var(--soft);margin-top:1px}
+  .main{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .plotwrap{position:relative}
+  canvas{display:block;width:100%;border-radius:0 0 12px 12px;touch-action:none}
+  .hint{position:absolute;right:10px;bottom:8px;font-size:11.5px;color:#8a97a6;background:rgba(255,255,255,.86);padding:3px 8px;border-radius:6px;pointer-events:none}
+  .exprbar{display:flex;gap:10px;align-items:center;padding:12px 14px;flex-wrap:wrap}
+  .exprbar .fx{font-family:"Cambria Math",Georgia,serif;font-size:19px;color:var(--soft)}
+  input[type=text],input[type=number]{font-family:"Consolas",Menlo,monospace;font-size:15px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe}
+  input[type=text]:focus,input[type=number]:focus{outline:2px solid #bcd8f5;border-color:#8fbdf0;background:#fff}
+  #expr{flex:1;min-width:190px;font-size:16px}
+  #expr.bad{border-color:var(--red);background:#fff5f5}
+  button.act{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:9px;cursor:pointer;font:inherit;color:var(--ink)}
+  button.act:hover{background:#eef3f9}
+  button.act.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .controls{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:0 14px 12px}
+  .ctl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+  .ctl input[type=range]{width:130px}
+  .ctl b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .err{color:var(--red);font-size:13px;padding:0 14px 10px}
+  .err:empty{display:none}
+  .readout{margin:0 14px 12px;padding:10px 13px;border-radius:10px;background:#f2f7fd;border:1px solid #d6e6f7;font-size:14px;line-height:1.95}
+  .readout .k{color:var(--soft)}
+  .readout b{font-variant-numeric:tabular-nums}
+  table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  table.tbl th,table.tbl td{padding:6px 10px;border-bottom:1px solid #eef2f7;text-align:right}
+  table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+  table.tbl thead th{color:var(--soft);font-weight:600;font-size:12.5px;border-bottom:1px solid var(--line)}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{padding:0 14px 14px;font-size:13.5px;color:var(--soft)}
+  .pad{padding:0 14px 12px}
+  .flags{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 12px;font-size:13px;color:var(--soft)}
+  .flags label{display:flex;align-items:center;gap:5px;cursor:pointer}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  @media(max-width:760px){.two{grid-template-columns:1fr}.two>div+div{border-left:0!important;border-top:1px solid var(--line)}}
+  .two>div+div{border-left:1px solid var(--line)}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{border:0;background:transparent;padding:10px 16px;cursor:pointer;font:inherit;font-size:14px;color:var(--soft);border-bottom:2px solid transparent}
+  .tab:hover{background:#f4f8fd}
+  .tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+  kbd{font-family:inherit;font-size:11.5px;background:#eef2f7;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--soft)}
+</style>
+
+<style id="mob-enhance">
+/* ===== 手机端适配 mob-enhance v1（综合专题页） ===== */
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (max-width:900px){
+  header{padding:10px max(12px,env(safe-area-inset-left)) 9px max(12px,env(safe-area-inset-right));
+    gap:8px 12px}
+  header h1{font-size:17px;line-height:1.35}
+  header .sub{font-size:12.5px;flex:1 1 100%;order:9;line-height:1.5}
+  header a{font-size:13px;min-height:38px;display:inline-flex;align-items:center;padding:6px 2px}
+  .wrap{grid-template-columns:1fr;padding:10px max(10px,env(safe-area-inset-left))
+    calc(28px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));gap:10px}
+  .main{order:1;gap:10px;min-width:0}
+  .lib{order:2;max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}
+  .card{border-radius:11px}
+  .card>h2{padding:9px 12px 7px;font-size:12.5px}
+  .plotwrap{user-select:none;-webkit-user-select:none}
+  canvas{border-radius:0 0 11px 11px;touch-action:none}
+  .hint{right:7px;bottom:7px;font-size:10.5px;padding:2px 7px;
+    max-width:calc(100% - 14px);white-space:normal;line-height:1.35;text-align:right}
+  input[type=number],input[type=text]{font-size:16px!important}
+  select{font-size:16px!important}
+  .item{min-height:42px;padding:9px 12px;font-size:14px}
+  .cat{padding:9px 10px 3px;font-size:12px}
+  .exprbar{padding:10px 12px;gap:8px}
+  .exprbar .fx{font-size:17px}
+  #expr{flex:1 1 100%;min-width:0;font-size:16px;padding:10px 12px;min-height:44px}
+  .controls{padding:0 12px 10px;gap:10px 12px}
+  .ctl{flex:1 1 100%;min-height:40px;justify-content:space-between;gap:10px;font-size:13px}
+  .ctl input[type=range]{flex:1 1 auto;width:auto;min-width:110px;height:34px;margin:0;accent-color:var(--blue)}
+  .ctl b{min-width:44px;text-align:right;font-size:13.5px}
+  .ctl select,.ctl input[type=number],.ctl input[type=text]{font-size:16px;min-height:40px;padding:7px 9px}
+  .ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+  button.act{min-height:42px;padding:9px 14px;font-size:14px;border-radius:10px}
+  .flags{padding:0 12px 12px;gap:10px 14px;font-size:13px}
+  .flags label{min-height:44px;font-size:13.5px}
+  .flags input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+  .row .del{min-width:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center}
+  .row .sw{width:18px;height:18px}
+  .readout{margin:0 12px 10px;font-size:13.5px;line-height:1.85;overflow-wrap:anywhere}
+  .pad,.readout{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .note,.err,.pad{padding-left:12px;padding-right:12px}
+  .two{grid-template-columns:1fr}
+  .two>div+div{border-left:0!important;border-top:1px solid var(--line)}
+  table.tbl{font-size:13px}
+  .tabs{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .chips{gap:6px;padding:0 12px 12px}
+  .chip{min-height:34px;padding:5px 11px;font-size:12.5px}
+  .legend{gap:10px;font-size:12px}
+  kbd{font-size:11px}
+}
+@media (max-width:420px){
+  header h1{font-size:16.5px}
+  .wrap{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .controls{padding:0 10px 9px}
+  .ctl{font-size:12.5px}
+  .ctl b{min-width:40px}
+  .readout{font-size:13px}
+}
+@media (hover:none),(pointer:coarse){
+  canvas{cursor:default}
+  button.act:hover,.item:hover,.chip:hover,.ovgrid a:hover{background:inherit}
+}
+@media (hover:hover) and (pointer:fine){
+  canvas{cursor:grab}
+}
+
+/* polish-marks v1 */
+.hint{transition:opacity .35s ease}
+#figNote:empty{display:none}
+@media (max-width:520px){
+  header .tags span{opacity:.88}
+  header .tags span:nth-child(2){display:none}
+}
+
+/* polish-marks v2：手机上把操作提示移出画布，避免盖住曲线 */
+@media (max-width:760px){
+  .plotwrap > .hint{
+    position:static; display:block; right:auto; bottom:auto;
+    margin:0; padding:7px 12px 1px; background:none;
+    text-align:center; font-size:11px; line-height:1.5;
+    max-width:none; white-space:normal; color:#8a97a6;
+  }
+  .plotwrap > canvas{border-radius:11px 11px 0 0}
+}
+
+/* polish-marks v3：目录卡片在手机上只保留优先级，隐藏「呈现方式」 */
+@media (max-width:760px){
+  .it .tags span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>定积分及其应用</h1>
+  <span class="sub">黎曼和 · 变上限积分 · 面积 · 旋转体 · 弧长 · 反常积分</span>
+  <span class="spacer"></span>
+  <a href="func-lab-standalone.html">通用绘图台</a>
+  <a href="limit-lab-standalone.html">极限</a>
+  <a href="diff-lab-standalone.html">导数</a>
+</header>
+
+<div class="wrap">
+  <aside class="card lib">
+    <h2>典型例子</h2>
+    <div id="libBody"></div>
+  </aside>
+
+  <div class="main">
+    <div class="card">
+      <div class="tabs" id="tabs"></div>
+      <div class="plotwrap">
+        <canvas id="plot"></canvas>
+        <div class="hint">滚轮缩放 · 拖动平移 · 双击复位</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="modeTitle">黎曼和</h2>
+      <div class="exprbar">
+        <span class="fx" id="fxLabel">f(x) =</span>
+        <input id="expr" type="text" spellcheck="false" autocomplete="off" value="x^2">
+        <span id="gWrap" style="display:none">
+          <span class="fx">g(x) =</span>
+          <input id="exprG" type="text" spellcheck="false" autocomplete="off" value="x" style="width:150px">
+        </span>
+      </div>
+      <div class="controls" id="ctlRow">
+        <label class="ctl">区间
+          <input id="ia" type="number" step="0.25" value="0" style="width:78px">
+          ~
+          <input id="ib" type="number" step="0.25" value="1" style="width:78px">
+        </label>
+        <label class="ctl">分片数 n
+          <input id="n" type="range" min="1" max="200" step="1" value="10">
+          <b id="nVal">10</b>
+        </label>
+        <label class="ctl">取点
+          <select id="mode" style="font:inherit;font-size:13.5px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fbfcfe">
+            <option value="right">右端点</option>
+            <option value="left">左端点</option>
+            <option value="mid">中点</option>
+            <option value="sup">最大（上和）</option>
+            <option value="inf">最小（下和）</option>
+          </select>
+        </label>
+        <button class="act" id="btnPlay">▶ n 增加</button>
+        <button class="act" id="btnFit">自适应视野</button>
+      </div>
+      <div class="flags" id="flagRow">
+        <label><input type="checkbox" id="showBars" checked> 显示矩形</label>
+        <label><input type="checkbox" id="showExact" checked> 显示精确值</label>
+        <label id="cbxWrap" style="display:none"><input type="checkbox" id="showPrim"> 显示变上限积分 Φ(x)</label>
+      </div>
+      <div class="err" id="err"></div>
+      <div class="readout" id="readout">–</div>
+      <div class="note" id="blurb"></div>
+    </div>
+
+    <div class="card">
+      <h2>黎曼和收敛表</h2>
+      <div class="pad" id="convHost"></div>
+      <div class="note" id="convNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>应用计算</h2>
+      <div class="two">
+        <div class="pad"><h3 style="font-size:13px;color:#5a6879;margin:6px 0 6px">两曲线间面积</h3><div class="readout" id="areaOut" style="margin:0">–</div></div>
+        <div class="pad"><h3 style="font-size:13px;color:#5a6879;margin:6px 0 6px">旋转体体积</h3><div class="readout" id="volOut" style="margin:0">–</div></div>
+      </div>
+      <div class="two" style="border-top:1px solid var(--line)">
+        <div class="pad"><h3 style="font-size:13px;color:#5a6879;margin:10px 0 6px">弧长</h3><div class="readout" id="arcOut" style="margin:0">–</div></div>
+        <div class="pad"><h3 style="font-size:13px;color:#5a6879;margin:10px 0 6px">有向面积与反常积分</h3><div class="readout" id="impOut" style="margin:0">–</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+/*
+ * 数学表达式引擎（浏览器 / Node 双用）
+ *
+ * 本文件由 vendor/extract-engine.py 从 infinity-limits.html 自动提取生成，
+ * 请勿手工编辑 —— 要改引擎请改源文件后重新运行提取脚本。
+ *
+ * 对外接口（挂到 globalThis.MathEngine）：
+ *   FUNCS, ALIAS, CONSTS        函数表 / 别名 / 常量
+ *   tokenize(src)               词法分析 → token 数组
+ *   parse(src)                  语法分析 → AST
+ *   codegen(ast)                AST → JS 表达式字符串
+ *   buildFunction(src)          一步得到 f(x)
+ *   toTeX(ast) / texOf(src)     AST → LaTeX
+ *   PRESETS                     典型函数案例
+ *   clamp, isNum                小工具
+ */
+(function (root) {
+  "use strict";
+
+  var NS = {};
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+
+  /* =========================================================================
+     1. 表达式解析器
+        词法 → 递归下降语法 → 编译成 JS 函数
+        支持：+ - * / ^ 、括号、隐式乘法(2x / 3sin(x))、pi/e、
+              sin cos tan asin acos atan sinh cosh tanh exp ln log log2
+              sqrt abs sign floor ceil round min max pow
+     ========================================================================= */
+  var FUNCS = {
+    sin:   { js: "Math.sin",   arity: 1, tex: "\\sin" },
+    cos:   { js: "Math.cos",   arity: 1, tex: "\\cos" },
+    tan:   { js: "Math.tan",   arity: 1, tex: "\\tan" },
+    asin:  { js: "Math.asin",  arity: 1, tex: "\\arcsin" },
+    acos:  { js: "Math.acos",  arity: 1, tex: "\\arccos" },
+    atan:  { js: "Math.atan",  arity: 1, tex: "\\arctan" },
+    sinh:  { js: "Math.sinh",  arity: 1, tex: "\\sinh" },
+    cosh:  { js: "Math.cosh",  arity: 1, tex: "\\cosh" },
+    tanh:  { js: "Math.tanh",  arity: 1, tex: "\\tanh" },
+    exp:   { js: "Math.exp",   arity: 1, tex: "e^{" },
+    ln:    { js: "Math.log",   arity: 1, tex: "\\ln" },
+    log:   { js: "Math.log10", arity: 1, tex: "\\log" },
+    log2:  { js: "Math.log2",  arity: 1, tex: "\\log_{2}" },
+    lg:    { js: "Math.log10", arity: 1, tex: "\\log" },
+    sqrt:  { js: "Math.sqrt",  arity: 1, tex: "\\sqrt" },
+    abs:   { js: "Math.abs",   arity: 1, tex: "abs" },
+    sign:  { js: "Math.sign",  arity: 1, tex: "\\operatorname{sgn}" },
+    floor: { js: "Math.floor", arity: 1, tex: "\\lfloor" },
+    ceil:  { js: "Math.ceil",  arity: 1, tex: "\\lceil" },
+    round: { js: "Math.round", arity: 1, tex: "\\operatorname{round}" },
+    min:   { js: "Math.min",   arity: 2, tex: "\\min" },
+    max:   { js: "Math.max",   arity: 2, tex: "\\max" },
+    pow:   { js: "Math.pow",   arity: 2, tex: "\\operatorname{pow}" }
+  };
+  var ALIAS = { arcsin: "asin", arccos: "acos", arctan: "atan", arctg: "atan", tg: "tan", ctg: null };
+  var CONSTS = { pi: "Math.PI", e: "Math.E" };
+
+  function tokenize(src) {
+    var toks = [], i = 0, n = src.length;
+    function digit(c) { return c >= "0" && c <= "9"; }
+    function letter(c) { return /[A-Za-z_]/.test(c); }
+    while (i < n) {
+      var c = src[i];
+      if (c === " " || c === "\t" || c === "\n") { i++; continue; }
+      if (c === "\u03c0") { toks.push({ t: "name", v: "pi" }); i++; continue; }
+      if (digit(c) || (c === "." && digit(src[i + 1]))) {
+        var j = i;
+        while (j < n && (digit(src[j]) || src[j] === ".")) j++;
+        if (src[j] === "e" || src[j] === "E") {
+          var k = j + 1;
+          if (src[k] === "+" || src[k] === "-") k++;
+          if (digit(src[k])) { while (k < n && digit(src[k])) k++; j = k; }
+        }
+        toks.push({ t: "num", v: parseFloat(src.slice(i, j)) });
+        i = j; continue;
+      }
+      if (letter(c)) {
+        var j2 = i;
+        while (j2 < n && /[A-Za-z0-9_]/.test(src[j2])) j2++;
+        if (j2 === i) j2 = i + 1;              // 安全兜底：必须前进，否则会死循环
+        toks.push({ t: "name", v: src.slice(i, j2) });
+        i = j2; continue;
+      }
+      if (c === "\u00d7" || c === "\u00b7" || c === "\u2219") { toks.push({ t: "op", v: "*" }); i++; continue; }
+      if (c === "\u2212" || c === "\u2013") { toks.push({ t: "op", v: "-" }); i++; continue; }
+      if (c === "\u00f7") { toks.push({ t: "op", v: "/" }); i++; continue; }
+      if (c === "*" && src[i + 1] === "*") { toks.push({ t: "op", v: "^" }); i += 2; continue; }
+      if ("+-*/^(),".indexOf(c) >= 0) { toks.push({ t: "op", v: c }); i++; continue; }
+      throw new Error("无法识别的字符「" + c + "」");
+    }
+    return toks;
+  }
+
+  function parse(src) {
+    var toks = tokenize(src), p = 0;
+    function peek() { return toks[p]; }
+    function next() { return toks[p++]; }
+    function eat(v) {
+      var t = toks[p];
+      if (!t || t.t !== "op" || t.v !== v) throw new Error("缺少「" + v + "」");
+      p++;
+    }
+    function expr() {
+      var node = term();
+      while (peek() && peek().t === "op" && (peek().v === "+" || peek().v === "-")) {
+        var op = next().v;
+        node = { type: op === "+" ? "add" : "sub", a: node, b: term() };
+      }
+      return node;
+    }
+    function term() {
+      var node = unary();
+      for (;;) {
+        var t = peek();
+        if (!t) break;
+        if (t.t === "op" && (t.v === "*" || t.v === "/")) {
+          next();
+          node = { type: t.v === "*" ? "mul" : "div", a: node, b: unary() };
+        } else if (t.t === "num" || t.t === "name" || (t.t === "op" && t.v === "(")) {
+          /* 隐式乘法：2x、3sin(x)、x(x+1) */
+          node = { type: "mul", a: node, b: unary(), imp: true };
+        } else break;
+      }
+      return node;
+    }
+    function unary() {
+      var t = peek();
+      if (t && t.t === "op" && (t.v === "-" || t.v === "+")) {
+        next();
+        var operand = unary();
+        return t.v === "-" ? { type: "neg", a: operand } : operand;
+      }
+      return power();
+    }
+    function power() {
+      var base = atom();
+      var t = peek();
+      if (t && t.t === "op" && t.v === "^") {
+        next();
+        return { type: "pow", a: base, b: unary() };   // 右结合，且允许负数指数
+      }
+      return base;
+    }
+    function atom() {
+      var t = next();
+      if (!t) throw new Error("表达式不完整");
+      if (t.t === "num") return { type: "num", v: t.v };
+      if (t.t === "op" && t.v === "(") {
+        var e = expr();
+        eat(")");
+        return e;
+      }
+      if (t.t === "name") {
+        var name = t.v.toLowerCase();
+        if (name === "x") return { type: "var" };
+        if (CONSTS[name]) return { type: "const", name: name };
+        var fn = FUNCS[name] || FUNCS[ALIAS[name]];
+        if (fn) {
+          var key = FUNCS[name] ? name : ALIAS[name];
+          eat("(");
+          var args = [expr()];
+          while (peek() && peek().t === "op" && peek().v === ",") { next(); args.push(expr()); }
+          eat(")");
+          if (args.length !== fn.arity) {
+            throw new Error(key + " 需要 " + fn.arity + " 个参数，收到 " + args.length + " 个");
+          }
+          return { type: "call", name: key, args: args };
+        }
+        throw new Error("未知符号「" + t.v + "」（可用 x、pi、e 及常见函数）");
+      }
+      throw new Error("表达式有误");
+    }
+
+    var root = expr();
+    if (p < toks.length) throw new Error("表达式末尾有多余内容");
+    return root;
+  }
+
+  function codegen(node) {
+    switch (node.type) {
+      case "num":   return "(" + node.v + ")";
+      case "var":   return "x";
+      case "const": return CONSTS[node.name];
+      case "neg":   return "(-" + codegen(node.a) + ")";
+      case "add":   return "(" + codegen(node.a) + "+" + codegen(node.b) + ")";
+      case "sub":   return "(" + codegen(node.a) + "-" + codegen(node.b) + ")";
+      case "mul":   return "(" + codegen(node.a) + "*" + codegen(node.b) + ")";
+      case "div":   return "(" + codegen(node.a) + "/" + codegen(node.b) + ")";
+      case "pow":   return "Math.pow(" + codegen(node.a) + "," + codegen(node.b) + ")";
+      case "call":  return FUNCS[node.name].js + "(" + node.args.map(codegen).join(",") + ")";
+    }
+    throw new Error("内部错误：未知节点 " + node.type);
+  }
+
+  /* 用编译后的函数求值；解析失败返回 null */
+  function buildFunction(src) {
+    var ast = parse(src);
+    var f = new Function("x", "return (" + codegen(ast) + ");");
+    f(0);   // 试跑一次，确保能执行
+    return { ast: ast, f: f };
+  }
+
+  /* ---------------- AST → LaTeX ---------------- */
+  function texAtom(node) {
+    if (node.type === "num" || node.type === "var" || node.type === "const" ||
+        node.type === "call" || node.type === "pow") return toTeX(node);
+    return "\\left(" + toTeX(node) + "\\right)";
+  }
+  function toTeX(node) {
+    switch (node.type) {
+      case "num":   return String(node.v);
+      case "var":   return "x";
+      case "const": return node.name === "pi" ? "\\pi" : "e";
+      case "neg":   return "-" + texAtom(node.a);
+      case "add":   return toTeX(node.a) + " + " + toTeX(node.b);
+      case "sub":   return toTeX(node.a) + " - " + texAtom(node.b);
+      case "div":   return "\\dfrac{" + toTeX(node.a) + "}{" + toTeX(node.b) + "}";
+      case "pow":   return texAtom(node.a) + "^{" + toTeX(node.b) + "}";
+      case "mul":
+        if (node.b.type === "var" || node.b.type === "const" || node.b.type === "call") {
+          return texAtom(node.a) + "\\," + texAtom(node.b);
+        }
+        return texAtom(node.a) + " \\cdot " + texAtom(node.b);
+      case "call":
+        return funcTeX(node);
+    }
+    return "?";
+  }
+  function funcTeX(node) {
+    var name = node.name, a = node.args[0];
+    if (name === "exp")  return "e^{" + toTeX(a) + "}";
+    if (name === "sqrt") return "\\sqrt{" + toTeX(a) + "}";
+    if (name === "abs")  return "\\left|" + toTeX(a) + "\\right|";
+    if (name === "floor") return "\\left\\lfloor " + toTeX(a) + " \\right\\rfloor";
+    if (name === "ceil")  return "\\left\\lceil " + toTeX(a) + " \\right\\rceil";
+    var tex = FUNCS[name].tex;
+    if (name === "min" || name === "max" || name === "pow") {
+      return tex + "\\left(" + node.args.map(toTeX).join(",\\,") + "\\right)";
+    }
+    return tex + "\\left(" + toTeX(a) + "\\right)";
+  }
+  NS.clamp = clamp;
+  NS.isNum = isNum;
+  NS.FUNCS = FUNCS;
+  NS.ALIAS = ALIAS;
+  NS.CONSTS = CONSTS;
+  NS.tokenize = tokenize;
+  NS.parse = parse;
+  NS.codegen = codegen;
+  NS.buildFunction = buildFunction;
+  NS.texAtom = texAtom;
+  NS.toTeX = toTeX;
+  NS.funcTeX = funcTeX;
+
+  var PRESETS = [
+    {
+      id: "inv2", label: "1/x²", expr: "1/x^2", view: [-10.5, 10.5],
+      blurb: "x 越接近 0，函数值越没有上界（→ +∞，发散）；x 越大，函数值越贴近 0（收敛）。左右两支都朝上，因为它是偶函数。",
+      keys: [0.1, 0.5, 1, 2, 5, 10]
+    },
+    {
+      id: "inv1", label: "1/x", expr: "1/x", view: [-10.5, 10.5],
+      blurb: "经典反比例函数。x→0⁺ 冲向 +∞，x→0⁻ 跌向 −∞，两侧符号相反；而 x→±∞ 时都收敛到 0。同一个函数，两个方向结局完全不同。",
+      keys: [-2, 0.1, 0.5, 1, 2, 5, 10]
+    },
+    {
+      id: "inv3", label: "1/x³", expr: "1/x^3", view: [-10.5, 10.5],
+      blurb: "衰减更快的反比例幂函数：在 0 处发散，但两侧符号相反；远离 0 后收敛到 0 的速度比 1/x 更快。",
+      keys: [0.1, 0.5, 1, 2, 5, 10]
+    },
+    {
+      id: "sinc", label: "sin(x)/x", expr: "sin(x)/x", view: [-20, 20],
+      blurb: "x→0 时分子分母同时趋近 0，看似要炸，实际收敛到 1（可去间断点）；x→∞ 时振幅被 1/x 压扁，收敛到 0。「振荡」和「收敛」可以同时存在。",
+      keys: [1, 2, 5, 10, 20]
+    },
+    {
+      id: "sin1x", label: "sin(1/x)", expr: "sin(1/x)", view: [-1.5, 1.5],
+      blurb: "x→0 时振荡频率无限加快，永远不趋于任何值 —— 极限不存在。注意它全程被夹在 ±1 之间：有界，并不等于收敛。这是最经典的反例。",
+      keys: [0.02, 0.05, 0.1, 0.3, 0.5]
+    },
+    {
+      id: "xsin1x", label: "x·sin(1/x)", expr: "x*sin(1/x)", view: [-1.5, 1.5],
+      blurb: "振荡和上一条一样疯狂，但被前面的 x 压着夹逼到 0，于是 x→0 时收敛了；而 x→∞ 时它反而趋近于 1（因为 sin(1/x) ≈ 1/x）—— 左右两端奔向不同的极限。和 sin(1/x) 对照着看，差别只在乘了一个 x。",
+      keys: [0.02, 0.05, 0.1, 0.3, 0.5]
+    },
+    {
+      id: "euler", label: "(1+1/x)ˣ", expr: "(1+1/x)^x", view: [-20, 20],
+      blurb: "x→∞ 和 x→−∞ 时都收敛到 e ≈ 2.71828（一条水平渐近线）；但 x→0⁺ 时收敛到的却是 1。同一个函数，往不同方向走会奔向完全不同的极限 —— 而且 x≤0 附近根本没有定义。",
+      keys: [1, 2, 5, 10, 20]
+    },
+    {
+      id: "lnx", label: "ln(x)", expr: "ln(x)", view: [-2, 20],
+      blurb: "x→0⁺ 时跌向 −∞（对数发散，比 1/x 慢得多）；x→∞ 时缓慢但坚定地发散到 +∞。结论：发散不一定「看起来陡」。x≤0 处无定义。",
+      keys: [0.1, 0.5, 1, 2, 5, 10, 20]
+    },
+    {
+      id: "expx", label: "eˣ", expr: "exp(x)", view: [-6, 6],
+      blurb: "x→+∞ 时爆炸式发散，比任何多项式都快；x→−∞ 时迅速收敛到 0，y=0 是它的水平渐近线。",
+      keys: [-6, -3, -1, 1, 3, 6]
+    },
+    {
+      id: "sq", label: "x²", expr: "x^2", view: [-10.5, 10.5],
+      blurb: "多项式发散：x→∞ 时无界增长，但没有任何渐近线；x→0 时收敛到 0，而且这里是连续点，不会「冲向无穷」。",
+      keys: [-3, -1, 0, 1, 3]
+    }
+  ];
+  NS.PRESETS = PRESETS;
+
+  // texOf：把源码直接转成 LaTeX（引擎里原本没导出这个便利函数）
+  NS.texOf = function (src) {
+    return NS.toTeX(NS.parse(src));
+  };
+
+  root.MathEngine = NS;
+  if (typeof module !== "undefined" && module.exports) module.exports = NS;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+</script>
+<script>
+
+/*
+ * 数值积分与积分应用（浏览器 / Node 双用）
+ *
+ * 对外接口：globalThis.IntegralKit
+ *   trapezoid(f, a, b, n)      复化梯形
+ *   simpson(f, a, b, n)        复化 Simpson（n 需偶数）
+ *   riemann(f, a, b, n, mode)  黎曼和：'left' | 'right' | 'mid'
+ *   darboux(f, a, b, n)        达布上和 / 下和
+ *   cumulate(f, a, b, N)       变上限积分 Φ(x) = ∫_a^x f
+ *   primitiveAt(f, a, x)       单点变上限积分
+ *   areaBetween(f, g, a, b)    两曲线间面积
+ *   volumeDisk(f, a, b)        绕 x 轴旋转体体积（圆盘法）
+ *   volumeShell(f, a, b)       绕 y 轴旋转体体积（柱壳法）
+ *   arcLength(f, a, b)         弧长
+ *   improper(f, a, how, p)     反常积分（有限端点奇点 / 无穷限）
+ *   roots(f, a, b)             零点（用于求曲线交点与积分区间）
+ *   autoBounds(f, a, b)        自动挑一个"有定义"的积分区间
+ */
+(function (root) {
+  "use strict";
+
+  var I = {};
+
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function safe(f, x) {
+    var y = null;
+    try { y = f(x); } catch (e) { y = null; }
+    return isNum(y) ? y : null;
+  }
+
+  /* 自适应切片数：太小组会失真，太大没必要 */
+  I.pickN = function (a, b, n) {
+    return Math.max(2, Math.min(20000, n || 1000));
+  };
+
+  /* ---------------- 复化梯形 ---------------- */
+  I.trapezoid = function (f, a, b, n) {
+    var N = I.pickN(a, b, n);
+    var h = (b - a) / N;
+    if (h === 0) return 0;
+    var s = 0, bad = 0;
+    var ya = safe(f, a), yb = safe(f, b);
+    var acc = 0;
+    // 先处理可能的非有限端点：用略内缩的点代替
+    function val(x) {
+      var y = safe(f, x);
+      if (y === null) { bad++; return 0; }
+      return y;
+    }
+    acc = 0.5 * val(a) + 0.5 * val(b);
+    for (var i = 1; i < N; i++) acc += val(a + i * h);
+    if (bad > N * 0.5) return null;
+    return acc * h;
+  };
+
+  /* ---------------- 复化 Simpson ---------------- */
+  I.simpson = function (f, a, b, n) {
+    var N = I.pickN(a, b, n);
+    if (N % 2) N += 1;
+    var h = (b - a) / N;
+    if (h === 0) return 0;
+    var s = 0, bad = 0;
+    function val(x) {
+      var y = safe(f, x);
+      if (y === null) { bad++; return 0; }
+      return y;
+    }
+    s = val(a) + val(b);
+    for (var i = 1; i < N; i++) {
+      s += val(a + i * h) * (i % 2 ? 4 : 2);
+    }
+    if (bad > N * 0.5) return null;
+    return s * h / 3;
+  };
+
+  /*
+   * 黎曼和。mode:
+   *   'left'    取左端点（对递增函数是下和）
+   *   'right'   取右端点（对递增函数是上和）
+   *   'mid'     取中点
+   *   'sup'     取该段上的最大值（上和）
+   *   'inf'     取该段上的最小值（下和）
+   * 返回 { sum, n, dx, mode, parts:[{x0,x1,h,y}] }
+   */
+  I.riemann = function (f, a, b, n, mode) {
+    var N = I.pickN(a, b, n);
+    var m = mode || "right";
+    var dx = (b - a) / N;
+    var parts = [];
+    var sum = 0, bad = 0;
+    for (var i = 0; i < N; i++) {
+      var x0 = a + i * dx, x1 = x0 + dx;
+      var xx, y;
+      if (m === "left") { xx = x0; y = safe(f, x0); }
+      else if (m === "mid") { xx = (x0 + x1) / 2; y = safe(f, xx); }
+      else if (m === "right") { xx = x1; y = safe(f, x1); }
+      else {
+        // sup / inf：段内密采样取极值
+        var best = null, bestX = x0;
+        for (var k = 0; k <= 8; k++) {
+          var t = x0 + dx * k / 8;
+          var v = safe(f, t);
+          if (v === null) continue;
+          if (best === null || (m === "sup" ? v > best : v < best)) { best = v; bestX = t; }
+        }
+        y = best; xx = bestX;
+      }
+      if (y === null) { bad++; y = 0; }
+      sum += y;
+      parts.push({ x0: x0, x1: x1, h: y, at: xx });
+    }
+    if (bad > N * 0.5) return null;
+    return { sum: sum * dx, n: N, dx: dx, mode: m, parts: parts };
+  };
+
+  /* 达布上和与下和 */
+  I.darboux = function (f, a, b, n) {
+    var up = I.riemann(f, a, b, n, "sup");
+    var dn = I.riemann(f, a, b, n, "inf");
+    if (!up || !dn) return null;
+    return { upper: up.sum, lower: dn.sum, gap: up.sum - dn.sum, n: I.pickN(a, b, n) };
+  };
+
+  /* ---------------- 变上限积分 ---------------- */
+  /*
+   * 返回 { xs, ys } 两条等长数组：Φ(x) = ∫_a^x f(t)dt，用累加梯形。
+   * 这样任何表达式都能画出原函数，即使它没有初等原函数。
+   */
+  I.cumulate = function (f, a, b, N) {
+    var n = I.pickN(a, b, N || 1200);
+    var h = (b - a) / n;
+    var xs = [a], ys = [0];
+    var acc = 0;
+    var prev = safe(f, a);
+    if (prev === null) prev = 0;
+    for (var i = 1; i <= n; i++) {
+      var x = a + i * h;
+      var cur = safe(f, x);
+      if (cur === null) cur = 0;
+      acc += 0.5 * (prev + cur) * h;
+      xs.push(x);
+      ys.push(acc);
+      prev = cur;
+    }
+    return { xs: xs, ys: ys, a: a, b: b, n: n };
+  };
+
+  /* 单点：Φ(x) = ∫_a^x f，符号按 x 与 a 的位置自动处理 */
+  I.primitiveAt = function (f, a, x, N) {
+    var lo = Math.min(a, x), hi = Math.max(a, x);
+    var v = I.trapezoid(f, lo, hi, N || 4000);
+    if (v === null) return null;
+    return (x >= a) ? v : -v;
+  };
+
+  /* ---------------- 面积 ---------------- */
+  I.areaBetween = function (f, g, a, b, N) {
+    var n = I.pickN(a, b, N || 4000);
+    var h = (b - a) / n;
+    var acc = 0, bad = 0;
+    for (var i = 0; i < n; i++) {
+      var x0 = a + i * h, x1 = x0 + h, xm = (x0 + x1) / 2;
+      var v = null;
+      var fm = safe(f, xm), gm = safe(g, xm);
+      if (fm !== null && gm !== null) v = Math.abs(fm - gm);
+      else {
+        var f0 = safe(f, x0), g0 = safe(g, x0);
+        var f1 = safe(f, x1), g1 = safe(g, x1);
+        if (f0 !== null && g0 !== null && f1 !== null && g1 !== null) {
+          v = (Math.abs(f0 - g0) + Math.abs(f1 - g1)) / 2;
+        }
+      }
+      if (v === null) { bad++; continue; }
+      acc += v;
+    }
+    if (bad > n * 0.5) return null;
+    return acc * h;
+  };
+
+  /* 有向面积（用于展示"轴下面积取负"） */
+  I.signedArea = function (f, a, b, N) {
+    return I.trapezoid(f, a, b, N || 4000);
+  };
+
+  /* ---------------- 旋转体 ---------------- */
+  I.volumeDisk = function (f, a, b, N) {
+    return I.trapezoid(function (x) {
+      var y = safe(f, x);
+      return y === null ? null : Math.PI * y * y;
+    }, a, b, N || 4000);
+  };
+
+  I.volumeShell = function (f, a, b, N) {
+    return I.trapezoid(function (x) {
+      var y = safe(f, x);
+      return y === null ? null : 2 * Math.PI * x * y;
+    }, a, b, N || 4000);
+  };
+
+  /* ---------------- 弧长 ---------------- */
+  I.arcLength = function (f, a, b, N) {
+    var n = I.pickN(a, b, N || 4000);
+    var h = (b - a) / n;
+    var acc = 0, bad = 0;
+    for (var i = 0; i < n; i++) {
+      var x0 = a + i * h, x1 = x0 + h;
+      var y0 = safe(f, x0), y1 = safe(f, x1);
+      if (y0 === null || y1 === null) { bad++; continue; }
+      acc += Math.hypot(h, y1 - y0);
+    }
+    if (bad > n * 0.5) return null;
+    return acc;
+  };
+
+  /* ---------------- 反常积分 ---------------- */
+  /*
+   * 无穷限用变量替换化到有限区间 (0,1)：
+   *
+   *   x = a + (1-t)/t     ⇒  t→1 时 x→a，t→0⁺ 时 x→+∞
+   *   dx = -dt/t²
+   *   ∫_a^∞ f(x)dx = ∫_0^1 f(a + (1-t)/t) / t² dt
+   *
+   * **踩过的坑**：最初写成 x = a + 1/t，那个映射是 [a+1, ∞)，
+   * 把 [a, a+1] 这一段整个漏掉了，于是 ∫₁^∞dx/x² 算出 0.5 而不是 1。
+   * 用 t→1 ⇒ x→a 这个条件就能立刻验出来（1/t 在 t=1 时给的是 a+1）。
+   *
+   * 替换后被积式在 t→0 处可能发散（如 e^{-x} 对应 1/t），
+   * 所以默认点数取得比常规积分多。
+   */
+  I.improper = function (f, a, b, how, N) {
+    var n = Math.max(4000, N || 20000);
+    if (how === "inf") {
+      return I.trapezoid(function (t) {
+        if (t <= 0) return null;
+        var x = a + (1 - t) / t;
+        var y = safe(f, x);
+        return y === null ? null : y / (t * t);
+      }, 0, 1, n);
+    }
+    if (how === "ninf") {
+      return I.trapezoid(function (t) {
+        if (t <= 0) return null;
+        var x = b - (1 - t) / t;
+        var y = safe(f, x);
+        return y === null ? null : y / (t * t);
+      }, 0, 1, n);
+    }
+    if (how === "both") {
+      var lo = I.improper(f, a, 0, "ninf", n);
+      var hi = I.improper(f, 0, 0, "inf", n);
+      if (lo === null || hi === null) return null;
+      return lo + hi;
+    }
+    // 'sing'：右端点是奇点，用"逐步逼近 + 判断差分是否收缩"来看收敛性
+    var vals = [];
+    for (var k = 1; k <= 5; k++) {
+      var eps = Math.pow(10, -k);
+      var v = I.trapezoid(f, a, b - (b - a) * eps, Math.max(4000, n));
+      if (v === null) return null;
+      vals.push(v);
+    }
+    return { seq: vals, last: vals[vals.length - 1],
+             converging: Math.abs(vals[4] - vals[3]) < Math.abs(vals[3] - vals[2]) };
+  };
+
+  /* ---------------- 零点 ---------------- */
+  /*
+   * 找 [a,b] 上的零点。
+   * 注意两个容易漏掉的情况：
+   *   ① 零点恰好落在采样格点上（如 x−x² 在 [0,1] 的 x=1）；
+   *   ② 零点落在区间端点。
+   * 所以遇到 y===0 时必须先"往上/往下探一步"看是不是穿越，
+   * 不能简单地认为它是孤立零点就丢掉。
+   */
+  I.roots = function (f, a, b, N) {
+    var n = I.pickN(a, b, N || 2000);
+    var h = (b - a) / n;
+    var out = [];
+    var px = null, py = null;
+
+    function pushRoot(xr) {
+      for (var q = 0; q < out.length; q++) {
+        if (Math.abs(out[q] - xr) < h * 0.5) return;
+      }
+      out.push(xr);
+    }
+
+    function refine(lo, hi, glo) {
+      var l = lo, r = hi, g = glo;
+      for (var k = 0; k < 70; k++) {
+        var mid = (l + r) / 2;
+        var gm = safe(f, mid);
+        if (gm === null) break;
+        if (gm === 0) return mid;
+        if ((g < 0) === (gm < 0)) { l = mid; g = gm; } else { r = mid; }
+      }
+      return (l + r) / 2;
+    }
+
+    for (var i = 0; i <= n; i++) {
+      var x = a + i * h;
+      if (i === n) x = b;                       // 保证末点精确
+      var y = safe(f, x);
+      if (y === null) { px = null; py = null; continue; }
+
+      if (y === 0) {
+        // 在格点上取到 0：向两侧各探一点，判断是"穿越"还是"相切"
+        var d = h * 0.5;
+        var yl = (x - d >= a) ? safe(f, x - d) : null;
+        var yr = (x + d <= b) ? safe(f, x + d) : null;
+        var crosses = false;
+        if (yl !== null && yr !== null && yl !== 0 && yr !== 0 &&
+            ((yl < 0) !== (yr < 0))) crosses = true;
+        if (i === 0 || i === n || crosses) pushRoot(x);
+        px = x; py = (yr !== null ? yr : 0);
+        continue;
+      }
+
+      if (py !== null && py !== 0 && ((py < 0 && y > 0) || (py > 0 && y < 0))) {
+        pushRoot(refine(px, x, py));
+      }
+      px = x; py = y;
+    }
+    return out;
+  };
+
+  I.safe = safe;
+  I.isNum = isNum;
+
+  root.IntegralKit = I;
+  if (typeof module !== "undefined" && module.exports) module.exports = I;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var E = window.MathEngine, K = window.IntegralKit;
+
+  /* ==================== 典型例子 ==================== */
+  var LIB = [
+    { cat: "黎曼和与定义", items: [
+      { id: "sq", label: "∫₀¹ x² dx", expr: "x^2", a: 0, b: 1, mode: "riemann",
+        blurb: "最经典的例子：右端点和 S_n = Σ(i/n)²·(1/n)，随 n 增大从上方趋于 1/3。" },
+      { id: "sine", label: "∫₀^π sin x dx", expr: "sin(x)", a: 0, b: Math.PI, mode: "riemann",
+        blurb: "对称性很好的例子：左/右端点和关于 1 大致对称，中点法收敛最快。" },
+      { id: "recip", label: "∫₁² dx/x", expr: "1/x", a: 1, b: 2, mode: "riemann",
+        blurb: "结果是 ln2 ≈ 0.6931；用矩形逼近要注意 1/x 的曲率。" },
+      { id: "sqrt", label: "∫₀¹ √x dx", expr: "sqrt(x)", a: 0, b: 1, mode: "riemann",
+        blurb: "端点处导数发散，矩形法收敛较慢，能看出「曲率大的地方误差大」。" }
+    ]},
+    { cat: "变上限积分", items: [
+      { id: "prim_sq", label: "Φ(x)=∫₀ˣ t² dt", expr: "x^2", a: 0, b: 2, mode: "prim",
+        blurb: "Φ(x) = x³/3。勾上「显示变上限积分」可以看到累积曲线与它的斜率。" },
+      { id: "prim_sinx", label: "Si(x)=∫₀ˣ (sin t)/t dt", expr: "sin(x)/x", a: 0, b: 10, mode: "prim",
+        blurb: "原函数不是初等函数，但照样能数值画出来；x→∞ 时趋于 π/2。" },
+      { id: "prim_gauss", label: "∫₀ˣ e^(−t²) dt", expr: "e^(-x^2)", a: 0, b: 3, mode: "prim",
+        blurb: "同样非初等；x→∞ 时趋于 √π/2 ≈ 0.8862。" }
+    ]},
+    { cat: "面积与有向面积", items: [
+      { id: "between", label: "y=x 与 y=x² 之间", expr: "x", g: "x^2", a: 0, b: 1, mode: "area",
+        blurb: "交点在 0 与 1，面积 = ∫₀¹(x−x²)dx = 1/6 ≈ 0.1667。" },
+      { id: "signed", label: "∫₋₂²(x³−3x)dx", expr: "x^3-3*x", a: -2, b: 2, mode: "signed",
+        blurb: "有向面积：四块依次 −1/4、+9/4、−9/4、+1/4，合计 0；几何面积是 5。" },
+      { id: "signed2", label: "∫₋₂⁰(x³−3x)dx", expr: "x^3-3*x", a: -2, b: 0, mode: "signed",
+        blurb: "同一个函数，但这个区间不关于原点对称，所以积分是 2 而不是 0。" }
+    ]},
+    { cat: "旋转体与弧长", items: [
+      { id: "disk", label: "y=√x 绕 x 轴", expr: "sqrt(x)", a: 0, b: 4, mode: "volume",
+        blurb: "圆盘法：V = ∫₀⁴πx dx = 8π ≈ 25.13。" },
+      { id: "shell", label: "y=x² 绕 y 轴", expr: "x^2", a: 0, b: 1, mode: "volume",
+        blurb: "柱壳法：V = ∫₀¹2πx·x²dx = π/2 ≈ 1.5708。" },
+      { id: "arc", label: "y=x² 的弧长", expr: "x^2", a: 0, b: 1, mode: "arc",
+        blurb: "L = ∫₀¹√(1+4x²)dx ≈ 1.478943，闭式是 √5/2+(1/4)ln(2+√5)。" }
+    ]},
+    { cat: "反常积分", items: [
+      { id: "imp_inv2", label: "∫₁^∞ dx/x²", expr: "1/x^2", a: 1, b: 0, mode: "improper", impHow: "inf",
+        blurb: "p=2>1，收敛到 1。" },
+      { id: "imp_inv", label: "∫₁^∞ dx/x", expr: "1/x", a: 1, b: 0, mode: "improper", impHow: "inf",
+        blurb: "p=1，发散 —— 虽然被积函数趋于 0，但积分无界。" },
+      { id: "imp_gauss", label: "∫₀^∞ e^(−x²) dx", expr: "e^(-x^2)", a: 0, b: 0, mode: "improper", impHow: "inf",
+        blurb: "高斯积分，收敛到 √π/2 ≈ 0.8862。" },
+      { id: "imp_sing", label: "∫₀¹ dx/√x（瑕积分）", expr: "1/sqrt(x)", a: 0, b: 1, mode: "improper", impHow: "sing",
+        blurb: "x=0 处被积函数发散，但积分收敛到 2。" }
+    ]}
+  ];
+
+  var MODES = [
+    { id: "riemann", label: "黎曼和定义" },
+    { id: "prim", label: "变上限积分" },
+    { id: "area", label: "两曲线面积" },
+    { id: "signed", label: "有向面积" },
+    { id: "volume", label: "旋转体体积" },
+    { id: "arc", label: "弧长" },
+    { id: "improper", label: "反常积分" }
+  ];
+
+  var state = {
+    tab: "riemann",
+    view: [-0.3, 1.3], yView: null,
+    f: null, g: null, src: "x^2", gsrc: "x", err: null, gerr: null,
+    a: 0, b: 1, n: 10, mode: "right",
+    showBars: true, showExact: true, showPrim: false,
+    impHow: "inf",
+    blurb: ""
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ==================== 库 ==================== */
+  function buildLib() {
+    var host = $("libBody"); host.innerHTML = "";
+    LIB.forEach(function (grp) {
+      var c = document.createElement("div");
+      c.className = "cat"; c.textContent = grp.cat; host.appendChild(c);
+      grp.items.forEach(function (it) {
+        var b = document.createElement("button");
+        b.className = "item"; b.type = "button"; b.setAttribute("data-id", it.id);
+        b.innerHTML = '<span class="e"></span><span class="n"></span>';
+        b.querySelector(".e").textContent = it.label;
+        b.querySelector(".n").textContent = "y = " + it.expr +
+          (it.g ? "　与 y = " + it.g : "");
+        b.addEventListener("click", function () { load(it); });
+        host.appendChild(b);
+      });
+    });
+  }
+
+  function buildTabs() {
+    var host = $("tabs"); host.innerHTML = "";
+    MODES.forEach(function (m) {
+      var b = document.createElement("button");
+      b.className = "tab" + (m.id === state.tab ? " on" : "");
+      b.type = "button"; b.textContent = m.label;
+      b.addEventListener("click", function () { setTab(m.id); });
+      host.appendChild(b);
+    });
+  }
+
+  function setTab(t) {
+    state.tab = t;
+    $("modeTitle").textContent = (MODES.filter(function (m) { return m.id === t; })[0] || {}).label || "";
+    $("gWrap").style.display = (t === "area") ? "" : "none";
+    $("cbxWrap").style.display = (t === "prim") ? "" : "none";
+    // 取点选择只在黎曼和/有向面积下有意义
+    var showN = (t === "riemann" || t === "signed");
+    $("n").parentNode.style.display = showN ? "" : "none";
+    $("mode").parentNode.style.display = (t === "riemann") ? "" : "none";
+    buildTabs();
+    autoView(); refresh();
+  }
+
+  function load(it) {
+    state.src = it.expr; state.blurb = it.blurb;
+    state.a = it.a; state.b = it.b;
+    if (it.g) state.gsrc = it.g;
+    if (it.mode) state.tab = it.mode;
+    if (it.impHow) state.impHow = it.impHow;
+    $("expr").value = it.expr;
+    if (it.g) $("exprG").value = it.g;
+    $("ia").value = String(it.a);
+    $("ib").value = String(it.b);
+    compile();
+    $("blurb").textContent = it.blurb;
+    setTab(state.tab);
+    var items = document.querySelectorAll(".item");
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle("on", items[i].getAttribute("data-id") === it.id);
+    }
+  }
+
+  function compile() {
+    state.err = null; state.gerr = null;
+    state.f = null; state.g = null;
+    try { state.f = E.buildFunction(state.src.trim()).f; }
+    catch (e) { state.err = (e && e.message) ? e.message : String(e); }
+    try { state.g = E.buildFunction(state.gsrc.trim()).f; }
+    catch (e) { state.gerr = (e && e.message) ? e.message : String(e); }
+    $("expr").className = state.err ? "bad" : "";
+    $("exprG").className = state.gerr ? "bad" : "";
+    $("err").textContent = state.err || state.gerr || "";
+  }
+
+  /* ==================== 画布 ==================== */
+  var cv = $("plot"), ctx = cv.getContext("2d");
+  var W = 0, H = 0, rect = { l: 54, t: 18, w: 1, h: 1, r: 1, b: 1 };
+
+  function resize() {
+    var r = cv.parentNode.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    W = Math.max(280, Math.round(r.width));
+    H = Math.round(Math.min(Math.max(W * (W < 620 ? 0.92 : 0.56), 260), window.innerHeight * 0.66));
+    cv.style.height = H + "px";
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    rect = { l: 54, t: 18, w: W - 80, h: H - 58 };
+    rect.r = rect.l + rect.w; rect.b = rect.t + rect.h;
+  }
+
+  function niceStep(range, count) {
+    var raw = Math.abs(range) / Math.max(1, count);
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var n = raw / mag;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag;
+  }
+
+  var BREAK_RATIO = 1e4;
+  function sample(f, x0, x1, N) {
+    var out = [];
+    for (var i = 0; i <= N; i++) {
+      var x = x0 + (x1 - x0) * i / N, y = null, ok = false;
+      try { y = f(x); } catch (e) { y = null; }
+      if (typeof y === "number" && isFinite(y)) ok = true; else y = null;
+      out.push({ x: x, y: y, ok: ok });
+    }
+    return out;
+  }
+
+  function buildPolylines(f, x0, x1, N) {
+    var s = sample(f, x0, x1, N), polys = [], cur = null, prev = null;
+    for (var i = 0; i < s.length; i++) {
+      var p = s[i];
+      if (!p.ok) { cur = null; prev = null; continue; }
+      var brk = false;
+      if (prev) {
+        var a = Math.abs(prev.y), b = Math.abs(p.y);
+        var hi = Math.max(a, b), lo = Math.min(a, b);
+        brk = (lo === 0) ? (hi > 1e3) : ((hi / lo) > BREAK_RATIO);
+      }
+      if (!cur || brk) { cur = []; polys.push(cur); }
+      var sp = toScreen(p.x, p.y);
+      cur.push({ px: sp.px, py: sp.py });
+      prev = p;
+    }
+    return polys.filter(function (g) { return g.length >= 2; });
+  }
+
+  function autoY() {
+    var ys = [], x0 = state.view[0], x1 = state.view[1];
+    function add(f, cap) {
+      if (!f) return;
+      var s = sample(f, x0, x1, 400);
+      s.forEach(function (p) { if (p.ok && Math.abs(p.y) <= cap) ys.push(p.y); });
+    }
+    add(state.f, 1e6);
+    if (state.tab === "area") add(state.g, 1e6);
+    if (state.showPrim && state.f) {
+      var c = K.cumulate(state.f, state.a, x1, 300);
+      c.ys.forEach(function (v) { if (isFinite(v) && Math.abs(v) <= 1e6) ys.push(v); });
+    }
+    // 有向面积/黎曼和时 y=0 必须在视野里
+    if (state.tab === "riemann" || state.tab === "signed") ys.push(0);
+    if (ys.length < 4) return [-1, 1];
+    ys.sort(function (a, b) { return a - b; });
+    var lo = ys[Math.floor(ys.length * 0.03)];
+    var hi = ys[Math.min(ys.length - 1, Math.floor(ys.length * 0.97))];
+    if (!(hi > lo)) { lo = ys[0]; hi = ys[ys.length - 1]; }
+    if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+    var pad = (hi - lo) * 0.12;
+    return [lo - pad, hi + pad];
+  }
+  function yView() { return state.yView || autoY(); }
+
+  function toScreen(x, y) {
+    var yv = yView();
+    return {
+      px: rect.l + (x - state.view[0]) / (state.view[1] - state.view[0]) * rect.w,
+      py: rect.b - (y - yv[0]) / (yv[1] - yv[0]) * rect.h
+    };
+  }
+
+  function draw() {
+    var x0 = state.view[0], x1 = state.view[1], yv = yView();
+    ctx.clearRect(0, 0, W, H);
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#fff"); bg.addColorStop(1, "#fbfcfe");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    var stepX = niceStep(x1 - x0, W < 620 ? 4 : 10);
+    var stepY = niceStep(yv[1] - yv[0], 5);
+    ctx.strokeStyle = "#eef2f7"; ctx.lineWidth = 1; ctx.beginPath();
+    var gx = Math.ceil(x0 / stepX) * stepX;
+    for (; gx <= x1 + 1e-9; gx += stepX) {
+      var p = toScreen(gx, 0);
+      ctx.moveTo(Math.round(p.px) + .5, rect.t); ctx.lineTo(Math.round(p.px) + .5, rect.b);
+    }
+    var gy = Math.ceil(yv[0] / stepY) * stepY;
+    for (; gy <= yv[1] + 1e-9; gy += stepY) {
+      var q = toScreen(0, gy);
+      ctx.moveTo(rect.l, Math.round(q.py) + .5); ctx.lineTo(rect.r, Math.round(q.py) + .5);
+    }
+    ctx.stroke();
+
+    var axisY = (yv[0] <= 0 && 0 <= yv[1]) ? toScreen(0, 0).py : rect.b;
+    var axisX = (x0 <= 0 && 0 <= x1) ? toScreen(0, 0).px : rect.l;
+    ctx.strokeStyle = "#96a3b2"; ctx.lineWidth = 1.3; ctx.beginPath();
+    ctx.moveTo(rect.l, Math.round(axisY) + .5); ctx.lineTo(rect.r, Math.round(axisY) + .5);
+    ctx.moveTo(Math.round(axisX) + .5, rect.t); ctx.lineTo(Math.round(axisX) + .5, rect.b);
+    ctx.stroke();
+
+    ctx.fillStyle = "#7d8a99";
+    ctx.font = "12px -apple-system,'Microsoft YaHei',sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var lblY = E.clamp(axisY + 6, rect.t + 2, rect.b - 15);
+    gx = Math.ceil(x0 / stepX) * stepX;
+    for (; gx <= x1 + 1e-9; gx += stepX) {
+      if (Math.abs(gx) < stepX * 1e-6) continue;
+      ctx.fillText(fmtTick(gx, stepX), E.clamp(toScreen(gx, 0).px, rect.l + 10, rect.r - 10), lblY);
+    }
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    var lblX = E.clamp(axisX - 7, rect.l + 30, rect.r - 2);
+    gy = Math.ceil(yv[0] / stepY) * stepY;
+    for (; gy <= yv[1] + 1e-9; gy += stepY) {
+      if (Math.abs(gy) < stepY * 1e-6) continue;
+      ctx.fillText(fmtTick(gy, stepY), lblX, E.clamp(toScreen(0, gy).py, rect.t + 8, rect.b - 8));
+    }
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(rect.l, rect.t, rect.w, rect.h); ctx.clip();
+    var baseY = toScreen(0, 0).py;
+
+    // ---- 矩形（黎曼和 / 有向面积）----
+    if ((state.tab === "riemann" || state.tab === "signed") && state.showBars && state.f) {
+      var R = K.riemann(state.f, state.a, state.b, state.n, state.mode);
+      if (R) {
+        R.parts.forEach(function (pt) {
+          var xa = toScreen(pt.x0, 0).px, xb = toScreen(pt.x1, 0).px;
+          var yp = toScreen(0, pt.h).py;
+          var top = Math.min(yp, baseY), hgt = Math.abs(yp - baseY);
+          var w = Math.abs(xb - xa);
+          var pos = pt.h >= 0;
+          ctx.fillStyle = pos ? "rgba(31,119,180,.28)" : "rgba(214,39,40,.28)";
+          ctx.fillRect(Math.min(xa, xb), top, w, hgt);
+          ctx.strokeStyle = pos ? "#1F3B73" : "#8B1A1A";
+          ctx.lineWidth = state.n <= 60 ? 1 : 0.35;
+          ctx.strokeRect(Math.min(xa, xb), top, w, hgt);
+        });
+        // 曲边梯形填充
+        var polys0 = buildPolylines(state.f, state.a, state.b, 400);
+        ctx.fillStyle = "rgba(255,242,204,.55)";
+        polys0.forEach(function (g) {
+          ctx.beginPath();
+          g.forEach(function (p, i) { i ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py); });
+          var last = g[g.length - 1], first = g[0];
+          ctx.lineTo(last.px, baseY); ctx.lineTo(first.px, baseY); ctx.closePath();
+          ctx.fill();
+        });
+      }
+    }
+
+    // ---- 两曲线面积 ----
+    if (state.tab === "area" && state.f && state.g) {
+      var N = 300, xa = state.a, xb = state.b;
+      ctx.fillStyle = "rgba(204,235,197,.75)";
+      ctx.beginPath();
+      var first = true;
+      for (var i = 0; i <= N; i++) {
+        var xx = xa + (xb - xa) * i / N;
+        var yy = K.safe(state.f, xx);
+        if (yy === null) continue;
+        var sp = toScreen(xx, yy);
+        if (first) { ctx.moveTo(sp.px, sp.py); first = false; } else ctx.lineTo(sp.px, sp.py);
+      }
+      for (var j = N; j >= 0; j--) {
+        var xx2 = xa + (xb - xa) * j / N;
+        var y2 = K.safe(state.g, xx2);
+        if (y2 === null) continue;
+        var sp2 = toScreen(xx2, y2);
+        ctx.lineTo(sp2.px, sp2.py);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+
+    // ---- 曲线 ----
+    if (state.f) {
+      var polys = buildPolylines(state.f, x0, x1, 1600);
+      ctx.strokeStyle = "#1f77b4"; ctx.lineWidth = 2.2; ctx.beginPath();
+      polys.forEach(function (g) {
+        g.forEach(function (p, i) { i ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py); });
+      });
+      ctx.stroke();
+    }
+    if (state.tab === "area" && state.g) {
+      var pg = buildPolylines(state.g, x0, x1, 1600);
+      ctx.strokeStyle = "#2ca02c"; ctx.lineWidth = 2.2; ctx.beginPath();
+      pg.forEach(function (g) {
+        g.forEach(function (p, i) { i ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py); });
+      });
+      ctx.stroke();
+    }
+
+    // ---- 变上限积分曲线 ----
+    if (state.showPrim && state.f) {
+      var c = K.cumulate(state.f, state.a, Math.min(x1, Math.max(state.a, x1)), 400);
+      ctx.strokeStyle = "#d62728"; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      c.xs.forEach(function (xv, i) {
+        var sp3 = toScreen(xv, c.ys[i]);
+        i ? ctx.lineTo(sp3.px, sp3.py) : ctx.moveTo(sp3.px, sp3.py);
+      });
+      ctx.stroke();
+      // 上限动点
+      var sp4 = toScreen(c.xs[c.xs.length-1], c.ys[c.ys.length-1]);
+      ctx.beginPath(); ctx.arc(sp4.px, sp4.py, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#d62728"; ctx.fill();
+    }
+
+    // ---- 积分区间竖线 ----
+    [state.a, state.b].forEach(function (xv) {
+      if (xv < x0 || xv > x1) return;
+      var sp5 = toScreen(xv, 0);
+      ctx.strokeStyle = "rgba(255,127,14,.85)"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(sp5.px, rect.t); ctx.lineTo(sp5.px, rect.b); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    ctx.restore();
+    ctx.strokeStyle = "#dde3ea"; ctx.lineWidth = 1;
+    ctx.strokeRect(rect.l + .5, rect.t + .5, rect.w - 1, rect.h - 1);
+  }
+
+  function fmtTick(v, step) {
+    var d = Math.max(0, Math.min(6, Math.ceil(-Math.log(step) / Math.LN10)));
+    var s = v.toFixed(d);
+    if (s === "-0" || s === "-0.0") s = "0";
+    return s;
+  }
+
+  function fmt(v, dg) {
+    if (v === null || v === undefined) return "–";
+    if (!isFinite(v)) return v > 0 ? "+∞" : "−∞";
+    var a = Math.abs(v);
+    if (a !== 0 && (a < 1e-4 || a >= 1e6)) return v.toExponential(3);
+    return String(Number(v.toFixed(dg === undefined ? 6 : dg)));
+  }
+
+  /* ==================== 读数 ==================== */
+  function refresh() {
+    if (!state.f) {
+      $("readout").textContent = "表达式有误。";
+      ["areaOut", "volOut", "arcOut", "impOut"].forEach(function (id) {
+        $(id).textContent = "–";
+      });
+      $("convHost").innerHTML = ""; draw(); return;
+    }
+    renderReadout();
+    renderConv();
+    renderApps();
+    draw();
+  }
+
+  function renderReadout() {
+    var out = [];
+    if (state.tab === "riemann" || state.tab === "signed") {
+      var R = K.riemann(state.f, state.a, state.b, state.n, state.tab === "signed" ? "mid" : state.mode);
+      var exact = K.trapezoid(state.f, state.a, state.b, 20000);
+      out.push('<span class="k">区间</span> [' + fmt(state.a, 4) + ', ' + fmt(state.b, 4) + ']');
+      if (R) {
+        out.push('<span class="k">n =</span> <b>' + R.n + '</b>　Δx = <b>' + fmt(R.dx, 6) + '</b>');
+        out.push('<span class="k">黎曼和 S_n =</span> <b>' + fmt(R.sum) + '</b>');
+      }
+      out.push('<span class="k">数值积分（参照）=</span> <b>' + fmt(exact) + '</b>');
+      if (R && exact !== null) {
+        out.push('<span class="k">误差 =</span> <b>' + fmt(Math.abs(R.sum - exact)) + '</b>');
+      }
+      out.push('<span class="k">有向积分</span> ' + fmt(K.signedArea(state.f, state.a, state.b, 4000)));
+    } else if (state.tab === "prim") {
+      var upper = state.b;
+      var phi = K.primitiveAt(state.f, state.a, upper, 8000);
+      out.push('<span class="k">Φ(x) = ∫<sub>' + fmt(state.a, 3) + '</sub><sup>x</sup> f(t)dt</span>');
+      out.push('<span class="k">Φ(' + fmt(upper, 4) + ') =</span> <b>' + fmt(phi) + '</b>');
+      out.push('<span class="k">Φ(a) =</span> <b>' + fmt(K.primitiveAt(state.f, state.a, state.a, 1000)) + '</b>');
+      // Φ′ = f 的数值验证
+      var h = 1e-4;
+      var d = (K.primitiveAt(state.f, state.a, upper + h, 4000) -
+               K.primitiveAt(state.f, state.a, upper - h, 4000)) / (2 * h);
+      out.push('<span class="k">Φ′(' + fmt(upper, 3) + ') =</span> <b>' + fmt(d) + '</b>' +
+               '（应等于 f(' + fmt(upper, 3) + ') = ' + fmt(K.safe(state.f, upper)) + '）');
+    } else if (state.tab === "area") {
+      var A = K.areaBetween(state.f, state.g, state.a, state.b, 8000);
+      var roots = K.roots(function (x) {
+        var y1 = K.safe(state.f, x), y2 = K.safe(state.g, x);
+        return (y1 === null || y2 === null) ? null : y1 - y2;
+      }, state.a, state.b, 2000);
+      out.push('<span class="k">两曲线间面积 =</span> <b>' + fmt(A) + '</b>');
+      out.push('<span class="k">区间内交点</span> ' +
+        (roots.length ? roots.map(function (r) { return "x=" + fmt(r, 4); }).join("、") : "无"));
+      out.push('<span class="k">提示</span> 面积取 |f−g|，交换 f 与 g 结果不变');
+    } else if (state.tab === "volume") {
+      var vd = K.volumeDisk(state.f, state.a, state.b, 8000);
+      var vs = K.volumeShell(state.f, state.a, state.b, 8000);
+      out.push('<span class="k">绕 x 轴（圆盘法）V = ∫πf²dx =</span> <b>' + fmt(vd) + '</b>');
+      out.push('<span class="k">绕 y 轴（柱壳法）V = ∫2πx·f dx =</span> <b>' + fmt(vs) + '</b>');
+      out.push('<span class="k">注意</span> 同一个区域绕不同轴旋转，体积一般不同');
+    } else if (state.tab === "arc") {
+      var L = K.arcLength(state.f, state.a, state.b, 8000);
+      out.push('<span class="k">弧长 L = ∫√(1+f′²)dx =</span> <b>' + fmt(L) + '</b>');
+      out.push('<span class="k">区间长度（直线距离下界）=</span> ' + fmt(Math.abs(state.b - state.a)));
+      out.push('<span class="k">端点弦长 =</span> ' +
+        fmt(Math.hypot(state.b - state.a, (K.safe(state.f, state.b) || 0) - (K.safe(state.f, state.a) || 0))));
+    } else if (state.tab === "improper") {
+      var how = state.impHow || "inf";
+      var v = K.improper(state.f, state.a, state.b, how, 8000);
+      if (how === "sing" && v && v.seq) {
+        out.push('<span class="k">瑕积分（端点 ${x} 处被积函数发散）</span>');
+        out.push('<span class="k">逐步逼近值</span> ' + v.seq.map(function (t) { return fmt(t, 5); }).join("　→　"));
+        out.push('<span class="k">判断</span> ' + (v.converging ? "差值在收缩，倾向于收敛" : "差值不收缩，倾向于发散"));
+      } else {
+        out.push('<span class="k">反常积分值 =</span> <b>' + fmt(v) + '</b>');
+        out.push('<span class="k">说明</span> ' +
+          (how === "inf" ? "∫_a^∞，用替换 x=a+(1−t)/t 化到 (0,1)" : "奇点型"));
+      }
+    }
+    $("readout").innerHTML = out.join("　·　");
+  }
+
+  function renderConv() {
+    var host = $("convHost"); host.innerHTML = "";
+    if (!state.f) { $("convNote").textContent = ""; return; }
+    var exact = K.trapezoid(state.f, state.a, state.b, 40000);
+    var ns = [2, 4, 8, 16, 32, 64, 200];
+    var t = document.createElement("table"); t.className = "tbl";
+    t.innerHTML = "<thead><tr><th>n</th><th>Δx</th><th>黎曼和</th>" +
+      "<th>与数值积分之差</th><th>上和</th><th>下和</th><th>上和−下和</th></tr></thead>";
+    var body = document.createElement("tbody");
+    ns.forEach(function (nn) {
+      var R = K.riemann(state.f, state.a, state.b, nn, state.mode);
+      var up = K.riemann(state.f, state.a, state.b, nn, "sup");
+      var dn = K.riemann(state.f, state.a, state.b, nn, "inf");
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + nn + "</td><td>" + fmt((state.b-state.a)/nn, 6) + "</td>" +
+        "<td>" + fmt(R ? R.sum : null) + "</td>" +
+        "<td>" + fmt(R && exact !== null ? Math.abs(R.sum - exact) : null) + "</td>" +
+        "<td>" + fmt(up ? up.sum : null) + "</td>" +
+        "<td>" + fmt(dn ? dn.sum : null) + "</td>" +
+        "<td>" + fmt(up && dn ? up.sum - dn.sum : null) + "</td>";
+      body.appendChild(tr);
+    });
+    t.appendChild(body); host.appendChild(t);
+    $("convNote").innerHTML = "规律：上和与下和从两侧夹住真值，二者之差随 n 线性减小；" +
+      "取点方式只影响常数因子，不影响极限。中点和 Simpson 通常收敛最快。";
+  }
+
+  function renderApps() {
+    if (!state.f) return;
+    $("areaOut").innerHTML = state.g
+      ? "∫|f−g| dx = <b>" + fmt(K.areaBetween(state.f, state.g, state.a, state.b, 8000)) + "</b>"
+      : "（切到「两曲线面积」页签并填写 g）";
+    var vd = K.volumeDisk(state.f, state.a, state.b, 8000);
+    var vs = K.volumeShell(state.f, state.a, state.b, 8000);
+    $("volOut").innerHTML = "绕 x 轴 <b>" + fmt(vd) + "</b>　·　绕 y 轴 <b>" + fmt(vs) + "</b>";
+    $("arcOut").innerHTML = "<b>" + fmt(K.arcLength(state.f, state.a, state.b, 8000)) + "</b>";
+    var signed = K.signedArea(state.f, state.a, state.b, 8000);
+    var imp;
+    try { imp = K.improper(state.f, state.a, state.b, state.impHow || "inf", 6000); }
+    catch (e) { imp = null; }
+    var impTxt = (imp && imp.seq) ? "瑕积分：" + fmt(imp.last) : fmt(imp);
+    $("impOut").innerHTML = "有向 <b>" + fmt(signed) + "</b>　·　反常 " + impTxt;
+  }
+
+  /* ==================== 交互 ==================== */
+  function autoView() {
+    state.yView = null;
+    if (state.tab === "improper" && state.impHow === "inf") {
+      state.view = [Math.min(state.a, 0) - 0.5, Math.min(state.a, 0) + 6];
+    } else if (state.tab === "prim") {
+      state.view = [state.a - 0.5, Math.max(state.b, state.a + 2)];
+    } else {
+      var pad = Math.max(0.25, Math.abs(state.b - state.a) * 0.25);
+      state.view = [state.a - pad, state.b + pad];
+    }
+  }
+
+  $("expr").addEventListener("input", function () {
+    state.src = $("expr").value; compile(); refresh();
+  });
+  $("exprG").addEventListener("input", function () {
+    state.gsrc = $("exprG").value; compile(); refresh();
+  });
+  ["ia", "ib"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      var v = parseFloat($(id).value);
+      if (!isFinite(v)) return;
+      if (id === "ia") state.a = v; else state.b = v;
+      refresh();
+    });
+  });
+  $("n").addEventListener("input", function () {
+    state.n = parseInt($("n").value, 10);
+    $("nVal").textContent = String(state.n);
+    refresh();
+  });
+  $("mode").addEventListener("change", function () { state.mode = this.value; refresh(); });
+  $("showBars").addEventListener("change", function () { state.showBars = this.checked; draw(); });
+  $("showExact").addEventListener("change", function () { state.showExact = this.checked; draw(); });
+  $("showPrim").addEventListener("change", function () { state.showPrim = this.checked; refresh(); });
+  $("btnFit").addEventListener("click", function () { autoView(); refresh(); });
+
+  var playTimer = null;
+  $("btnPlay").addEventListener("click", function () {
+    if (playTimer) {
+      clearInterval(playTimer); playTimer = null; $("btnPlay").textContent = "▶ n 增加"; return;
+    }
+    $("btnPlay").textContent = "⏸ 暂停";
+    playTimer = setInterval(function () {
+      var v = parseInt($("n").value, 10);
+      v = v < 20 ? v + 1 : v < 60 ? v + 4 : v + 12;
+      if (v > 200) { v = 200; clearInterval(playTimer); playTimer = null; $("btnPlay").textContent = "▶ n 增加"; }
+      $("n").value = String(v);
+      state.n = v; $("nVal").textContent = String(v);
+      refresh();
+    }, 60);
+  });
+
+    /* ---------- 手机端手势增强（v1）：rAF 合帧 + 惯性 + 双指缩放 + 双击复位 ---------- */
+  var pointers = {}, gesture = null, rafId = 0, inertiaId = 0, readoutTimer = 0, lastTapT = 0, lastTapX = 0, lastTapY = 0;
+  function labTouchy() {
+    try { return window.matchMedia && window.matchMedia("(hover:none), (pointer:coarse)").matches; }
+    catch (e) { return false; }
+  }
+  (function () {
+    var h = document.querySelector(".hint");
+    if (h && labTouchy()) h.textContent = "单指拖动 · 双指缩放 · 双击复位";
+  })();
+  function labPaint() { draw(); }
+  function labPaintSoon() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(function () { rafId = 0; labPaint(); });
+  }
+  function labStopInertia() {
+    if (inertiaId) { window.cancelAnimationFrame(inertiaId); inertiaId = 0; }
+  }
+  function labSpan(v) { var d = v[1] - v[0]; return isFinite(d) ? d : 0; }
+  function labClampSpan(d) { return (!isFinite(d) || d <= 0) ? null : Math.max(1e-9, Math.min(1e9, d)); }
+  function labCount() { var n = 0, k; for (k in pointers) if (pointers.hasOwnProperty(k)) n++; return n; }
+  function labFirst() { var k; for (k in pointers) if (pointers.hasOwnProperty(k)) return pointers[k]; return null; }
+  function labKey(i) { var n = 0, k; for (k in pointers) if (pointers.hasOwnProperty(k)) { if (n === i) return k; n++; } return null; }
+  function labReset() {
+    labStopInertia();
+    autoView();
+    refresh();
+  }
+  function labInertia(vx, vy) {
+    labStopInertia();
+    var decay = 0.93;
+    function step() {
+      vx *= decay; vy *= decay;
+      if (Math.abs(vx) < 0.06 && Math.abs(vy) < 0.06) {
+        inertiaId = 0;
+        refresh();
+        return;
+      }
+      var span = labSpan(state.view);
+      var shift = span ? vx / rect.w * span : 0;
+      state.view = [state.view[0] - shift, state.view[1] - shift];
+      var yv0 = state.yView || yView();
+      var ys = labSpan(yv0);
+      var wy = ys ? vy / rect.h * ys : 0;
+      state.yView = [yv0[0] + wy, yv0[1] + wy];
+      labPaint();
+      inertiaId = window.requestAnimationFrame(step);
+    }
+    inertiaId = window.requestAnimationFrame(step);
+  }
+  cv.addEventListener("pointerdown", function (ev) {
+    if (ev.pointerType === "mouse" && ev.button !== undefined && ev.button !== 0) return;
+    labStopInertia();
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+    cv.style.cursor = "grabbing";
+    var n = labCount();
+    if (n === 1) {
+      gesture = { mode: "pan", sx: ev.clientX, sy: ev.clientY,
+                  view: state.view.slice(), y: yView().slice(),
+                  lx: ev.clientX, ly: ev.clientY, lt: Date.now(),
+                  vx: 0, vy: 0, moved: 0 };
+      state.yView = gesture.y.slice();
+    } else if (n === 2) {
+      var i0 = labKey(0), i1 = labKey(1), a = pointers[i0], b = pointers[i1];
+      var dist = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+      var r = cv.getBoundingClientRect();
+      var mx = (a.x + b.x) / 2;
+      var f = Math.max(0, Math.min(1, (mx - r.left - rect.l) / rect.w));
+      var sp = labSpan(state.view);
+      gesture = { mode: "pinch", d0: dist, span: sp, f: f,
+                  cx: state.view[0] + f * sp, y: yView().slice() };
+      state.yView = gesture.y.slice();
+    }
+  });
+  cv.addEventListener("pointermove", function (ev) {
+    var p = pointers[ev.pointerId];
+    if (!p) return;
+    p.x = ev.clientX; p.y = ev.clientY;
+    if (!gesture) return;
+    if (gesture.mode === "pan" && labCount() === 2) {
+      var j0 = labKey(0), j1 = labKey(1), c = pointers[j0], d = pointers[j1];
+      var dd = Math.max(1, Math.hypot(c.x - d.x, c.y - d.y));
+      var rr = cv.getBoundingClientRect();
+      var mmx = (c.x + d.x) / 2;
+      var ff = Math.max(0, Math.min(1, (mmx - rr.left - rect.l) / rect.w));
+      var s2 = labSpan(state.view);
+      gesture = { mode: "pinch", d0: dd, span: s2, f: ff,
+                  cx: state.view[0] + ff * s2, y: yView().slice() };
+      return;
+    }
+    if (gesture.mode === "pinch") {
+      var k0 = labKey(0), k1 = labKey(1);
+      if (!k0 || !k1) return;
+      var u = pointers[k0], v = pointers[k1];
+      var dist = Math.max(1, Math.hypot(u.x - v.x, u.y - v.y));
+      var ns = labClampSpan(gesture.span * gesture.d0 / dist);
+      if (ns === null) return;
+      state.view = [gesture.cx - gesture.f * ns, gesture.cx + (1 - gesture.f) * ns];
+      labPaintSoon();
+      return;
+    }
+    if (gesture.mode === "pan" && labCount() === 1) {
+      var dx = ev.clientX - gesture.sx, dy = ev.clientY - gesture.sy;
+      gesture.moved = Math.max(gesture.moved, Math.abs(dx) + Math.abs(dy));
+      var sp2 = labSpan(gesture.view);
+      var shift = dx / rect.w * sp2;
+      state.view = [gesture.view[0] - shift, gesture.view[1] - shift];
+      var ys = labSpan(gesture.y);
+      var wy = dy / rect.h * ys;
+      state.yView = [gesture.y[0] + wy, gesture.y[1] + wy];
+      var now = Date.now(), dt = Math.max(8, now - gesture.lt) / 16;
+      gesture.vx = gesture.vx * 0.55 + ((ev.clientX - gesture.lx) / dt) * 0.45;
+      gesture.vy = gesture.vy * 0.55 + ((ev.clientY - gesture.ly) / dt) * 0.45;
+      gesture.lx = ev.clientX; gesture.ly = ev.clientY; gesture.lt = now;
+      labPaintSoon();
+    }
+  });
+  function labFinish(ev, cancelled) {
+    if (!pointers[ev.pointerId]) return;
+    delete pointers[ev.pointerId];
+    try { cv.releasePointerCapture(ev.pointerId); } catch (e) {}
+    cv.style.cursor = "";
+    var n = labCount();
+    if (n === 0) {
+      if (!cancelled && gesture && gesture.mode === "pan" &&
+          (Math.abs(gesture.vx) > 0.55 || Math.abs(gesture.vy) > 0.55)) {
+        labInertia(gesture.vx, gesture.vy);
+      } else {
+        refresh();
+      }
+      if (!cancelled && gesture && gesture.mode === "pan" && gesture.moved < 12 &&
+          ev.pointerType !== "mouse") {
+        var nowT = Date.now();
+        if (nowT - lastTapT < 340 &&
+            Math.hypot(ev.clientX - lastTapX, ev.clientY - lastTapY) < 32) {
+          lastTapT = 0;
+          gesture = null;
+          labReset();
+          return;
+        }
+        lastTapT = nowT; lastTapX = ev.clientX; lastTapY = ev.clientY;
+      } else {
+        lastTapT = 0;
+      }
+      gesture = null;
+    } else if (n === 1) {
+      var p = labFirst();
+      gesture = { mode: "pan", sx: p.x, sy: p.y, view: state.view.slice(),
+                  y: (state.yView || yView()).slice(), lx: p.x, ly: p.y,
+                  lt: Date.now(), vx: 0, vy: 0, moved: 0 };
+      state.yView = gesture.y.slice();
+    }
+  }
+  cv.addEventListener("pointerup", function (ev) { labFinish(ev, false); });
+  cv.addEventListener("pointercancel", function (ev) { labFinish(ev, true); });
+  cv.addEventListener("wheel", function (ev) {
+    ev.preventDefault();
+    labStopInertia();
+    var r = cv.getBoundingClientRect();
+    var fx = Math.max(0, Math.min(1, (ev.clientX - r.left - rect.l) / rect.w));
+    var cx = state.view[0] + fx * labSpan(state.view);
+    var ns = labClampSpan(labSpan(state.view) * (ev.deltaY > 0 ? 1.12 : 1 / 1.12));
+    if (ns === null) return;
+    state.view = [cx - fx * ns, cx + (1 - fx) * ns];
+    labPaintSoon();
+    if (readoutTimer) clearTimeout(readoutTimer);
+    readoutTimer = setTimeout(function () { readoutTimer = 0; refresh(); }, 90);
+  }, { passive: false });
+  cv.addEventListener("dblclick", function (ev) { ev.preventDefault(); labReset(); });
+  cv.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+  window.addEventListener("resize", function () { resize(); draw(); });
+
+  /* ==================== 启动 ==================== */
+  function boot() {
+    buildLib();
+    var first = LIB[0].items[0];
+    state.src = first.expr; state.blurb = first.blurb;
+    state.a = first.a; state.b = first.b; state.tab = first.mode || "riemann";
+    $("expr").value = first.expr;
+    $("ia").value = String(state.a); $("ib").value = String(state.b);
+    $("blurb").textContent = first.blurb;
+    state.impHow = "inf";
+    compile(); buildTabs(); resize(); autoView();
+    $("modeTitle").textContent = (MODES.filter(function (m) { return m.id === state.tab; })[0] || {}).label;
+    $("n").parentNode.style.display = "";
+    $("mode").parentNode.style.display = "";
+    refresh();
+  }
+  boot();
+
+  /* ==================== 测试接口 ==================== */
+  window.__lab = {
+    kit: function () { return Object.keys(K); },
+    setTab: function (t) { setTab(t); return state.tab; },
+    tab: function () { return state.tab; },
+    setExpr: function (s, which) {
+      if (which === "g") { state.gsrc = s; $("exprG").value = s; }
+      else { state.src = s; $("expr").value = s; }
+      compile(); refresh();
+      return which === "g" ? state.gerr : state.err;
+    },
+    setRange: function (a, b) {
+      state.a = a; state.b = b;
+      $("ia").value = String(a); $("ib").value = String(b);
+      refresh(); return [state.a, state.b];
+    },
+    setN: function (n) {
+      state.n = n; $("n").value = String(n); $("nVal").textContent = String(n);
+      refresh(); return state.n;
+    },
+    setMode: function (m) { state.mode = m; $("mode").value = m; refresh(); return state.mode; },
+    setImpHow: function (h) { state.impHow = h; refresh(); return state.impHow; },
+    riemann: function (n, mode) {
+      var R = K.riemann(state.f, state.a, state.b, n === undefined ? state.n : n,
+                        mode || state.mode);
+      return R ? { sum: R.sum, n: R.n, dx: R.dx, parts: R.parts.length } : null;
+    },
+    integral: function () { return K.trapezoid(state.f, state.a, state.b, 40000); },
+    signedArea: function () { return K.signedArea(state.f, state.a, state.b, 8000); },
+    darboux: function (n) { return K.darboux(state.f, state.a, state.b, n); },
+    primitiveAt: function (x) { return K.primitiveAt(state.f, state.a, x, 8000); },
+    cumulate: function (N) {
+      var c = K.cumulate(state.f, state.a, state.b, N || 400);
+      return { n: c.xs.length, first: c.ys[0], last: c.ys[c.ys.length - 1],
+               allFinite: c.ys.every(function (v) { return isFinite(v); }) };
+    },
+    areaBetween: function () { return K.areaBetween(state.f, state.g, state.a, state.b, 8000); },
+    volumeDisk: function () { return K.volumeDisk(state.f, state.a, state.b, 8000); },
+    volumeShell: function () { return K.volumeShell(state.f, state.a, state.b, 8000); },
+    arcLength: function () { return K.arcLength(state.f, state.a, state.b, 8000); },
+    improper: function (how) { return K.improper(state.f, state.a, state.b, how || state.impHow, 8000); },
+    // 注意：求的是"两曲线的交点"，所以要传 f−g 而不是 f 本身。
+    // （早期版本传了 state.f，于是求的是 f 自己的零点，返回 [0] 而不是 [0,1]。）
+    roots: function () {
+      if (!state.f) return [];
+      var g = state.g || function () { return 0; };
+      return K.roots(function (x) {
+        var y1 = K.safe(state.f, x), y2 = K.safe(g, x);
+        return (y1 === null || y2 === null) ? null : y1 - y2;
+      }, state.a, state.b, 2000);
+    },
+    readout: function () { return $("readout").textContent; },
+    convRows: function () {
+      var trs = document.querySelectorAll("#convHost tbody tr");
+      var out = [];
+      for (var i = 0; i < trs.length; i++) {
+        var tds = trs[i].querySelectorAll("td");
+        var row = []; for (var j = 0; j < tds.length; j++) row.push(tds[j].textContent);
+        out.push(row);
+      }
+      return out;
+    },
+    areaOut: function () { return $("areaOut").textContent; },
+    volOut: function () { return $("volOut").textContent; },
+    arcOut: function () { return $("arcOut").textContent; },
+    impOut: function () { return $("impOut").textContent; },
+    view: function () { return state.view.slice(); },
+    setView: function (a, b) { state.view = [a, b]; draw(); return state.view.slice(); },
+    yView: function () { return yView().slice(); },
+    resetY: function () { state.yView = null; draw(); return yView().slice(); },
+    polylineCount: function () { return state.f ? buildPolylines(state.f, state.view[0], state.view[1], 1600).length : 0; },
+    libCount: function () { return document.querySelectorAll(".item").length; },
+    loadPreset: function (id) {
+      var found = null;
+      LIB.forEach(function (grp) { grp.items.forEach(function (it) { if (it.id === id) found = it; }); });
+      if (!found) return false;
+      load(found); return true;
+    },
+    presets: function () {
+      var out = [];
+      LIB.forEach(function (grp) { grp.items.forEach(function (it) {
+        out.push({ id: it.id, expr: it.expr, g: it.g || null, a: it.a, b: it.b, mode: it.mode, cat: grp.cat }); }); });
+      return out;
+    },
+    tabCount: function () { return document.querySelectorAll(".tab").length; },
+    canvasRect: function () { return { l: rect.l, t: rect.t, r: rect.r, b: rect.b, w: rect.w, h: rect.h }; },
+    screenOf: function (x, y) { var p = toScreen(x, y); return { px: p.px, py: p.py }; }
+  };
+})();
+</script>
+<script id="mob-polish">
+(function () {
+  if (window.__mobPolish) return; window.__mobPolish = 1;
+  var hints = document.querySelectorAll(".hint");
+  if (!hints.length) return;
+  function fade() {
+    for (var i = 0; i < hints.length; i++) {
+      hints[i].style.transition = "opacity .35s ease";
+      hints[i].style.opacity = "0";
+    }
+  }
+  var cvs = document.querySelectorAll("canvas");
+  for (var j = 0; j < cvs.length; j++) {
+    cvs[j].addEventListener("pointerdown", fade, { passive: true, once: true });
+    cvs[j].addEventListener("wheel", fade, { passive: true, once: true });
+  }
+})();
+</script>
+</body>
+</html>

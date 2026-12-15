@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="format-detection" content="telephone=no">
+<title>高等数学可视化知识点 · 79 条目录</title>
+<style>
+  :root{--bg:#f5f7fa;--panel:#fff;--ink:#1c2430;--soft:#5a6879;--line:#dde3ea;
+    --blue:#1f77b4;--red:#d62728;--green:#2ca02c;--orange:#ff7f0e;
+    --shadow:0 1px 3px rgba(20,30,45,.08),0 8px 24px rgba(20,30,45,.06);}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+  header{padding:18px 20px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 4px;font-size:20px;font-weight:700}
+  header .sub{color:var(--soft);font-size:13.5px}
+  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .tools input{font:inherit;font-size:14px;padding:7px 11px;border:1px solid var(--line);
+    border-radius:9px;background:#fbfcfe;width:230px}
+  .tools button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:9px;
+    cursor:pointer;font:inherit;font-size:13.5px}
+  .tools button:hover{background:#eef3f9}
+  .tools button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 50px}
+  .mod{margin:0 0 22px}
+  .mod h2{font-size:15px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #e6edf5;
+    display:flex;align-items:baseline;gap:10px}
+  .mod h2 .n{color:var(--soft);font-size:13px;font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+  .it{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:11px 13px;text-decoration:none;color:inherit;box-shadow:var(--shadow);
+    transition:transform .08s ease,border-color .08s ease}
+  .it:hover{transform:translateY(-1px);border-color:#b9d5f2}
+  .it .top{display:flex;align-items:baseline;gap:9px}
+  .it .id{font-family:"Consolas",Menlo,monospace;font-size:14px;font-weight:700;color:var(--blue)}
+  .it .ti{font-size:14.5px;font-weight:600;line-height:1.4}
+  .it .gi{margin-top:5px;font-size:12.5px;color:var(--soft);line-height:1.55}
+  .it .tags{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+  .it .tags span{font-size:11.5px;background:#f4f7fb;border:1px solid var(--line);
+    border-radius:6px;padding:0 7px;color:#6a7889}
+  .it .tags span.p0{background:#fdecea;border-color:#f6cfc9;color:#b3261e}
+  .it .tags span.p1{background:#fff8e6;border-color:#f0e0b0;color:#8a6d1a}
+  .it .tags span.no{background:#f2f4f7;color:#98a3b0}
+  .overview{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:0 0 22px;box-shadow:var(--shadow)}
+  .overview h2{margin:0 0 8px;font-size:15px}
+  .overview p{margin:0 0 8px;color:var(--soft);font-size:13.5px}
+  .ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  .ovgrid a{display:block;padding:8px 11px;border:1px solid var(--line);border-radius:9px;
+    text-decoration:none;color:inherit;font-size:13.5px;background:#fbfcfe}
+  .ovgrid a:hover{background:#eef3f9}
+  .ovgrid a b{color:var(--blue);font-family:"Consolas",Menlo,monospace;font-size:13px;margin-right:7px}
+  .empty{color:var(--soft);padding:20px;text-align:center}
+</style>
+
+<style id="mob-enhance">
+/* ===== 手机端适配 mob-enhance v1（目录页） ===== */
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px){
+  body{font-size:15px}
+  header{padding:12px max(12px,env(safe-area-inset-left)) 10px max(12px,env(safe-area-inset-right))}
+  header h1{font-size:19px;line-height:1.35}
+  header .sub{font-size:13px;line-height:1.55}
+  .tools{gap:8px;margin-top:10px}
+  .tools input{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border-radius:10px}
+  .tools button{min-height:40px;padding:8px 13px;font-size:13px;border-radius:10px}
+  .tools #cnt{width:100%;font-size:12.5px;margin-top:-2px}
+  .wrap{padding:10px max(10px,env(safe-area-inset-left))
+    calc(30px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right))}
+  .grid{grid-template-columns:1fr;gap:8px}
+  .it{padding:12px 13px;border-radius:11px;min-height:44px;box-shadow:0 1px 2px rgba(20,30,45,.06)}
+  .it:hover{transform:none}
+  .it .top{gap:8px}
+  .it .id{font-size:13.5px}
+  .it .ti{font-size:15px;line-height:1.45}
+  .it .gi{font-size:12.5px;line-height:1.6;margin-top:4px}
+  .it .tags{margin-top:6px;gap:5px}
+  .it .tags span{font-size:11px;padding:0 7px}
+  .overview{padding:12px 13px;margin-bottom:16px;border-radius:11px}
+  .overview h2{font-size:14.5px;line-height:1.45}
+  .overview p{font-size:13px;line-height:1.6}
+  .ovgrid{grid-template-columns:1fr;gap:7px}
+  .ovgrid a{padding:11px 12px;font-size:14px;min-height:44px;border-radius:10px;line-height:1.5}
+  .mod{margin-bottom:18px}
+  .mod h2{font-size:14.5px;line-height:1.4;flex-wrap:wrap;gap:6px}
+  .empty{font-size:14px}
+}
+@media (max-width:420px){
+  header h1{font-size:18px}
+  .tools button{font-size:12.5px;padding:8px 11px}
+  .it .ti{font-size:14.5px}
+}
+
+/* polish-marks v1 */
+.hint{transition:opacity .35s ease}
+#figNote:empty{display:none}
+@media (max-width:520px){
+  header .tags span{opacity:.88}
+  header .tags span:nth-child(2){display:none}
+}
+
+/* polish-marks v2：手机上把操作提示移出画布，避免盖住曲线 */
+@media (max-width:760px){
+  .plotwrap > .hint{
+    position:static; display:block; right:auto; bottom:auto;
+    margin:0; padding:7px 12px 1px; background:none;
+    text-align:center; font-size:11px; line-height:1.5;
+    max-width:none; white-space:normal; color:#8a97a6;
+  }
+  .plotwrap > canvas{border-radius:11px 11px 0 0}
+}
+
+/* polish-marks v3：目录卡片在手机上只保留优先级，隐藏「呈现方式」 */
+@media (max-width:760px){
+  .it .tags span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>高等数学可视化知识点</h1>
+  <div class="sub">按规格 79 条逐条一页：每页是该知识点自己的交互图 + 规格九字段。
+    旧的综合专题页（一页看全）保留在下面。</div>
+  <div class="tools">
+    <input id="q" placeholder="搜索编号 / 标题 / 关键词" autocomplete="off">
+    <button id="all">全部模块</button>
+    <button data-m="一">一 极限</button>
+    <button data-m="二">二 导数</button>
+    <button data-m="三">三 中值定理</button>
+    <button data-m="四">四 不定积分</button>
+    <button data-m="五">五 空间几何</button>
+    <button data-m="六">六 定积分</button>
+    <span id="cnt" style="color:#5a6879;font-size:13px"></span>
+  </div>
+</header>
+<div class="wrap">
+
+<div class="overview">
+  <h2>综合专题页（一页看全，多知识点交互）</h2>
+  <p>这些页面把同一模块的多个知识点放在一起，方便整体浏览与对比；单知识点页则是一页一条。</p>
+  <div class="ovgrid">
+    <a href="func-lab-standalone.html"><b>B</b>通用函数绘图台<br><span style="color:#5a6879;font-size:12.5px">可自己改函数的通用绘图 + 30 个典型函数</span></a>
+    <a href="limit-lab-standalone.html"><b>C</b>极限专题<br><span style="color:#5a6879;font-size:12.5px">ε-δ 带、逼近数值表、自动判定收敛/发散/振荡/跳跃</span></a>
+    <a href="diff-lab-standalone.html"><b>D</b>导数与微分专题<br><span style="color:#5a6879;font-size:12.5px">割线→切线、差商表、极值/拐点/中值定理</span></a>
+    <a href="integral-lab-standalone.html"><b>E</b>定积分及其应用<br><span style="color:#5a6879;font-size:12.5px">黎曼和、变上限积分、面积、旋转体、弧长、反常积分</span></a>
+    <a href="space-lab-standalone.html"><b>F</b>空间解析几何<br><span style="color:#5a6879;font-size:12.5px">13 个知识点三维交互，可拖动旋转</span></a>
+    <a href="infinity-limits-standalone.html"><b>A</b>无穷大专题<br><span style="color:#5a6879;font-size:12.5px">趋近与发散，自动判定并标渐近线</span></a>
+  </div>
+</div>
+
+<div id="list"></div>
+<div class="empty" id="empty" style="display:none">没有匹配的条目</div>
+</div>
+
+<script>
+window.KPINDEX = [{"id": "1.1", "title": "基本初等函数图像族（幂、指数、对数、三角）", "module": "一", "moduleName": "函数与极限", "gist": "六族函数的增减、渐近与奇偶一眼归档", "priority": "必画（P0）", "mode": "多子图 2×3", "slug": "m1-01", "hasFig": true}, {"id": "1.2", "title": "复合函数与分段函数的图像（定义域、分段点开闭）", "module": "一", "moduleName": "函数与极限", "gist": "分段点处的实心点与空心点，就是定义域的全部秘密", "priority": "必画（P0）", "mode": "单图 + 分步动画", "slug": "m1-02", "hasFig": true}, {"id": "1.3", "title": "数列极限的 ε-N 定义（ε 带、点列最终落入带内）", "module": "一", "moduleName": "函数与极限", "gist": "拖动 ε 带变窄，点列最终全部落进带内", "priority": "必画（P0）", "mode": "动画（ε 带 + 点列）", "slug": "m1-03", "hasFig": true}, {"id": "1.4", "title": "函数极限的 ε-δ 定义（水平带 ∩ 竖直带 → 局部矩形）", "module": "一", "moduleName": "函数与极限", "gist": "两条带子从四个方向夹出一个小矩形", "priority": "必画（P0）", "mode": "动画（水平带 ∩ 竖直带）", "slug": "m1-04", "hasFig": true}, {"id": "1.5", "title": "单侧极限与跳跃间断（左右极限不等）", "module": "一", "moduleName": "函数与极限", "gist": "左极限与右极限各走各的，差多少就是跳跃度", "priority": "必画（P0）", "mode": "单图 + 双向追踪动画", "slug": "m1-05", "hasFig": true}, {"id": "1.6", "title": "无穷小的阶与比较（x、x²、sin x、1-cos x 的比值图）", "module": "一", "moduleName": "函数与极限", "gist": "分母降阶快一点，比值就飞向 0 或 ∞", "priority": "必画（P0）", "mode": "多子图 1×2（比值图 + 双对数图）", "slug": "m1-06", "hasFig": true}, {"id": "1.7", "title": "两个重要极限：sin x/x→1 与 (1+1/x)^x→e", "module": "一", "moduleName": "函数与极限", "gist": "sinx/x 先平后收，数列形式从下方单调逼近 e", "priority": "必画（P0）", "mode": "多子图 1×3", "slug": "m1-07", "hasFig": true}, {"id": "1.8", "title": "无穷大与无穷小的倒数关系（1/x 在 0 两侧）", "module": "一", "moduleName": "函数与极限", "gist": "0 的两侧，无穷小翻上去就是无穷大", "priority": "建议画（P1）", "mode": "单图（双曲线两支）", "slug": "m1-08", "hasFig": true}, {"id": "1.9", "title": "间断点的四种类型（可去、跳跃、无穷、振荡 sin(1/x)）四子图对比", "module": "一", "moduleName": "函数与极限", "gist": "可去、跳跃、无穷、振荡，四种\"不连续\"各有一张脸", "priority": "必画（P0）", "mode": "多子图 2×2", "slug": "m1-09", "hasFig": true}, {"id": "1.10", "title": "夹逼准则（x²sin(1/x) 与 ±x² 三明治）", "module": "一", "moduleName": "函数与极限", "gist": "±x² 两条抛物线下合拢，中间曲线无路可逃", "priority": "必画（P0）", "mode": "动画（三明治收口）", "slug": "m1-10", "hasFig": true}, {"id": "1.11", "title": "单调有界准则（递推数列 x_{n+1}=√(2+x_n) 的阶梯收敛图）", "module": "一", "moduleName": "函数与极限", "gist": "每一步都往右挪一点、往上抬一点，却被 2 挡住", "priority": "必画（P0）", "mode": "阶梯图 + 蛛网图", "slug": "m1-11", "hasFig": true}, {"id": "1.12", "title": "等价无穷小替换的几何直观（tan x、sin x、x、1-cos x 在 0 附近贴合与分离）", "module": "一", "moduleName": "函数与极限", "gist": "贴近 0 时四线重合，离开 0 立刻分手", "priority": "必画（P0）", "mode": "多子图 1×2（局部放大 + 误差曲线）", "slug": "m1-12", "hasFig": true}, {"id": "1.13", "title": "渐近线：水平、铅直、斜渐近线（如 (x²+1)/x 的三条线）", "module": "一", "moduleName": "函数与极限", "gist": "三条虚线各管一个方向，曲线被三条线关进笼子", "priority": "必画（P0）", "mode": "多子图 1×2", "slug": "m1-13", "hasFig": true}, {"id": "2.1", "title": "割线趋近切线（导数定义）", "module": "二", "moduleName": "导数与微分", "gist": "割线终点沿曲线滑向定点，斜率 2+h 一点点挤向 2", "priority": "必画（P0）", "mode": "动画（单图 + h 递减）", "slug": "m2-01", "hasFig": true}, {"id": "2.2", "title": "导函数图像与原函数图像的关系", "module": "二", "moduleName": "导数与微分", "gist": "上面上升、下面为正，极值点处 f′ 穿零", "priority": "必画（P0）", "mode": "上下双子图共享 x 轴", "slug": "m2-02", "hasFig": true}, {"id": "2.3", "title": "左右导数与可导性", "module": "二", "moduleName": "导数与微分", "gist": "尖点两侧斜率 -1 与 +1，各说各话", "priority": "必画（P0）", "mode": "单图 + 两条单侧切线", "slug": "m2-03", "hasFig": true}, {"id": "2.4", "title": "连续但不可导", "module": "二", "moduleName": "导数与微分", "gist": "贴到原点的曲线越放越陡，割线斜率来回振荡", "priority": "必画（P0）", "mode": "双子图 + 放大镜局部图", "slug": "m2-04", "hasFig": true}, {"id": "2.5", "title": "微分 dy 与增量 Δy 的几何对比", "module": "二", "moduleName": "导数与微分", "gist": "曲线 Δy=1.56 与切线 dy=1.2 差出 (Δx)²=0.36", "priority": "必画（P0）", "mode": "单图 + 局部放大子图", "slug": "m2-05", "hasFig": true}, {"id": "2.6", "title": "高阶导数的几何意义", "module": "二", "moduleName": "导数与微分", "gist": "二阶导的符号就是曲线的凹凸表情", "priority": "建议画（P1）", "mode": "三子图竖直对齐共享 x 轴", "slug": "m2-06", "hasFig": true}, {"id": "2.7", "title": "参数方程求导与切线方向", "module": "二", "moduleName": "导数与微分", "gist": "滚动圆上一笔画出摆线，拱顶切线水平", "priority": "必画（P0）", "mode": "动画（摆线单图 + 动点）", "slug": "m2-07", "hasFig": true}, {"id": "2.8", "title": "隐函数求导与椭圆切线", "module": "二", "moduleName": "导数与微分", "gist": "椭圆上一点，切线斜率由隐式方程现场解出", "priority": "必画（P0）", "mode": "单图（等比例 + 切线/法线）", "slug": "m2-08", "hasFig": true}, {"id": "2.9", "title": "极坐标曲线的切线", "module": "二", "moduleName": "导数与微分", "gist": "心形线上一点的切向，要用极坐标斜率公式", "priority": "建议画（P1）", "mode": "极坐标网格单图", "slug": "m2-09", "hasFig": true}, {"id": "2.10", "title": "切线方程与法线方程", "module": "二", "moduleName": "导数与微分", "gist": "两条线斜率互为负倒数", "priority": "必画（P0）", "mode": "单图（切线 + 法线 + 直角标记）", "slug": "m2-10", "hasFig": true}, {"id": "2.11", "title": "链式法则与局部线性化", "module": "二", "moduleName": "导数与微分", "gist": "放大到足够倍数，光滑曲线看不出弯", "priority": "必画（P0）", "mode": "动画（1×3 多层放大镜）", "slug": "m2-11", "hasFig": true}, {"id": "2.12", "title": "反函数求导的对称性", "module": "二", "moduleName": "导数与微分", "gist": "两曲线关于 y=x 对称，斜率互为倒数", "priority": "建议画（P1）", "mode": "双子图（整体对称 + 局部放大）", "slug": "m2-12", "hasFig": true}, {"id": "2.13", "title": "相关变化率（梯子滑动）", "module": "二", "moduleName": "导数与微分", "gist": "两端速度此消彼长，链式法则接入时间", "priority": "建议画（P1）", "mode": "动画（梯子场景 + 双时间曲线）", "slug": "m2-13", "hasFig": true}, {"id": "3.1", "title": "罗尔定理", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "端点等高，必有一条水平切线", "priority": "★★★", "mode": "静态标注图 + 端点水平弦", "slug": "m3-01", "hasFig": true}, {"id": "3.2", "title": "拉格朗日中值定理", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "把弦平移到与曲线相切即得 ξ", "priority": "★★★", "mode": "弦平移相切动画（多帧）", "slug": "m3-02", "hasFig": true}, {"id": "3.3", "title": "柯西中值定理", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "斜率之比等于同一参数点处的导数之比", "priority": "★★", "mode": "参数曲线 (x(t), y(t)) 割线/切线斜率比", "slug": "m3-03", "hasFig": true}, {"id": "3.4", "title": "导数符号与单调性", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "f′ 正负直接翻译成上升下降", "priority": "★★★", "mode": "2×2 多子图对比", "slug": "m3-04", "hasFig": true}, {"id": "3.5", "title": "极值第一充分条件", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "看 f′ 在 x₀ 两侧是否变号", "priority": "★★★", "mode": "邻域符号表 + 左右导数变号图", "slug": "m3-05", "hasFig": true}, {"id": "3.6", "title": "极值第二充分条件", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "f″(x₀)=0 时判据失效，必须回退", "priority": "★★★", "mode": "双抛物对比 + x³、x⁴ 反例", "slug": "m3-06", "hasFig": true}, {"id": "3.7", "title": "凹凸性与拐点", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "拐点处切线穿透曲线", "priority": "★★★", "mode": "f″ 变号 + 切线穿过曲线", "slug": "m3-07", "hasFig": true}, {"id": "3.8", "title": "渐近线与函数作图完整流程", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "先求定义域与渐近线，再拼全图", "priority": "★★★", "mode": "六要素总览图（含渐近线虚线）", "slug": "m3-08", "hasFig": true}, {"id": "3.9", "title": "洛必达法则的几何直观", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "未定式才能用，非未定式用了必错", "priority": "★★★", "mode": "0/0 斜率比示意 + 误用反例", "slug": "m3-09", "hasFig": true}, {"id": "3.10", "title": "泰勒公式的局部逼近", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "每加一阶，贴近区间加宽一点", "priority": "★★★", "mode": "1×5 子图逐阶加项", "slug": "m3-10", "hasFig": true}, {"id": "3.11", "title": "麦克劳林展开逼近 sin x", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "只在高阶时远处才贴合", "priority": "★★", "mode": "阶数递增动画", "slug": "m3-11", "hasFig": true}, {"id": "3.12", "title": "最值应用：圆柱形/矩形最优化", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "把几何约束压缩成一元函数再求极值", "priority": "★★★", "mode": "约束+目标函数曲线 + 极值点标注", "slug": "m3-12", "hasFig": true}, {"id": "3.13", "title": "曲率与曲率半径", "module": "三", "moduleName": "微分中值定理与导数的应用", "gist": "曲率圆是\"最贴的圆\"", "priority": "★★", "mode": "圆恒曲率 + 直线零曲率 + 曲率圆贴合", "slug": "m3-13", "hasFig": true}, {"id": "4.1", "title": "原函数族：同一条曲线竖直平移得到无穷多条", "module": "四", "moduleName": "不定积分", "gist": "五条抛物线同形不同高，全是 x² 的原函数", "priority": "高", "mode": "曲线族静态图＋C 连续变化动画", "slug": "m4-01", "hasFig": true}, {"id": "4.2", "title": "积分曲线过定点（初值条件）", "module": "四", "moduleName": "不定积分", "gist": "一个点就把无穷多条筛选成唯一一条", "priority": "高", "mode": "曲线族＋定点高亮＋筛选动画", "slug": "m4-02", "hasFig": true}, {"id": "4.3", "title": "斜率场与积分曲线", "module": "四", "moduleName": "不定积分", "gist": "每条积分曲线处处切于场的短线段", "priority": "高", "mode": "方向场＋多条积分曲线叠加", "slug": "m4-03", "hasFig": true}, {"id": "4.4", "title": "不定积分的线性性质", "module": "四", "moduleName": "不定积分", "gist": "系数提出去、和拆开来，图像可逐点相加验证", "priority": "中", "mode": "双子图＋分量叠加对比", "slug": "m4-04", "hasFig": true}, {"id": "4.5", "title": "基本积分表对应的斜率场", "module": "四", "moduleName": "不定积分", "gist": "三张斜率场一眼看懂三条基本公式的来源", "priority": "高", "mode": "三子图方向场（幂、倒数、指数）", "slug": "m4-05", "hasFig": true}, {"id": "4.6", "title": "第一类换元法（凑微分）几何", "module": "四", "moduleName": "不定积分", "gist": "u=x² 把 x 轴非线性压扁，e^{u} 被拉回来", "priority": "高", "mode": "双轴并置＋区间映射动图", "slug": "m4-06", "hasFig": true}, {"id": "4.7", "title": "第二类换元：三角代换 x=a sin t", "module": "四", "moduleName": "不定积分", "gist": "√(a²−x²) 在 t 坐标下变成干净的 a cos t", "priority": "高", "mode": "半圆＋直角三角形回代图", "slug": "m4-07", "hasFig": true}, {"id": "4.8", "title": "根式代换 x=a tan t 与 x=a sec t", "module": "四", "moduleName": "不定积分", "gist": "两条勾股边换个位置，两种代换各自成图", "priority": "中", "mode": "直角三角形回代对照图", "slug": "m4-08", "hasFig": true}, {"id": "4.9", "title": "分部积分 ∫u dv = uv − ∫v du", "module": "四", "moduleName": "不定积分", "gist": "大矩形被切成两块，面积和恒等式", "priority": "高", "mode": "矩形分解＋面积拼接图", "slug": "m4-09", "hasFig": true}, {"id": "4.10", "title": "有理函数与部分分式", "module": "四", "moduleName": "不定积分", "gist": "复杂分式拆成两条对数曲线之和", "priority": "中", "mode": "原函数与两个简单分式叠加三子图", "slug": "m4-10", "hasFig": true}, {"id": "4.11", "title": "不定积分与导数互逆", "module": "四", "moduleName": "不定积分", "gist": "先积后导回到原函数，而 +C 在求导中消失", "priority": "高", "mode": "双图＋斜率采样＋流程图", "slug": "m4-11", "hasFig": true}, {"id": "4.12", "title": "原函数存在但非初等", "module": "四", "moduleName": "不定积分", "gist": "画得出曲线，却写不出初等表达式", "priority": "中", "mode": "被积函数曲线＋数值积分原函数", "slug": "m4-12", "hasFig": true}, {"id": "4.13", "title": "三角有理式与万能代换（含降幂对比）", "module": "四", "moduleName": "不定积分", "gist": "sin²x 降幂后，原函数拆成直线与正弦之和", "priority": "中", "mode": "分量分解＋叠加验证图", "slug": "m4-13", "hasFig": true}, {"id": "5.1", "title": "空间直角坐标系与点的投影", "module": "五", "moduleName": "空间解析几何初步", "gist": "一个点 P(2,3,4) 投出 3 个面投点、3 个轴投点共 6 条虚线，看谁先落谁", "priority": "必做", "mode": "三维静态图 + 三视图投影虚线", "slug": "m5-01", "hasFig": true}, {"id": "5.2", "title": "向量的加减法：三角形法则与平行四边形法则", "module": "五", "moduleName": "空间解析几何初步", "gist": "a+b 与 a-b 同时在同一个平行六面体里被\"读出\"", "priority": "必做", "mode": "1×2 三维对比子图 + 逐帧生长动画", "slug": "m5-02", "hasFig": true}, {"id": "5.3", "title": "向量的数量积：夹角、投影、cosθ", "module": "五", "moduleName": "空间解析几何初步", "gist": "把 b 投影到 a 上，投影向量长度 =", "priority": "必做", "mode": "三维图 + 投影垂线 + cosθ 曲线小图", "slug": "m5-03", "hasFig": true}, {"id": "5.4", "title": "向量的向量积：模等于平行四边形面积、方向由右手法则决定", "module": "五", "moduleName": "空间解析几何初步", "gist": "", "priority": "必做", "mode": "三维平行四边形 + 法向箭头 + 右手示意", "slug": "m5-04", "hasFig": true}, {"id": "5.5", "title": "混合积与平行六面体体积（共面 ⇔ 混合积为 0）", "module": "五", "moduleName": "空间解析几何初步", "gist": "体积 = 底面积 × 高，c 一落进 a、b 张成的平面体积立刻为 0", "priority": "必做", "mode": "三维平行六面体 + 底面对比组", "slug": "m5-05", "hasFig": true}, {"id": "5.6", "title": "平面的点法式与一般式（法向量 n 与平面，截距式三截距）", "module": "五", "moduleName": "空间解析几何初步", "gist": "n=(1,2,2) 是平面的\"姿态遥控器\"，动 n 平面就转", "priority": "必做", "mode": "半透明平面片 + 法向箭头 + 三截距点", "slug": "m5-06", "hasFig": true}, {"id": "5.7", "title": "点到平面的距离（垂足、距离 d，点在法向上滑动）", "module": "五", "moduleName": "空间解析几何初步", "gist": "距离公式的绝对值符号，正是点跑到平面另一侧时的情况", "priority": "必做", "mode": "三维垂足作图 + 点在法向滑动的动画", "slug": "m5-07", "hasFig": true}, {"id": "5.8", "title": "空间直线的参数方程与方向向量（对称式 → 参数式）", "module": "五", "moduleName": "空间解析几何初步", "gist": "对称式三项分母就是方向向量，写反顺序即错", "priority": "必做", "mode": "直线 + 方向向量箭头 + 参数点滑动", "slug": "m5-08", "hasFig": true}, {"id": "5.9", "title": "直线与平面的位置关系（夹角、交点；线在面内/平行/相交三种子图）", "module": "五", "moduleName": "空间解析几何初步", "gist": "判断只用两个量：s·n 是否为 0，线上点是否满足平面方程", "priority": "必做", "mode": "1×3 子图：相交 / 平行 / 线在面内", "slug": "m5-09", "hasFig": true}, {"id": "5.10", "title": "两平面的夹角与交线（法向量夹角 → 二面角，交线用联立方程）", "module": "五", "moduleName": "空间解析几何初步", "gist": "二面角 ≠ 法向量夹角原值，钝角要取补角取锐角", "priority": "必做", "mode": "两半透明平面 + 交线 + 二面角弧", "slug": "m5-10", "hasFig": true}, {"id": "5.11", "title": "柱面：母线平行于 z 轴的柱面（如抛物柱面 y=x²，准线 y=x² 沿 z 平移扫出曲面）", "module": "五", "moduleName": "空间解析几何初步", "gist": "方程缺 z，就说明 z 想取多少取多少——母线沿 z 平移", "priority": "必做", "mode": "曲面 + 母线平移动画 + 截口抛物线", "slug": "m5-11", "hasFig": true}, {"id": "5.12", "title": "旋转曲面：zOx 面上的曲线绕 z 轴旋转（旋转抛物线面/锥面，动画展示母线转动生成曲面）", "module": "五", "moduleName": "空间解析几何初步", "gist": "绕 z 轴转，则 z 不变、把 x² 整体换成 x²+y²", "priority": "必做", "mode": "母线转动生成动画 + 网格曲面", "slug": "m5-12", "hasFig": true}, {"id": "5.13", "title": "球面与截痕法、空间曲线在坐标面上的投影（球被平面截得圆；交线在 xOy 面的投影柱面与投影曲线）", "module": "五", "moduleName": "空间解析几何初步", "gist": "消去 z 得投影柱面，再与 z=0 联立才是投影曲线", "priority": "必做", "mode": "球 + 截平面 + 截圆 + 投影柱面 + 投影曲线", "slug": "m5-13", "hasFig": true}, {"id": "6.1", "title": "曲边梯形与黎曼和", "module": "六", "moduleName": "定积分及其应用", "gist": "矩形条越窄，和式越贴近那条弯曲的边", "priority": "高", "mode": "Manim 动画（n 递增 4→8→20→100）", "slug": "m6-01", "hasFig": true}, {"id": "6.2", "title": "定积分的定义", "module": "六", "moduleName": "定积分及其应用", "gist": "分割、近似、求和、取极限各占一格", "priority": "高", "mode": "四宫格静态分镜 + 逐格高亮", "slug": "m6-02", "hasFig": true}, {"id": "6.3", "title": "达布上和与下和", "module": "六", "moduleName": "定积分及其应用", "gist": "上和压下来、下和顶上去，差 1/n 趋于 0", "priority": "中", "mode": "双色阶梯动画夹逼", "slug": "m6-03", "hasFig": true}, {"id": "6.4", "title": "定积分的几何意义：有向面积", "module": "六", "moduleName": "定积分及其应用", "gist": "x 轴下方的面积记负号，四块抵消成 0", "priority": "高", "mode": "分色填充 + 数值标注", "slug": "m6-04", "hasFig": true}, {"id": "6.5", "title": "定积分的性质", "module": "六", "moduleName": "定积分及其应用", "gist": "一条滑动竖线切出可加性，两条水平线夹出估值", "priority": "中", "mode": "多子图对照（可加性/线性/保号/估值）", "slug": "m6-05", "hasFig": true}, {"id": "6.6", "title": "变上限积分函数 Φ(x)=∫_a^x f(t)dt", "module": "六", "moduleName": "定积分及其应用", "gist": "面积一边涨，右边曲线正好是它的导数图", "priority": "高", "mode": "动画：右边界滑动 + 累积面积 + 同步点", "slug": "m6-06", "hasFig": true}, {"id": "6.7", "title": "牛顿-莱布尼茨公式的几何直观", "module": "六", "moduleName": "定积分及其应用", "gist": "整块面积等于原函数在两端的高度差", "priority": "高", "mode": "左右双图 + 纵向差值箭头", "slug": "m6-07", "hasFig": true}, {"id": "6.8", "title": "积分中值定理", "module": "六", "moduleName": "定积分及其应用", "gist": "总有一根水平线，把曲边梯形压成同面积矩形", "priority": "中", "mode": "等面积矩形覆盖动画", "slug": "m6-08", "hasFig": true}, {"id": "6.9", "title": "微元法求平面图形面积", "module": "六", "moduleName": "定积分及其应用", "gist": "一条细条的高就是上减下", "priority": "高", "mode": "dx 微元条 + 上下曲线阴影", "slug": "m6-09", "hasFig": true}, {"id": "6.10", "title": "旋转体体积：圆盘法", "module": "六", "moduleName": "定积分及其应用", "gist": "每个薄片都是一个半径 f(x) 的圆盘", "priority": "高", "mode": "3D 切片动画（薄圆盘堆叠）", "slug": "m6-10", "hasFig": true}, {"id": "6.11", "title": "旋转体体积：柱壳法", "module": "六", "moduleName": "定积分及其应用", "gist": "把薄圆柱壳剪开摊平，成为 2πx 乘 f(x) 乘 dx", "priority": "中", "mode": "3D 薄壳展开成矩形", "slug": "m6-11", "hasFig": true}, {"id": "6.12", "title": "平面曲线弧长", "module": "六", "moduleName": "定积分及其应用", "gist": "折线越密，总长越贴近曲线真长", "priority": "中", "mode": "折线逼近动画（段数递增）", "slug": "m6-12", "hasFig": true}, {"id": "6.13", "title": "反常积分", "module": "六", "moduleName": "定积分及其应用", "gist": "1/x² 的尾巴面积能装进 1，1/x 的尾巴装不下", "priority": "高", "mode": "双曲线收敛/发散对比动画", "slug": "m6-13", "hasFig": true}, {"id": "6.14", "title": "补充：旋转曲面面积与变力做功微元", "module": "六", "moduleName": "定积分及其应用", "gist": "曲线绕轴扫出曲面，每一小段扫出一个圆台带", "priority": "低", "mode": "3D 圆台带 + 力-位移图", "slug": "m6-14", "hasFig": true}];
+(function () {
+  "use strict";
+  var data = window.KPINDEX, curMod = null, q = "";
+  var list = document.getElementById("list");
+  function render() {
+    list.innerHTML = "";
+    var groups = {};
+    data.forEach(function (r) {
+      if (curMod && r.module !== curMod) return;
+      if (q) {
+        var hay = (r.id + " " + r.title + " " + (r.gist || "") + " " + (r.moduleName || "")).toLowerCase();
+        if (hay.indexOf(q) < 0) return;
+      }
+      (groups[r.moduleName] = groups[r.moduleName] || []).push(r);
+    });
+    var shown = 0;
+    Object.keys(groups).forEach(function (name) {
+      var mod = document.createElement("div"); mod.className = "mod";
+      var h = document.createElement("h2");
+      h.innerHTML = name + ' <span class="n">' + groups[name].length + " 条</span>";
+      mod.appendChild(h);
+      var g = document.createElement("div"); g.className = "grid";
+      groups[name].forEach(function (r) {
+        shown++;
+        var a = document.createElement("a");
+        a.className = "it"; a.href = "kp/" + r.slug + ".html";
+        var pc = /P0|必画/.test(r.priority) ? "p0" : /P1|建议/.test(r.priority) ? "p1" : "no";
+        a.innerHTML =
+          '<div class="top"><span class="id">' + r.id + '</span>' +
+          '<span class="ti">' + r.title + '</span></div>' +
+          '<div class="gi">' + (r.gist || "") + '</div>' +
+          '<div class="tags"><span class="' + pc + '">' + (r.priority || "—") + "</span>" +
+          "<span>" + (r.mode || "—") + "</span></div>";
+        g.appendChild(a);
+      });
+      mod.appendChild(g); list.appendChild(mod);
+    });
+    document.getElementById("empty").style.display = shown ? "none" : "";
+    document.getElementById("cnt").textContent = "显示 " + shown + " / " + data.length + " 条";
+  }
+  document.getElementById("q").addEventListener("input", function () {
+    q = this.value.trim().toLowerCase(); render();
+  });
+  var btns = document.querySelectorAll(".tools button");
+  function setActive(m) {
+    for (var i = 0; i < btns.length; i++) {
+      var bm = btns[i].getAttribute("data-m");
+      btns[i].classList.toggle("on", (m === null && btns[i].id === "all") || bm === m);
+    }
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      var m = this.getAttribute("data-m");
+      curMod = m; setActive(m); render();
+    });
+  }
+  setActive(null); render();
+  window.__lab = {
+    total: function () { return data.length; },
+    shown: function () { return document.querySelectorAll(".it").length; },
+    groups: function () { return document.querySelectorAll(".mod").length; },
+    links: function () {
+      var out = [];
+      document.querySelectorAll(".it").forEach(function (a) { out.push(a.getAttribute("href")); });
+      return out;
+    },
+    overviewLinks: function () {
+      var out = [];
+      document.querySelectorAll(".ovgrid a").forEach(function (a) { out.push(a.getAttribute("href")); });
+      return out;
+    },
+    search: function (s) {
+      document.getElementById("q").value = s;
+      document.getElementById("q").dispatchEvent(new Event("input"));
+      return document.querySelectorAll(".it").length;
+    },
+    setModule: function (m) {
+      curMod = m;
+      for (var i = 0; i < btns.length; i++) {
+        var bm = btns[i].getAttribute("data-m");
+        btns[i].classList.toggle("on", (m === null && btns[i].id === "all") || bm === m);
+      }
+      render(); return document.querySelectorAll(".it").length;
+    }
+  };
+})();
+</script>
+<script id="mob-polish">
+(function () {
+  if (window.__mobPolish) return; window.__mobPolish = 1;
+  var hints = document.querySelectorAll(".hint");
+  if (!hints.length) return;
+  function fade() {
+    for (var i = 0; i < hints.length; i++) {
+      hints[i].style.transition = "opacity .35s ease";
+      hints[i].style.opacity = "0";
+    }
+  }
+  var cvs = document.querySelectorAll("canvas");
+  for (var j = 0; j < cvs.length; j++) {
+    cvs[j].addEventListener("pointerdown", fade, { passive: true, once: true });
+    cvs[j].addEventListener("wheel", fade, { passive: true, once: true });
+  }
+})();
+</script>
+</body>
+</html>
